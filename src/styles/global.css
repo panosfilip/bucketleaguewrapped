@@ -276,6 +276,25 @@ svg.chart .gridline { stroke: var(--grid-soft); }
 @media (min-width: 760px) { .wrap-pick-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1240px) { .wrap-pick-list { grid-template-columns: repeat(7, minmax(0, 1fr)); padding-inline: 12px; gap: 6px; } .wrap-pick-btn { padding-inline: 8px; } }
 
+/* ---------- link to the quiz on the first screen: a dark bar, so it does not compete with the gold one ---------- */
+.quiz-bar {
+  display: flex; flex-direction: column; gap: 10px; margin: 0 0 18px; padding: 12px 14px;
+  background: var(--surface); color: #fff; text-decoration: none; border: 1px solid var(--line);
+}
+.quiz-bar-text { color: var(--muted); line-height: 1.35; text-wrap: pretty; }
+.quiz-bar-text b { display: block; color: #fff; font-size: 1.125rem; }
+.quiz-bar-go {
+  align-self: flex-start; display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px;
+  background: var(--gold); color: #000; font-weight: 700; white-space: nowrap;
+}
+.quiz-bar-go::after { content: "→"; margin-left: 8px; }
+.quiz-bar:hover, .quiz-bar:focus-visible { color: #fff; background: #2c2c2c; }
+.quiz-bar:hover .quiz-bar-go, .quiz-bar:focus-visible .quiz-bar-go { background: #e3a849; color: #000; }
+@media (min-width: 760px) {
+  .quiz-bar { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; }
+  .quiz-bar-go { align-self: auto; }
+}
+
 /* ---------- overlay: a player's Wrapped story or numbers page over the main page (src/scripts/overlay.js) ---------- */
 .overlay {
   position: fixed; margin: auto; padding: 0; max-width: none; max-height: none;

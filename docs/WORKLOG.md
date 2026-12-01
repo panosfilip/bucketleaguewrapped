@@ -27,6 +27,10 @@ These are on the live site. The project's own rule says generated numbers are fa
 - **Safari and real phones.** Everything was tested in Playwright's Chromium only. The overlay's close-on-outside-click has a fallback for Safari that has never run in Safari.
 - **Widths between phone and wide desktop on `/2027/`.** Checked at 390 and 1680 only.
 
+Not live yet, and not checked by a separate agent:
+
+- **`#quiz` reveal rows** (publisher, draft pick or bid, critic score, points). They are read straight from the roster row, with no calculation. One full round of 10 was compared in the browser against the raw data for who held the game; the other reveal fields were not compared. The share button (`navigator.share`, clipboard) was not pressed on a real phone.
+
 ## Not done, lower priority
 
 - The design reviewer has not re-scored its 8 fixes from session 1 (no final verdict pass).
@@ -149,3 +153,4 @@ The page does not mention any of this. The Sabotage section says "4 picks with n
 - 2026-12-01, session 4: Prediction engine rewritten on player DNA, then extended to a whole season (snake draft in standings order with the leader first, no automatic keeps, monthly bids, mid-year drops), then given a fitted score model with no random numbers. Status icons added to roster cards. Details in [DATA.md](DATA.md).
 - 2026-12-01, session 5: `jumpTo()` so `#section` links land correctly. Gold bar, "Your Wrapped" panel and top-bar button on the first screen. "Players" split into `#wrapped` and `#records`, with `#players` redirected. Covers on predicted games. Overlay for Wrapped and player pages. Pushed as `f453e69`, `a07ad94`, `378d268` and verified on the live URL.
 - 2026-12-01, session 6: Notes rewritten after the user said the day had been frustrating. No code changed.
+- 2026-12-01, session 7: The user asked for more fun features and chose the quiz from a list of seven. Built `#quiz` ("Who picked it?") with a nav item and a bar on the first screen. Fixed on the way: the Auction house grid made the page 903px wide on a phone. Not committed, not pushed. The other six ideas (mock draft, saving today's 2027 prediction to grade it after the real draft, head to head, season awards, regret board, Fantasy Critic's projection against the real finish) were listed to the user and not asked for yet.

@@ -1,0 +1,84 @@
+/* Quiz: a game and a season, guess the player. */
+.quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.quiz-title { margin: 0; font-size: 1rem; color: #000; }
+.quiz-score { font-weight: 700; white-space: nowrap; }
+.quiz-body { padding: 12px; }
+.quiz-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* One square per question. */
+.quiz-prog { list-style: none; display: flex; gap: 4px; margin: 0 0 14px; padding: 0; }
+.quiz-prog li { flex: 1; max-width: 28px; height: 10px; border: 1px solid #777; }
+.quiz-prog li.is-now { border-color: #fff; background: #fff; }
+.quiz-prog li.is-right { border-color: var(--gold); background: var(--gold); }
+.quiz-prog li.is-wrong { border-color: #d24a4a; background: var(--danger); }
+
+.quiz-q { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: start; }
+.quiz-cov .cover-fallback { font-size: 0.6875rem; }
+.quiz-main { display: contents; }
+.quiz-ask { margin: 0; font-size: 1.1875rem; line-height: 1.3; font-weight: 700; color: #fff; text-wrap: pretty; overflow-wrap: anywhere; align-self: center; }
+.quiz-ask b { color: var(--gold); }
+.quiz-ask:focus { outline: none; }
+
+/* On a phone the answers, the reveal and the button run under the cover at full width. */
+.quiz-opts, .quiz-reveal, .quiz-next { grid-column: 1 / -1; }
+.quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.quiz-opt {
+  font: inherit; font-weight: 700; font-size: 0.9375rem; color: #fff; background: #333; border: 1px solid var(--line); border-radius: 0;
+  min-height: 48px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; text-align: left;
+}
+.quiz-opt .pdot { width: 12px; height: 12px; }
+.quiz-opt:hover { background: #454545; }
+.quiz-opt:focus-visible, .quiz-next:focus-visible, .quiz-end .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.quiz-opts.is-done .quiz-opt { cursor: default; background: var(--surface); color: var(--muted); border-color: #555; }
+.quiz-opts.is-done .quiz-opt.is-right { background: var(--gold); color: #000; border-color: var(--gold); }
+.quiz-opts.is-done .quiz-opt.is-wrong { background: var(--danger); color: #fff; border-color: #d24a4a; }
+.quiz-mark { display: inline-flex; flex: none; }
+.quiz-mark svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* The reveal keeps its height before the answer, so the page does not jump. */
+.quiz-reveal { min-height: 132px; }
+.quiz-verdict { margin: 0 0 8px; font-size: 1.0625rem; color: #fff; min-height: 1.45em; }
+.quiz-verdict b { font-weight: 700; }
+.quiz-verdict.is-right { color: var(--gold); }
+.quiz-verdict.is-right b { color: var(--gold); }
+.quiz-facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 1px solid var(--grid); border-top: 1px solid var(--grid); }
+.quiz-facts:empty { border: 0; }
+.quiz-facts div { padding: 5px 8px; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); min-width: 0; }
+.quiz-facts div:first-child { grid-column: 1 / -1; }
+.quiz-facts dt { color: var(--muted); font-size: 0.75rem; }
+.quiz-facts dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.quiz-next { justify-self: start; color: #000; scroll-margin-bottom: 16px; }
+.quiz-next[hidden] { display: inline-flex; visibility: hidden; }
+
+/* Result */
+.quiz-end { margin-bottom: 14px; }
+.quiz-final { margin: 0 0 6px; display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; }
+.quiz-final:focus { outline: none; }
+.quiz-best { margin: 0 0 10px; color: var(--muted); }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.quiz-again { color: #000; }
+.quiz-copy { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+.quiz-tip { font-size: 0.875rem; font-weight: 700; color: var(--gold); opacity: 0; transition: opacity 0.15s linear; }
+.quiz-tip.on { opacity: 1; }
+.quiz-tip.is-bad { color: #ff8a8a; }
+.quiz-table { width: 100%; }
+.quiz-t-game { font-weight: 700; }
+.quiz-t-y { font-weight: 400; color: var(--muted); white-space: nowrap; }
+.quiz-table { font-size: 0.875rem; }
+/* The shared table keeps headers on one line; this one must wrap so three columns fit a phone. */
+.quiz-table thead th:first-child { white-space: normal; }
+.quiz-table td:not(.quiz-t-game), .quiz-table th:not(:first-child) { width: 1%; }
+.quiz-t-ok svg { width: 16px; height: 16px; fill: var(--gold); vertical-align: -3px; }
+
+@media (min-width: 760px) {
+  .quiz-body { padding: 18px; }
+  .quiz-table { font-size: 1rem; }
+  .quiz-q { grid-template-columns: 180px minmax(0, 1fr); gap: 22px; }
+  .quiz-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .quiz-ask { font-size: 1.625rem; align-self: auto; max-width: 30ch; }
+  .quiz-next { align-self: flex-start; }
+  .quiz-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 720px; }
+  .quiz-reveal { min-height: 118px; max-width: 720px; }
+  .quiz-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .quiz-facts div:first-child { grid-column: span 2; }
+}

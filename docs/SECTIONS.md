@@ -1,19 +1,19 @@
 # Pages and sections
 
-The site has four kinds of page. The main page holds 14 sections and 18 mount points.
+The site has four kinds of page. The main page holds 15 sections and 19 mount points.
 
 ## Pages
 
 | URL | Source | What it shows | How it is reached |
 |---|---|---|---|
-| `/` | `src/pages/index.astro` | The 14 sections below | The shared link |
+| `/` | `src/pages/index.astro` | The 15 sections below | The shared link |
 | `/2027/` | `src/pages/2027.astro`, `src/styles/league2027.css`, `public/fc/index.css` | The predicted next season as a copy of a real Fantasy Critic league page: standings with projected points, Upcoming Releases, a roster card per publisher (10 games, 2 counter picks, critic score, points, total, lock / calendar / person icons, reasons behind "Details"), a Draft table, a Bids and Drops table | Gold bar on the first screen, "2027 league" button in the desktop top bar, button at the top of `#next-year`, link on Wrapped slide 6 |
 | `/wrapped/<slug>/` | `src/pages/wrapped/[player].astro`, `src/scripts/wrapped.js`, `src/styles/wrapped.css` | A 7-slide story per player: seasons and nickname, best pick, worst kept pick, biggest winning bid (or draft time), counter picks, predicted 2027 picks, share card with Download image and Copy link. Back / Next, progress bar, tap and arrow keys. No auto-play | "Your Wrapped" panel on the first screen, "Open Wrapped" on each card in `#wrapped`, team names on `/2027/` |
 | `/players/<slug>/` | `src/pages/players/[player].astro`, `src/styles/player.css` | Every number for one player | "All numbers" on each card in `#wrapped` and at the end of a Wrapped story |
 
 - `<slug>` comes from `PLAYER_SLUG()` in `src/lib/analytics.mjs` (lower-case name).
 - From the main page, `/wrapped/…` and `/players/…` links open in an overlay, not as a new page. `src/scripts/overlay.js` owns one `<dialog closedby="any">` with an iframe: Wrapped opens centred, the numbers page opens as a pane on the right, both fill the screen on a phone. The framed page loads `public/in-pane.js` when the URL has `?pane=1`. Ctrl-click, Cmd-click and no-JS keep plain page links, and the pages still work on their own.
-- The first screen of the main page (inside `#replay`, in `index.astro`, not a mount) holds the gold 2027 bar and the "Your Wrapped" panel with one button per player.
+- The first screen of the main page (inside `#replay`, in `index.astro`, not a mount) holds the gold 2027 bar, the "Your Wrapped" panel with one button per player, and the dark quiz bar (`.quiz-bar` in `global.css`) that links to `#quiz`.
 
 ## Sections of the main page
 
@@ -26,6 +26,7 @@ Each mount point is one module in `src/scripts/sections/` with a matching styles
 | `#replay` | `race` | season | Standings table whose rows are bars. Replays the season: bars grow as games release, covers land on the bars, points and position numbers update. Play/Pause, Restart, date scrubber. Rows keep fixed lanes | The 38-second replay. Auto-starts once if motion is allowed |
 | `#replay` | `champions` | all | One row per season: champion, publisher, points, margin over second. Tapping a row selects that season | Margin bars grow |
 | `#wrapped` | `wrapped` | all | One card per player: seasons, titles, points, a link to their Wrapped story (`/wrapped/<slug>/`) and to their numbers page (`/players/<slug>/`). Old `#players` links redirect here. Both links open over the page (`src/scripts/overlay.js`): Wrapped in a centred overlay, numbers in a pane on the right | None |
+| `#quiz` | `quiz` | all | "Who picked it?" A round of 10 questions. Each shows a cover, a game and a season, with one button per player of that season. After the answer: right or wrong, the publisher, how the game was acquired (draft pick or bid), critic score and points. At the end: the score, the best score on this device (`localStorage`, key `lbl-quiz-best`), Play again, Share or Copy result, and a table of the 10 answers. The pool (`quizPool()`, exported) is every standard pick that exactly one player held in that season, kept or dropped; counter picks are left out. Questions are drawn at random, with no game twice in a round | The progress square pops in and the reveal rises when a question is answered |
 | `#what-if` | `universes` | season | Slopegraph between two table columns: actual order against the order under another rule (no counter picks, draft only, bids only, best 5 games). Plus a table of champions under that rule for every season | Lines swing to their new positions when the rule changes |
 | `#dynasty` | `dynasty` | all | Bump chart of finishing rank per season, one line per player. Focus a player to list their publisher names | Lines draw left to right, dots pop |
 | `#galaxy` | `galaxy` | all, filterable | Scatter of every scored standard pick: hype factor against critic score, with a trend line. Table of who beats or trails the trend | Dots rise from the hype axis to their critic score |
@@ -101,4 +102,6 @@ Change all of these in one go, then search the repository for the old name: the 
 - The global `a:hover` turns link text gold. On a gold bar or gold button that makes the text unreadable. Set the hover colour on the component.
 - A long player name broke across two lines in a narrow button ("Shadowson / g"). Check the longest name, Shadowsong, at 390px.
 - The screenshot tool did not scroll far enough to mount a section near the bottom, so the capture showed nothing. Capture that section by its selector.
+- A grid without `grid-template-columns: minmax(0, 1fr)` lets one long nowrap line widen every child. The Auction house grid did this and made the whole page 903px wide on a 390px phone. On a phone that also made `shot.mjs` capture the wrong region for every section.
+- `shot.mjs --eval` with a plain `scrollIntoView()` starts a smooth scroll (the page sets `scroll-behavior: smooth`), and the capture can happen mid-scroll. Pass `{behavior: 'instant'}`.
 - A predicted game carries its cover as `tok` / `cov` on the object, not as a key into `D.games`. `coverUrl()` in `wrapped/[player].astro` accepts such an object.

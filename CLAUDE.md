@@ -33,7 +33,7 @@ Pages:
 
 | URL | What it is |
 |---|---|
-| `/` | The main page: 14 sections (see [docs/SECTIONS.md](docs/SECTIONS.md)) |
+| `/` | The main page: 15 sections (see [docs/SECTIONS.md](docs/SECTIONS.md)) |
 | `/2027/` | The predicted next season, laid out as a copy of a real Fantasy Critic league page |
 | `/wrapped/<player>/` | A 7-slide story per player with a share card. Opens in a centred overlay from the main page |
 | `/players/<player>/` | All numbers for one player. Opens in a pane on the right from the main page |

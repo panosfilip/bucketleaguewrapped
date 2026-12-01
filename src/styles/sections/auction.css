@@ -1,5 +1,6 @@
 /* Auction house: the bank, bidding wars, best and worst buys. */
-.auction { display: grid; gap: 20px; }
+/* minmax(0, 1fr): without it one wide child (a long nowrap line) widens every panel past a phone screen. */
+.auction { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .auction-panel .panel-body { padding: 12px 10px; }
 
 /* (a) the bank */

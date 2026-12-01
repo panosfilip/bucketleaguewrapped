@@ -6,6 +6,7 @@ const sections = {
   race: () => import('./sections/race.js'),
   champions: () => import('./sections/champions.js'),
   wrapped: () => import('./sections/wrapped.js'),
+  quiz: () => import('./sections/quiz.js'),
   universes: () => import('./sections/universes.js'),
   dynasty: () => import('./sections/dynasty.js'),
   galaxy: () => import('./sections/galaxy.js'),

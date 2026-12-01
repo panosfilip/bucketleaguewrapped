@@ -16,7 +16,7 @@ const { profiles } = computeAllProfiles(data);
 const nextYear = league.activeYear + 1;
 const nextUrl = `${base}${nextYear}/`;
 const nav = [
-  ['replay', 'Replay'], ['wrapped', 'Wrapped'], ['what-if', 'What if'], ['dynasty', 'Dynasty'], ['galaxy', 'Galaxy'], ['draft', 'Draft board'],
+  ['replay', 'Replay'], ['wrapped', 'Wrapped'], ['quiz', 'Quiz'], ['what-if', 'What if'], ['dynasty', 'Dynasty'], ['galaxy', 'Galaxy'], ['draft', 'Draft board'],
   ['hall-of-fame', 'Hall of Fame'], ['rosters', 'Rosters'], ['sabotage', 'Sabotage'], ['auction', 'Auction house'],
   ['sagas', 'Sagas'], ['next-year', '2027'], ['records', 'Records'], ['log', 'Log & rules'],
 ];
@@ -84,6 +84,10 @@ const nav = [
             ))}
           </ul>
         </section>
+        <a class="quiz-bar" href="#quiz">
+          <span class="quiz-bar-text"><b>Quiz: who picked it?</b> A game and a season. Tap the player who had it on their roster.</span>
+          <span class="quiz-bar-go">Play the quiz</span>
+        </a>
         <div data-mount="race"></div>
         <div data-mount="champions"></div>
       </section>
@@ -92,6 +96,12 @@ const nav = [
         <h2>Wrapped</h2>
         <p class="lede">A Wrapped story for each player: their seasons, best and worst picks, counter picks and a predicted {nextYear} draft. Every number is also on their own page.</p>
         <div data-mount="wrapped"></div>
+      </section>
+
+      <section class="sec" id="quiz">
+        <h2>Quiz</h2>
+        <p class="lede">Who picked it? You get a game and a season. Tap the player who had it on their roster.</p>
+        <div data-mount="quiz"></div>
       </section>
 
       <section class="sec" id="what-if">
