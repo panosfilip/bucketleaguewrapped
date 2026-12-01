@@ -114,3 +114,6 @@
   .w-top { padding-top: 18px; }
   .w-in { padding: 20px 20px 22px; }
 }
+
+/* Inside the main page's overlay (public/in-pane.js): no link back, the overlay has Close. */
+.in-pane .w-home { visibility: hidden; }

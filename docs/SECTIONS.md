@@ -8,6 +8,7 @@ The page has 11 nav anchors and 15 mount points. Each mount point is one module 
 |---|---|---|---|---|
 | `#replay` | `race` | season | Standings table whose rows are bars. Replays the season: bars grow as games release, covers land on the bars, points and position numbers update. Play/Pause, Restart, date scrubber. Rows keep fixed lanes | The 38-second replay. Auto-starts once if motion is allowed |
 | `#replay` | `champions` | all | One row per season: champion, publisher, points, margin over second. Tapping a row selects that season | Margin bars grow |
+| `#wrapped` | `wrapped` | all | One card per player: seasons, titles, points, a link to their Wrapped story (`/wrapped/<slug>/`) and to their numbers page (`/players/<slug>/`). Old `#players` links redirect here. Both links open over the page (`src/scripts/overlay.js`): Wrapped in a centred overlay, numbers in a pane on the right | None |
 | `#what-if` | `universes` | season | Slopegraph between two table columns: actual order against the order under another rule (no counter picks, draft only, bids only, best 5 games). Plus a table of champions under that rule for every season | Lines swing to their new positions when the rule changes |
 | `#dynasty` | `dynasty` | all | Bump chart of finishing rank per season, one line per player. Focus a player to list their publisher names | Lines draw left to right, dots pop |
 | `#galaxy` | `galaxy` | all, filterable | Scatter of every scored standard pick: hype factor against critic score, with a trend line. Table of who beats or trails the trend | Dots rise from the hype axis to their critic score |
@@ -18,6 +19,8 @@ The page has 11 nav anchors and 15 mount points. Each mount point is one module 
 | `#auction` | `auction` | mixed | The bank (season): dollars spent and left per player. Bidding wars (all): contested bids as bar duels. Best and worst buys (all): dollars against points | Bank bars drain; bid bars race out |
 | `#sagas` | `sagas` | all | Games picked in three or more seasons, one cell per season showing who held them. "The ones that got away" table | Holder chips pass from season to season |
 | `#sagas` | `facts` | all | "Tell me something": one computed fact per press, from a pool of 87 generators (191 facts). No counter | Words reveal in under 600ms |
+| `#next-year` | `waiting` | season | Predicted next-season picks with a link to the `/2027/` league page, then games picked this season that have not released | None |
+| `#records` | `records` | all | Record findings and a table of eight league records (draft speed, overlooked good games, repeat picks, late bids, new franchises) | None |
 | `#log` | `alltime` | finished | Sortable all-time table with in-cell bars | Bars grow |
 | `#log` | `log` | season or all | Every recorded action, with filters and a weekly activity strip | Strip fills week by week |
 | `#log` | `rules` | all | Settings by season, with changed cells outlined in gold | Outlines appear season by season |

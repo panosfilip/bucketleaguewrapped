@@ -59,7 +59,8 @@ if (app) {
   });
 
   const sw = document.getElementById('w-switch');
-  sw?.addEventListener('change', () => { location.href = `${base}wrapped/${sw.value}/`; });
+  // Inside the main page's overlay (?pane=1) the switcher stays in the overlay.
+  sw?.addEventListener('change', () => { location.href = `${base}wrapped/${sw.value}/${new URLSearchParams(location.search).has('pane') ? '?pane=1' : ''}`; });
 
   // ---------- share ----------
   const status = document.getElementById('w-status');

@@ -1,10 +1,11 @@
 import { YEARS, season, onVisible } from './core.js';
+import './overlay.js';
 
 // Each section lives in its own module and mounts into <div data-mount="name">.
 const sections = {
   race: () => import('./sections/race.js'),
   champions: () => import('./sections/champions.js'),
-  players: () => import('./sections/players.js'),
+  wrapped: () => import('./sections/wrapped.js'),
   universes: () => import('./sections/universes.js'),
   dynasty: () => import('./sections/dynasty.js'),
   galaxy: () => import('./sections/galaxy.js'),
@@ -16,6 +17,7 @@ const sections = {
   sagas: () => import('./sections/sagas.js'),
   facts: () => import('./sections/facts.js'),
   waiting: () => import('./sections/waiting.js'),
+  records: () => import('./sections/records.js'),
   log: () => import('./sections/log.js'),
   rules: () => import('./sections/rules.js'),
   alltime: () => import('./sections/alltime.js'),
@@ -51,7 +53,14 @@ async function jumpTo(id, smooth) {
   await frame();
   target.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
 }
-const hashId = () => decodeURIComponent(location.hash.slice(1));
+// Old section ids that were renamed, so links already shared still land in the right place.
+const RENAMED = { players: 'wrapped' };
+const hashId = () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!RENAMED[id]) return id;
+  history.replaceState(null, '', `#${RENAMED[id]}`);
+  return RENAMED[id];
+};
 if (location.hash) {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   jumpTo(hashId(), false);

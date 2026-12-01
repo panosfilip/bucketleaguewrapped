@@ -1,0 +1,9 @@
+/* Records: league records the other sections do not cover. */
+.records-records { width: 100%; }
+.records-rec { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.records-cov { flex: none; width: 30px; }
+.records-cov .cover, .records-cov .cover-fallback { width: 30px; height: 45px; display: block; }
+.records-rec-title { display: block; }
+.records-rec-detail { display: block; color: var(--muted); font-size: 0.8125rem; }
+.records-who { display: flex; flex-direction: column; gap: 4px; }
+.records-fig { font-weight: 700; white-space: nowrap; }

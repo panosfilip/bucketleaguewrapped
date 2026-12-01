@@ -179,7 +179,7 @@ const pageTitle = `${p.player} Wrapped: ${league.name}`;
 const pageDesc = `${p.player} in ${league.name}, ${first} to ${last}: finishes, best and worst pick, counter picks and a predicted 2027 draft.`;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-base={base}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -198,11 +198,12 @@ const pageDesc = `${p.player} in ${league.name}, ${first} to ${last}: finishes, 
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://d2d2z3qzqjizpf.cloudfront.net" crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline src={`${base}in-pane.js`}></script>
   </head>
   <body class="w-body">
     <div class="w-app" id="w-app" data-base={base}>
       <header class="w-top">
-        <a class="w-home" href={`${base}#players`}>{league.name}</a>
+        <a class="w-home" href={`${base}#wrapped`}>{league.name}</a>
         <label class="w-switch">
           <span class="sr-only">Player</span>
           <select id="w-switch">
@@ -349,7 +350,7 @@ const pageDesc = `${p.player} in ${league.name}, ${first} to ${last}: finishes, 
           <p class="w-status" id="w-status" role="status"></p>
           <p class="w-links">
             <a href={`${base}players/${p.slug}/`}>All numbers</a>
-            <a href={`${base}#players`}>Back to the league</a>
+            <a href={`${base}#wrapped`}>Back to the league</a>
           </p>
         </section>
       </div>

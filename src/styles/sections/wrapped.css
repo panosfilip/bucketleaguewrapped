@@ -1,0 +1,26 @@
+/* Wrapped: one card per player, linking to their Wrapped story and their numbers page. */
+.wrapped-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.wrapped-card {
+  display: grid; align-content: start; gap: 6px; padding: 10px;
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold);
+}
+.wrapped-card-name { font-size: 1.125rem; font-weight: 700; }
+.wrapped-card-name .pdot { width: 12px; height: 12px; }
+.wrapped-card-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; color: var(--muted); font-size: 0.875rem; }
+.wrapped-titles { display: inline-flex; align-items: center; gap: 4px; }
+.wrapped-titles svg { width: 14px; height: 14px; fill: var(--gold); }
+.wrapped-card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 4px; }
+.wrapped-go {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 10px; white-space: nowrap;
+  background: var(--gold); color: #000; font-weight: 700; text-decoration: none;
+}
+.wrapped-go::after { content: "→"; margin-left: 8px; }
+.wrapped-go:hover, .wrapped-go:focus-visible { background: #e3a849; color: #000; }
+.wrapped-more { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.875rem; white-space: nowrap; }
+.wrapped-cards + .note { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .wrapped-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .wrapped-card { padding: 12px 14px; }
+  .wrapped-card-name { font-size: 1.25rem; }
+}
+

@@ -275,3 +275,41 @@ svg.chart .gridline { stroke: var(--grid-soft); }
 .wrap-pick-btn:hover::after, .wrap-pick-btn:focus-visible::after { color: #000; }
 @media (min-width: 760px) { .wrap-pick-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1240px) { .wrap-pick-list { grid-template-columns: repeat(7, minmax(0, 1fr)); padding-inline: 12px; gap: 6px; } .wrap-pick-btn { padding-inline: 8px; } }
+
+/* ---------- overlay: a player's Wrapped story or numbers page over the main page (src/scripts/overlay.js) ---------- */
+.overlay {
+  position: fixed; margin: auto; padding: 0; max-width: none; max-height: none;
+  display: none; flex-direction: column;
+  background: #000; color: #fff; border: 1px solid var(--line);
+  overscroll-behavior: contain;
+  transition-property: opacity, transform;
+  transition-duration: 0.22s;
+  transition-timing-function: var(--ease-out);
+}
+/* Wrapped story: a centred box the width of the story column. Full screen on phones. */
+.overlay[data-kind="story"] { inset: 0; width: min(520px, 100vw); height: min(920px, 100dvh); }
+/* Numbers: a pane on the right. Full width on phones. */
+.overlay[data-kind="numbers"] { inset: 0 0 0 auto; margin: 0; width: min(720px, 100vw); height: 100dvh; border-width: 0 0 0 1px; }
+.overlay[open] {
+  display: flex;
+  opacity: 1;
+  @starting-style { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    transform: none;
+    @starting-style { transform: translateY(16px); }
+  }
+}
+.overlay[data-kind="numbers"][open] {
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style { transform: translateX(40px); }
+  }
+}
+.overlay::backdrop { background: rgb(0 0 0 / 0.75); overflow: hidden; overscroll-behavior: contain; }
+.overlay-bar { flex: none; display: flex; align-items: center; gap: 12px; padding: 6px 8px 6px 14px; background: var(--gold); color: #000; }
+.overlay-title { margin: 0; flex: 1; min-width: 0; font-size: 1rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.overlay-page { color: #000; font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
+.overlay-page:hover { color: #000; }
+.overlay-close { background: #000; color: #fff; min-height: 40px; }
+.overlay-close:hover { background: #1c1c1c; }
+.overlay-frame { flex: 1; width: 100%; border: 0; background: #000; }
+@media (max-width: 420px) { .overlay-page { display: none; } }

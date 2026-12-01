@@ -23,3 +23,7 @@
 @media (max-width: 520px) {
   .player-label { width: 30%; font-size: 0.875rem; }
 }
+
+/* Inside the main page's overlay (public/in-pane.js): no link back, the overlay has Close. */
+.in-pane .player-back { display: none; }
+.in-pane .player { padding-top: 14px; }

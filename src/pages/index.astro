@@ -16,9 +16,9 @@ const { profiles } = computeAllProfiles(data);
 const nextYear = league.activeYear + 1;
 const nextUrl = `${base}${nextYear}/`;
 const nav = [
-  ['replay', 'Replay'], ['players', 'Wrapped'], ['what-if', 'What if'], ['dynasty', 'Dynasty'], ['galaxy', 'Galaxy'], ['draft', 'Draft board'],
+  ['replay', 'Replay'], ['wrapped', 'Wrapped'], ['what-if', 'What if'], ['dynasty', 'Dynasty'], ['galaxy', 'Galaxy'], ['draft', 'Draft board'],
   ['hall-of-fame', 'Hall of Fame'], ['rosters', 'Rosters'], ['sabotage', 'Sabotage'], ['auction', 'Auction house'],
-  ['sagas', 'Sagas'], ['next-year', '2027'], ['log', 'Log & rules'],
+  ['sagas', 'Sagas'], ['next-year', '2027'], ['records', 'Records'], ['log', 'Log & rules'],
 ];
 ---
 <!doctype html>
@@ -80,7 +80,7 @@ const nav = [
           <p class="wrap-pick-lead">Pick your name. Your seasons, best and worst picks, counter picks and your predicted {nextYear} draft, one slide at a time.</p>
           <ul class="wrap-pick-list">
             {profiles.map((p) => (
-              <li><a class="wrap-pick-btn" href={`${base}wrapped/${p.slug}/`}><span class="pdot" style={`--c:${p.hex}`}></span><span class="wrap-pick-name">{p.player}</span></a></li>
+              <li><a class="wrap-pick-btn" href={`${base}wrapped/${p.slug}/`} data-name={p.player}><span class="pdot" style={`--c:${p.hex}`}></span><span class="wrap-pick-name">{p.player}</span></a></li>
             ))}
           </ul>
         </section>
@@ -88,10 +88,10 @@ const nav = [
         <div data-mount="champions"></div>
       </section>
 
-      <section class="sec" id="players">
+      <section class="sec" id="wrapped">
         <h2>Wrapped</h2>
-        <p class="lede">A Wrapped story for each player, and the league records for draft speed, rarely picked games and late bids.</p>
-        <div data-mount="players"></div>
+        <p class="lede">A Wrapped story for each player: their seasons, best and worst picks, counter picks and a predicted {nextYear} draft. Every number is also on their own page.</p>
+        <div data-mount="wrapped"></div>
       </section>
 
       <section class="sec" id="what-if">
@@ -153,6 +153,12 @@ const nav = [
         <h2>{league.activeYear + 1}</h2>
         <p class="lede">A predicted {league.activeYear + 1} draft, and the games picked for {league.activeYear} that have not released.</p>
         <div data-mount="waiting"></div>
+      </section>
+
+      <section class="sec" id="records">
+        <h2>Records</h2>
+        <p class="lede">Records the other sections do not cover: draft speed, overlooked good games, repeat picks, last-minute bids and new franchises.</p>
+        <div data-mount="records"></div>
       </section>
 
       <section class="sec" id="log">
