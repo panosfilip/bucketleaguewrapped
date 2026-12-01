@@ -14,7 +14,7 @@ How the Fantasy Critic exports become what the site shows, what the fields mean,
 Two files sit beside the exports. A data refresh must leave them in place.
 
 - **`slate2027.json`:** the game pool for the predicted season. It holds the games Fantasy Critic's 2026 master list marks as not released and not expected in 2026, minus the tags the league bans, sorted by hype factor. Each game: `{name, id, est, rd, hype, tags[], tok, cov}`. Source: `https://www.fantasycritic.games/api/game/MasterGameYear/2026`, saved as `../fc-download/master2026.json`. Regenerate with `../gemini-removed/pool.mjs` (outside the repository). The titles are real; an earlier hand-typed list from another AI tool contained games that are not on Fantasy Critic's list, and was replaced.
-- **`dnaLabels.json`:** `{games: {<master game id>: {n, genre, house}}}`. Genre and maker ("house") for 480 games. **An AI agent wrote these from memory. They are not Fantasy Critic data, 69 are null, and nobody has checked them.** Edit a wrong label by hand. The allowed values are `GENRES` and `HOUSES` in `src/lib/predict2027.mjs`.
+- **`dnaLabels.json`:** `{games: {<master game id>: {n, genre, house, src?}}}`. Genre and maker ("house") for 480 games; none is null (the user asked for every game to have a label). **They are not Fantasy Critic data.** 410 were written by an AI agent from memory and nobody has checked them. The 70 with a `src` field were filled on 2026-12-01 by agents that looked each game up on its Steam page or in press coverage; `src` is the page they used. A new game needs a label too, or the genre facts count it as unlabelled. Edit a wrong label by hand. The allowed values are `GENRES` and `HOUSES` in `src/lib/predict2027.mjs`.
 
 ## Pipeline
 
