@@ -923,6 +923,294 @@ export function factPool() {
     return { text: `${p} has not won a title in ${ys.length} finished seasons played. Their best finish is ${fmt.ord(pubAt(best[0], p).rank)}, in ${list(best.map(String))}.`, player: p, num: String(ys.length) };
   }).filter(Boolean));
 
+  // ---- draft timing, other leagues, re-picks, bidding ----
+  /** 403 -> "6 minutes 43 seconds"; 3720 -> "1 hour 2 minutes". Rounds to the second first. */
+  const dur = (sec) => {
+    const t = Math.round(sec), hh = Math.floor(t / 3600), mm = Math.floor((t % 3600) / 60), ss = t % 60;
+    return [hh && pl(hh, 'hour'), mm && pl(mm, 'minute'), (ss || !t) && pl(ss, 'second')].filter(Boolean).join(' ');
+  };
+  /** Date of a processing run from its name ("Drop/Bid Processing (Saturday, 22 June 2024)"), as "22 June 2024". */
+  const setWhen = (s) => {
+    const m1 = /\(\w+,\s*(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})\)/.exec(s.name || '');
+    if (m1) return `${+m1[1]} ${m1[2]} ${m1[3]}`;
+    const m2 = /\(\w+,\s*([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})\)/.exec(s.name || '');
+    if (m2) return `${+m2[2]} ${m2[1]} ${m2[3]}`;
+    return fmt.date(s.t);
+  };
+
+  // Time taken over each draft pick: the gap since the pick before it, in the same season.
+  // Only counted when the pick before has the previous number (no hole in the draft) and the gap is under an hour.
+  const clockDeltas = [];
+  for (const y of YEARS) {
+    const picks = P.filter((r) => r.y === y && r.pick && r.ts).sort((a, b) => Date.parse(a.ts) - Date.parse(b.ts));
+    for (let i = 1; i < picks.length; i++) {
+      const prev = picks[i - 1], cur = picks[i];
+      const adjacent = (prev.cp === cur.cp && cur.pick === prev.pick + 1) || (!prev.cp && cur.cp && cur.pick === 1);
+      if (!adjacent) continue;
+      const dt = (Date.parse(cur.ts) - Date.parse(prev.ts)) / 1000;
+      if (dt > 0 && dt < 3600) clockDeltas.push({ y, player: cur.player, dt, n: gname(cur), cp: cur.cp, pick: cur.pick, g: cur.g });
+    }
+  }
+  const clockStats = [...by(clockDeltas, (x) => x.player).entries()]
+    .filter(([, a]) => a.length >= 5)
+    .map(([k, a]) => ({ k, a, avg: avg(a, (x) => x.dt) }));
+
+  // X1 fastest drafter
+  F.push(() => {
+    const t = tops(clockStats, (x) => x.avg, 1);
+    if (!t.length) return null;
+    if (t.length > 1) return { text: `${who(t.map((x) => x.k))} draft the fastest${soFar()}: ${n1(t[0].avg)} seconds per pick on average. Each pick is timed from the one before it${ipAll()}.`, num: n1(t[0].avg) + ' seconds' };
+    const m = t[0];
+    return { text: `${m.k} drafts the fastest${soFar()}: ${n1(m.avg)} seconds per pick on average, over ${pl(m.a.length, 'pick')}. Each pick is timed from the one before it${ipAll()}.`, player: m.k, num: n1(m.avg) + ' seconds' };
+  });
+
+  // X2 slowest drafter
+  F.push(() => {
+    const t = tops(clockStats, (x) => x.avg);
+    if (!t.length) return null;
+    if (t.length > 1) return { text: `${who(t.map((x) => x.k))} take the longest to draft${soFar()}: ${n1(t[0].avg)} seconds per pick on average. Each pick is timed from the one before it${ipAll()}.`, num: n1(t[0].avg) + ' seconds' };
+    const m = t[0];
+    return { text: `${m.k} takes the longest to draft${soFar()}: ${n1(m.avg)} seconds per pick on average, over ${pl(m.a.length, 'pick')}. Each pick is timed from the one before it${ipAll()}.`, player: m.k, num: n1(m.avg) + ' seconds' };
+  });
+
+  // X3 longest time over one draft pick
+  F.push(() => {
+    const t = tops(clockDeltas, (x) => x.dt);
+    if (!t.length) return null;
+    if (t.length > 1) return { text: `The longest anyone has taken over one draft pick${soFar()} is ${dur(t[0].dt)}, by ${list(t.map((x) => `${x.player} for ${x.n} (${x.y})`))}${ipRows(t)}.`, num: dur(t[0].dt) };
+    const m = t[0];
+    return { text: `The longest anyone has taken over one draft pick${soFar()} is ${dur(m.dt)}. ${m.player} took ${m.n} with ${m.cp ? 'counter pick' : 'pick'} ${m.pick} in ${m.y}${ip(m.y)}.`, gameKey: m.g, player: m.player, num: dur(m.dt) };
+  });
+
+  // X4 quickest draft (standard picks, first to last; drafts with a break of an hour or more are left out)
+  F.push(() => {
+    const sessions = [];
+    for (const y of YEARS) {
+      const sp = P.filter((r) => r.y === y && !r.cp && r.pick && r.ts).sort((a, b) => Date.parse(a.ts) - Date.parse(b.ts));
+      if (sp.length < 2) continue;
+      let maxGap = 0;
+      for (let i = 1; i < sp.length; i++) maxGap = Math.max(maxGap, (Date.parse(sp[i].ts) - Date.parse(sp[i - 1].ts)) / 1000);
+      if (maxGap > 3600) continue;
+      sessions.push({ y, dur: (Date.parse(sp[sp.length - 1].ts) - Date.parse(sp[0].ts)) / 1000, n: sp.length });
+    }
+    const t = tops(sessions, (x) => x.dur, 1);
+    if (!t.length) return null;
+    const out = YEARS.filter((y) => !sessions.some((x) => x.y === y));
+    const left = out.length ? ` Drafts with a break of more than an hour are left out: ${list(out.map(String))}.` : '';
+    if (t.length > 1) return { text: `The quickest drafts${soFar()} took ${dur(t[0].dur)} each: ${list(t.map((x) => String(x.y)))}${ipYears(t.map((x) => x.y))}.${left}`, num: dur(t[0].dur) };
+    const m = t[0];
+    return { text: `The quickest draft${soFar()} was ${m.y}: ${m.n} standard picks in ${dur(m.dur)}${ip(m.y)}.${left}`, num: dur(m.dur) };
+  });
+
+  // X5/X6 least and most popular rosters: average share of Fantasy Critic leagues that picked each kept standard game
+  const pctStats = [...by(ACT.filter((r) => r.game && r.game.pct != null), (r) => r.player).entries()]
+    .filter(([, a]) => a.length >= 10)
+    .map(([k, a]) => ({ k, n: a.length, v: avg(a, (r) => r.game.pct) }));
+  F.push(() => {
+    const t = tops(pctStats, (x) => x.v, 1);
+    if (!t.length) return null;
+    if (t.length > 1) return { text: `${who(t.map((x) => x.k))} pick the least popular games${soFar()}. On average, the games they kept were picked by ${n1(t[0].v * 100)}% of Fantasy Critic leagues${ipAll()}.`, num: n1(t[0].v * 100) + '%' };
+    const m = t[0];
+    return { text: `${m.k} picks the least popular games${soFar()}. On average, the ${m.n} games they kept were picked by ${n1(m.v * 100)}% of Fantasy Critic leagues${ipAll()}.`, player: m.k, num: n1(m.v * 100) + '%' };
+  });
+  F.push(() => {
+    const t = tops(pctStats, (x) => x.v);
+    if (!t.length) return null;
+    if (t.length > 1) return { text: `${who(t.map((x) => x.k))} pick the most popular games${soFar()}. On average, the games they kept were picked by ${n1(t[0].v * 100)}% of Fantasy Critic leagues${ipAll()}.`, num: n1(t[0].v * 100) + '%' };
+    const m = t[0];
+    return { text: `${m.k} picks the most popular games${soFar()}. On average, the ${m.n} games they kept were picked by ${n1(m.v * 100)}% of Fantasy Critic leagues${ipAll()}.`, player: m.k, num: n1(m.v * 100) + '%' };
+  });
+
+  // X7 least-picked game (across Fantasy Critic) that scored 80 or more for someone here
+  const gems80 = ACT.filter((r) => r.cs != null && r.cs >= 80 && r.game && r.game.pct != null);
+  F.push(() => {
+    const t = tops(gems80, (r) => r.game.pct, 1);
+    if (!t.length) return null;
+    if (t.length > 1) return { text: `Only ${n1(t[0].game.pct * 100)}% of Fantasy Critic leagues picked ${list(t.map((r) => `${gname(r)} (${r.player}, ${r.y})`))}. No rarer game has scored 80 or more in the league${soFar()}${ipRows(t)}.`, num: n1(t[0].game.pct * 100) + '%' };
+    const r = t[0];
+    return { text: `Only ${n1(r.game.pct * 100)}% of Fantasy Critic leagues picked ${gname(r)}, the rarest game to score 80 or more in the league${soFar()}. ${r.player} had it in ${r.y}, and it scored ${sc(r.cs)} for ${s1(r.pts)} points${ip(r.y)}.`, gameKey: r.g, player: r.player, num: n1(r.game.pct * 100) + '%' };
+  });
+
+  // X8 each player's rarest game that scored 80 or more
+  F.push(() => PL.map((p) => {
+    const t = tops(gems80.filter((r) => r.player === p), (r) => r.game.pct, 1);
+    if (!t.length) return null;
+    if (t.length > 1) return { text: `${p}'s rarest games to score 80 or more${soFar()} were each picked by ${n1(t[0].game.pct * 100)}% of Fantasy Critic leagues: ${list(t.map((r) => `${gname(r)} (${r.y})`))}${ipRows(t)}.`, player: p, num: n1(t[0].game.pct * 100) + '%' };
+    const r = t[0];
+    return { text: `${p}'s rarest game to score 80 or more${soFar()} is ${gname(r)} (${r.y}). Only ${n1(r.game.pct * 100)}% of Fantasy Critic leagues picked it, and it scored ${sc(r.cs)} for ${s1(r.pts)} points${ip(r.y)}.`, gameKey: r.g, player: p, num: n1(r.game.pct * 100) + '%' };
+  }).filter(Boolean));
+
+  // X9/X10 draft picks furthest from where other Fantasy Critic leagues took the game (average draft position).
+  // Every drafted standard game counts, including ones dropped later.
+  const adpPicks = STD.filter((r) => r.pick && r.game && r.game.adp != null);
+  const adpTail = (r) => (!r.active ? `it was later dropped${ip(r.y)}.`
+    : r.cs != null ? `it scored ${sc(r.cs)} for ${s1(r.pts)} points${ip(r.y)}.`
+    : open(r.y) ? `it has not scored yet${ip(r.y)}.` : `it did not score that season.`);
+  F.push(() => {
+    const t = tops(adpPicks, (r) => r.pick - r.game.adp);
+    if (!t.length || t[0].pick - t[0].game.adp <= 0) return null;
+    if (t.length > 1) return { text: `The biggest draft bargains${soFar()} each came ${n1(t[0].pick - t[0].game.adp)} picks later than in other Fantasy Critic leagues: ${list(t.map((r) => `${r.player} with ${gname(r)} (${r.y})`))}${ipRows(t)}.`, num: n1(t[0].pick - t[0].game.adp) };
+    const r = t[0];
+    return { text: `The biggest draft bargain${soFar()}: ${r.player} took ${gname(r)} at pick ${r.pick} in ${r.y}. Other Fantasy Critic leagues took it at pick ${n1(r.game.adp)} on average, and ${adpTail(r)}`, gameKey: r.g, player: r.player, num: 'pick ' + r.pick };
+  });
+  F.push(() => {
+    const t = tops(adpPicks, (r) => r.game.adp - r.pick);
+    if (!t.length || t[0].game.adp - t[0].pick <= 0) return null;
+    if (t.length > 1) return { text: `The picks furthest ahead of other Fantasy Critic leagues${soFar()} each came ${n1(t[0].game.adp - t[0].pick)} picks sooner: ${list(t.map((r) => `${r.player} with ${gname(r)} (${r.y})`))}${ipRows(t)}.`, num: n1(t[0].game.adp - t[0].pick) };
+    const r = t[0];
+    return { text: `The pick furthest ahead of other leagues${soFar()}: ${r.player} took ${gname(r)} at pick ${r.pick} in ${r.y}. Other Fantasy Critic leagues took it at pick ${n1(r.game.adp)} on average, and ${adpTail(r)}`, gameKey: r.g, player: r.player, num: 'pick ' + r.pick };
+  });
+
+  // X11 picking the same game again the next season (dropped picks included)
+  F.push(() => {
+    const counts = new Map(), bestRun = new Map();
+    for (const rows of by(STD, (r) => (r.game && r.game.id) || gname(r).toLowerCase()).values()) {
+      for (const [plName, prows] of by(rows, (r) => r.player).entries()) {
+        const ys = uniq(prows.map((r) => r.y)).sort((a, b) => a - b);
+        let pairs_ = 0, run = 1, maxRun = 1, runEnd = ys[0];
+        for (let i = 1; i < ys.length; i++) {
+          if (ys[i] === ys[i - 1] + 1) {
+            pairs_++;
+            run++;
+            if (run > maxRun) { maxRun = run; runEnd = ys[i]; }
+          } else {
+            run = 1;
+          }
+        }
+        if (!pairs_) continue;
+        counts.set(plName, (counts.get(plName) || 0) + pairs_);
+        const cur = bestRun.get(plName);
+        if (!cur || maxRun > cur.len) {
+          const latest = prows.find((r) => r.y === runEnd) || prows[prows.length - 1];
+          bestRun.set(plName, { len: maxRun, from: runEnd - maxRun + 1, to: runEnd, name: gname(latest), g: latest.g });
+        }
+      }
+    }
+    const rows = [...counts.entries()].map(([k, n]) => ({ k, n, run: bestRun.get(k) }));
+    const t = tops(rows, (x) => x.n);
+    if (!t.length) return null;
+    if (t.length > 1) return { text: `${who(t.map((x) => x.k))} have each picked a game again the season after picking it ${pl(t[0].n, 'time')}, more than anyone${soFar()}${ipAll()}.`, num: pl(t[0].n, 'time') };
+    const m = t[0];
+    const extra = m.run && m.run.len >= 3 ? ` They picked ${m.run.name} in ${m.run.len} seasons in a row, ${m.run.from} to ${m.run.to}.` : '';
+    return { text: `${m.k} has picked a game again the season after picking it ${pl(m.n, 'time')}, more than anyone${soFar()}${ipAll()}.${extra}`, player: m.k, gameKey: m.run && m.run.len >= 3 ? m.run.g : undefined, num: pl(m.n, 'time') };
+  });
+
+  // X12 best game picked up the season after another player had it
+  F.push(() => {
+    const byIdYear = by(ACT, (r) => `${(r.game && r.game.id) || gname(r).toLowerCase()}|${r.y}`);
+    const moves = [];
+    for (const r of ACT) {
+      if (r.cs == null || r.pts <= 0) continue;
+      const gid = (r.game && r.game.id) || gname(r).toLowerCase();
+      const prev = uniq((byIdYear.get(`${gid}|${r.y - 1}`) || []).filter((o) => o.player !== r.player).map((o) => o.player));
+      if (prev.length) moves.push({ r, prev });
+    }
+    const t = tops(moves, (x) => x.r.pts);
+    if (!t.length) return null;
+    if (t.length > 1) return { text: `The best games picked up the season after someone else had them${soFar()} each earned ${s1(t[0].r.pts)} points: ${list(t.map((x) => `${gname(x.r)}, ${who(x.prev)} in ${x.r.y - 1} then ${x.r.player} in ${x.r.y}`))}${ipRows(t.map((x) => x.r))}.`, num: s1(t[0].r.pts) };
+    const x = t[0];
+    return { text: `${gname(x.r)} is the best game${soFar()} that anyone picked up the season after someone else had it. ${who(x.prev)} had it in ${x.r.y - 1}, and it scored ${sc(x.r.cs)} for ${x.r.player} in ${x.r.y}: ${s1(x.r.pts)} points${ip(x.r.y)}.`, gameKey: x.r.g, player: x.r.player, num: s1(x.r.pts) };
+  });
+
+  // X13 latest bid before a processing run (bid timestamp to the run's timestamp)
+  F.push(() => {
+    const timed = allBids
+      .filter((b) => b.ts && b.s && b.s.t)
+      .map((b) => ({ b, y: b.y, dt: (Date.parse(b.s.t) - Date.parse(b.ts)) / 1000 }))
+      .filter((x) => x.dt > 0);
+    const t = tops(timed, (x) => x.dt, 1);
+    if (!t.length) return null;
+    const gn = (b) => ((game(b.g) || {}).n || 'a game').trim();
+    const gap = (dt) => dur(Math.round(dt / 60) * 60);
+    if (t.length > 1) return { text: `The latest bids anyone has placed${soFar()} came ${gap(t[0].dt)} before the bids were processed: ${list(t.map((x) => `${x.b.pl}'s $${x.b.amt} on ${gn(x.b)} (${x.y})`))}${ipYears(t.map((x) => x.y))}.`, num: gap(t[0].dt) };
+    const x = t[0];
+    return { text: `The latest bid anyone has placed${soFar()}: ${x.b.pl} bid $${x.b.amt} on ${gn(x.b)} in ${x.y}, ${gap(x.dt)} before the bids were processed. The bid ${x.b.ok ? 'won' : 'lost'}${ip(x.y)}.`, gameKey: x.b.g, player: x.b.pl, num: gap(x.dt) };
+  });
+
+  // X14 most bids by one publisher on one bidding night
+  F.push(() => {
+    const nights = [];
+    for (const y of YEARS) for (const s of Y(y).sets) {
+      for (const [plName, a] of by(s.bids.filter((b) => b.pl), (b) => b.pl).entries()) {
+        nights.push({ y, s, pl: plName, count: a.length, won: a.filter((b) => b.ok).length });
+      }
+    }
+    const t = tops(nights, (x) => x.count);
+    if (!t.length || t[0].count < 2) return null;
+    const n = t[0].count;
+    if (t.length > 1) return { text: `The most bids anyone has made on one bidding night${soFar()} is ${n}, by ${list(t.map((x) => `${x.pl} on ${setWhen(x.s)}`))}${ipYears(t.map((x) => x.y))}.`, num: String(n) };
+    const m = t[0];
+    return { text: `${m.pl} made ${pl(n, 'bid')} on ${setWhen(m.s)}, the most anyone has made on one bidding night${soFar()}. ${m.won} of them won${ip(m.y)}.`, player: m.pl, num: pl(n, 'bid') };
+  });
+
+  // X15 bids that named a game to drop if they won (conditional drops)
+  F.push(() => {
+    const cdBids = allBids.filter((b) => b.cd);
+    if (!cdBids.length) return null;
+    const won = cdBids.filter((b) => b.ok).length;
+    const head = `${pl(cdBids.length, 'bid')} ${cdBids.length === 1 ? 'has' : 'have'} named a game to drop if the bid won, and ${won} of them won${ipAll()}.`;
+    const scored = cdBids
+      .map((b) => ({ b, cs: b.cd.cs ?? (game(b.cd.g) ? game(b.cd.g).cs : null) }))
+      .filter((x) => x.cs != null);
+    const best = tops(scored, (x) => x.cs);
+    if (best.length === 1) {
+      const x = best[0], target = game(x.b.g) || {};
+      const tName = (target.n || 'another game').trim() + (target.cs != null ? ` (${sc(target.cs)})` : '');
+      const how = x.b.ok ? `which ${x.b.pl} dropped in ${x.b.y} for a $${x.b.amt} bid on ${tName}` : `which ${x.b.pl} offered in ${x.b.y} with a $${x.b.amt} bid on ${tName} that lost`;
+      return { text: `${head} The highest-scoring game put up this way was ${x.b.cd.n.trim()} (${sc(x.cs)}), ${how}.`, gameKey: x.b.cd.g, player: x.b.pl, num: pl(cdBids.length, 'bid') };
+    }
+    const topUser = tops([...by(cdBids, (b) => b.pl).entries()], ([, a]) => a.length);
+    if (!topUser.length) return { text: head, num: pl(cdBids.length, 'bid') };
+    const uTail = topUser.length > 1 ? `${who(topUser.map(([k]) => k))} did it the most, ${topUser[0][1].length} times each.` : `${topUser[0][0]} did it the most: ${topUser[0][1].length} times.`;
+    return { text: `${head} ${uTail}`, player: topUser.length === 1 ? topUser[0][0] : undefined, num: pl(cdBids.length, 'bid') };
+  });
+
+  // X16 biggest fall from peak hype factor (hype factor is the latest value in the export, not dated)
+  F.push(() => {
+    const hd = uniqueGames(ACT.filter((r) => r.game && r.game.peak != null && r.game.hype != null));
+    const t = tops(hd, (r) => r.game.peak - r.game.hype);
+    if (!t.length || t[0].game.peak - t[0].game.hype <= 0) return null;
+    if (t.length > 1) return { text: `${list(t.map((r) => `${gname(r)} (${r.player}, ${r.y})`))} have each fallen ${n1(t[0].game.peak - t[0].game.hype)} below their peak hype factor, the most of any game the league kept${soFar()}${ipRows(t)}.`, num: n1(t[0].game.peak - t[0].game.hype) };
+    const r = t[0];
+    return { text: `${gname(r)}'s hype factor has dropped from a peak of ${n1(r.game.peak)} to ${n1(r.game.hype)}, the biggest fall of any game the league kept${soFar()}. ${r.player} had it in ${r.y}${ip(r.y)}.`, gameKey: r.g, player: r.player, num: n1(r.game.peak) };
+  });
+
+  // X18 largest share of brand-new franchises (New Gaming Franchise tag) among kept standard games
+  F.push(() => {
+    const rows = PL.map((p) => {
+      const a = ACT.filter((r) => r.player === p && r.game);
+      if (a.length < 10) return null;
+      const nf = a.filter((r) => r.game.tags.includes('New Gaming Franchise')).length;
+      return { p, nf, n: a.length, v: nf / a.length };
+    }).filter(Boolean);
+    const t = tops(rows, (x) => x.v);
+    if (!t.length || !t[0].nf) return null;
+    const pct = Math.round(t[0].v * 100);
+    if (t.length > 1) return { text: `${who(t.map((x) => x.p))} pick the most brand-new series${soFar()}: ${pct}% of the games they kept start a new franchise${ipAll()}.`, num: pct + '%' };
+    const m = t[0];
+    return { text: `${m.p} picks the most brand-new series${soFar()}. ${m.nf} of the ${m.n} games they kept (${pct}%) start a new franchise${ipAll()}.`, player: m.p, num: pct + '%' };
+  });
+
+  // X19 largest share of remakes, reimaginings and expansion packs among kept standard games
+  F.push(() => {
+    const RE = ['Remake', 'Reimagining', 'Partial Remake'];
+    const rows = PL.map((p) => {
+      const a = ACT.filter((r) => r.player === p && r.game);
+      if (a.length < 10) return null;
+      const re = a.filter((r) => r.game.tags.some((tg) => RE.includes(tg))).length;
+      const ex = a.filter((r) => r.game.tags.includes('Expansion Pack')).length;
+      const cnt = a.filter((r) => r.game.tags.some((tg) => RE.includes(tg) || tg === 'Expansion Pack')).length;
+      return { p, cnt, re, ex, n: a.length, v: cnt / a.length };
+    }).filter(Boolean);
+    const t = tops(rows, (x) => x.v);
+    if (!t.length || !t[0].cnt) return null;
+    const pct = Math.round(t[0].v * 100);
+    if (t.length > 1) return { text: `${who(t.map((x) => x.p))} pick the most remakes and expansion packs${soFar()}: ${pct}% of the games they kept${ipAll()}.`, num: pct + '%' };
+    const m = t[0];
+    const split = m.re + m.ex === m.cnt ? ` That is ${pl(m.re, 'remake or reimagining', 'remakes or reimaginings')} and ${pl(m.ex, 'expansion pack')}${ipAll()}.` : '';
+    return { text: `${m.p} picks the most remakes and expansion packs${soFar()}: ${m.cnt} of the ${m.n} games they kept (${pct}%)${split ? '' : ipAll()}.${split}`, player: m.p, num: pct + '%' };
+  });
+
   return F;
 }
 

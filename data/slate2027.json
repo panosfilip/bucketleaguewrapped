@@ -1,0 +1,1366 @@
+{
+ "note": "Games Fantasy Critic lists as not released and not expected in 2026, taken from its 2026 master game list and sorted by hype factor. League-banned tags are left out. This is the pool for the predicted 2027 draft. Regenerate with gemini-removed/pool.mjs.",
+ "source": "https://www.fantasycritic.games/api/game/MasterGameYear/2026",
+ "fetched": "2026-12-01",
+ "verified": true,
+ "games": [
+  {
+   "name": "The Duskbloods",
+   "id": "617c9ff1-97df-4017-81e3-2dc28b4bb4d9",
+   "est": "2027",
+   "rd": null,
+   "hype": 55.7,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "r7GOgf",
+   "cov": "e109ce0c-9ed7-4c58-83c9-7f1f9e4d0909.png"
+  },
+  {
+   "name": "Fable",
+   "id": "842252c8-e318-4ccb-9837-25908540f81b",
+   "est": "2027-02-23",
+   "rd": "2027-02-23",
+   "hype": 44.3,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "9UxR00",
+   "cov": "b9425fd5-ea51-4011-842f-fe28aae18d65.jpg"
+  },
+  {
+   "name": "Persona 4 Revival",
+   "id": "cf83edb5-6ed0-4bf7-aafb-421365c9ae0a",
+   "est": "2027-02-18",
+   "rd": "2027-02-18",
+   "hype": 30.7,
+   "tags": [
+    "Remake"
+   ],
+   "tok": "YtpYFh",
+   "cov": "3b662bd9-4447-41bf-ac0a-00ffd7584afe.jpg"
+  },
+  {
+   "name": "Witchbrook",
+   "id": "be7124e5-7537-4b25-989a-d88bb0715eb8",
+   "est": "2027-01-28",
+   "rd": "2027-01-28",
+   "hype": 30.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "IWroz1",
+   "cov": "7302cc99-885c-4fcc-97c2-a4b60d835fa5.jpg"
+  },
+  {
+   "name": "Tomb Raider: Legacy of Atlantis",
+   "id": "ec329668-0148-4145-a08b-89d27f85a55d",
+   "est": "2027-02-12",
+   "rd": "2027-02-12",
+   "hype": 22.5,
+   "tags": [
+    "Reimagining"
+   ],
+   "tok": "WjGbbn",
+   "cov": "f47774b0-94de-4fe3-a400-25df22f5a012.jpg"
+  },
+  {
+   "name": "Kena: Scars of Kosmora",
+   "id": "897de669-2c3c-4a3b-853c-cd236b6492d0",
+   "est": "2027",
+   "rd": null,
+   "hype": 18.7,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "yjueeH",
+   "cov": "c85b917a-d24a-46b6-ae4b-fb73a8e74a29.jpeg"
+  },
+  {
+   "name": "Pokémon Winds and Waves",
+   "id": "203a089d-3b27-4e57-9dc0-2f717f74d733",
+   "est": "2027",
+   "rd": null,
+   "hype": 13.3,
+   "tags": [
+    "New Game"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "Ontos",
+   "id": "b6e13ab7-8abe-4aae-9073-bc52698b2379",
+   "est": "2027",
+   "rd": null,
+   "hype": 12.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "oJfgep",
+   "cov": "eabf2362-0b3a-422b-9ec8-73239b58a54e.jpg"
+  },
+  {
+   "name": "At Fate's End",
+   "id": "dc9b6501-4f7c-4a81-9de6-f0ace48c22af",
+   "est": "2027",
+   "rd": null,
+   "hype": 12,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "hGZDgA",
+   "cov": "e47df52a-032d-4743-abdb-3d099fa44459.jpg"
+  },
+  {
+   "name": "Neverway",
+   "id": "1f9be424-2b7a-4522-9afe-671355e37cdc",
+   "est": "2027",
+   "rd": null,
+   "hype": 8.4,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "9FG00y",
+   "cov": "33dd7228-23d5-4d55-8266-71da0c65faff.jpg"
+  },
+  {
+   "name": "Danganronpa 2x2",
+   "id": "e7893c2d-1f24-4f68-a532-1f6648959477",
+   "est": "2027-01-14",
+   "rd": "2027-01-14",
+   "hype": 7.8,
+   "tags": [
+    "Remake"
+   ],
+   "tok": "thdGTf",
+   "cov": "abc607f0-4603-4551-8987-34304408ab32.jpg"
+  },
+  {
+   "name": "The Witcher 3: Wild Hunt - Songs of the Past",
+   "id": "9d1ff8e6-ec97-4ef4-ba42-bad27f4bf30a",
+   "est": "2027",
+   "rd": null,
+   "hype": 7.6,
+   "tags": [
+    "Expansion Pack"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "Bloodstained: The Scarlet Engagement",
+   "id": "816b188d-decf-4aa2-ac6e-0c7b3ab970e7",
+   "est": "2027",
+   "rd": null,
+   "hype": 7.5,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "yXOcvC",
+   "cov": "187130d5-9db2-4f1f-a46f-3f36077ba2f1.jpg"
+  },
+  {
+   "name": "Pony Island 2: Panda Circus",
+   "id": "ebb47bcd-cff9-493b-ae27-b25618713860",
+   "est": "2027-04-27",
+   "rd": "2027-04-27",
+   "hype": 6.5,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "4zbBcU",
+   "cov": "78990aab-2db3-4beb-b66a-415a6f1c5e67.jpg"
+  },
+  {
+   "name": "PVKK: Planetenverteidigungskanonenkommandant",
+   "id": "a141c0fc-8506-4d79-a944-17c14b8fa907",
+   "est": "2027",
+   "rd": null,
+   "hype": 6.3,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "Q8y1Ft",
+   "cov": "2be8d445-d1a5-41f7-acd2-efb60c2f93bb.jpg"
+  },
+  {
+   "name": "Lords of the Fallen II",
+   "id": "3692c254-a159-4649-825b-e8be763995dd",
+   "est": "April 2027",
+   "rd": null,
+   "hype": 6.2,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "wMr4h5",
+   "cov": "16381ba5-a994-417f-8eac-4c823f8a5249.jpg"
+  },
+  {
+   "name": "Mariachi Legends",
+   "id": "b236863b-fec4-4feb-ba76-a01e74397890",
+   "est": "2027-04-27",
+   "rd": "2027-04-27",
+   "hype": 5.6,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "lS8qNW",
+   "cov": "709ca483-a474-4f47-8216-73539cd87681.jpg"
+  },
+  {
+   "name": "Total War: WARHAMMER 40,000",
+   "id": "3bf41aef-2ca1-49de-96c3-a7a7ba4b5dbd",
+   "est": "2027",
+   "rd": null,
+   "hype": 5.4,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "GGtwhD",
+   "cov": "e73b1fc3-e682-408c-a076-44bd3a3cc821.jpg"
+  },
+  {
+   "name": "Grave Seasons",
+   "id": "c10eb5d5-15cf-4dd7-9608-90dc048ce6e5",
+   "est": "2027-03-09",
+   "rd": "2027-03-09",
+   "hype": 5.4,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "4YKgrQ",
+   "cov": null
+  },
+  {
+   "name": "Judas",
+   "id": "cfdea47a-a32c-4a16-a9d7-5b9a439f2da1",
+   "est": "2027 or Later",
+   "rd": null,
+   "hype": 5,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "dNamm1",
+   "cov": "de00d9e6-3a99-4662-a118-b328fdf7f434.jpg"
+  },
+  {
+   "name": "Clockwork Revolution",
+   "id": "eff1b871-aa30-4253-a6e9-0d9f1c97adf8",
+   "est": "2027",
+   "rd": null,
+   "hype": 4.5,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "O8SxV7",
+   "cov": "2abf43ad-d4a4-462c-8cc8-47a52fef3646.jpg"
+  },
+  {
+   "name": "Out of Words",
+   "id": "5b229a90-c91b-4733-a7d4-8d53cbe36bf2",
+   "est": "Early 2027",
+   "rd": null,
+   "hype": 4.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "xsxbjD",
+   "cov": null
+  },
+  {
+   "name": "Blighted",
+   "id": "be2780a5-bc17-4b06-97b6-bb563e65da12",
+   "est": "2027",
+   "rd": null,
+   "hype": 3.9,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "wO1wNi",
+   "cov": "5ad3f4cb-a50a-4998-b801-4c7b06097f82.jpg"
+  },
+  {
+   "name": "Persona 6",
+   "id": "1032d9e0-6598-4284-9460-daa3342c7283",
+   "est": "2027 or Later",
+   "rd": null,
+   "hype": 3.7,
+   "tags": [
+    "New Game"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "Stranger than Heaven",
+   "id": "76e786a5-668d-4a30-947c-dd47232e4a03",
+   "est": "2027-01-15",
+   "rd": "2027-01-15",
+   "hype": 3,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "Y4kjtH",
+   "cov": "eba5524a-b29d-440c-9c92-f10665e0a553.jpg"
+  },
+  {
+   "name": "Monster Hunter Wilds: Ascendance",
+   "id": "e48941fa-d00d-40c8-90bf-267947f3264a",
+   "est": "2027",
+   "rd": null,
+   "hype": 3,
+   "tags": [
+    "Expansion Pack"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "Demon Bluff",
+   "id": "48fc56e1-4f2e-41b2-8537-1c7352818c52",
+   "est": "Q1 2027",
+   "rd": null,
+   "hype": 2.8,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "OO9IZr",
+   "cov": "4ad432a2-e3fa-4d30-bc0b-1e5e17ee8b97.jpg"
+  },
+  {
+   "name": "Marvel 1943: Rise of Hydra",
+   "id": "235bda4b-092a-419e-9d2f-0a550278faeb",
+   "est": "2027 or Later",
+   "rd": null,
+   "hype": 2.7,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "sDp1w3",
+   "cov": "7eeba1df-b7be-4ab5-a409-b17193b59933.png"
+  },
+  {
+   "name": "Golf With Your Friends 2",
+   "id": "d5edcfe0-ab52-487c-9206-edafa26f5fc3",
+   "est": "2027",
+   "rd": null,
+   "hype": 2.1,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "ixvdvo",
+   "cov": "56d72378-d5ba-4a9b-b786-d797844f6715.jpg"
+  },
+  {
+   "name": "About Fishing",
+   "id": "9734f8e7-2e58-4d1d-ba10-1dcad243d683",
+   "est": "2027",
+   "rd": null,
+   "hype": 2.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "qgXt3r",
+   "cov": "63b8ff45-d97c-4c52-aae8-d143e8fc5fe2.jpg"
+  },
+  {
+   "name": "Kingdom Hearts IV",
+   "id": "10d878d0-346a-4294-b4ab-e91fae7734c6",
+   "est": "Late 2027",
+   "rd": null,
+   "hype": 2,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "xTfXPh",
+   "cov": "49248e97-426f-4de2-840b-a921424a1cbf.png"
+  },
+  {
+   "name": "Metro 2039",
+   "id": "2d1f6f01-6d2b-400b-8db0-c19a50d79406",
+   "est": "2027-02-04",
+   "rd": "2027-02-04",
+   "hype": 1.9,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "XmMen3",
+   "cov": "128986b5-23b4-48db-8551-80e687c38ff0.jpg"
+  },
+  {
+   "name": "Final Fantasy VII Revelation",
+   "id": "1a3244d3-7b3c-4eac-9dbb-d04b5283cb7c",
+   "est": "2027-04-08",
+   "rd": "2027-04-08",
+   "hype": 1.9,
+   "tags": [
+    "Reimagining"
+   ],
+   "tok": "a20kKK",
+   "cov": "a9d15d4b-3d6b-423d-9804-f6087036b711.jpg"
+  },
+  {
+   "name": "Showa American Story",
+   "id": "65681584-6783-4d3c-a9d8-3431ac454b7b",
+   "est": "2027-10-28",
+   "rd": "2027-10-28",
+   "hype": 1.8,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "tUawQC",
+   "cov": "3a99a073-5262-4657-a6ad-a5240d277157.jpg"
+  },
+  {
+   "name": "Squadron 42 (Star Citizen)",
+   "id": "666d137b-94af-4f0c-b902-eee9d76ebf70",
+   "est": "Q2 2027",
+   "rd": null,
+   "hype": 1.5,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "kX26JL",
+   "cov": "32b44de9-1f72-45ea-a4ef-8e5c24cac25d.jpg"
+  },
+  {
+   "name": "Decapolice",
+   "id": "74b900ea-24bf-436a-a5a4-aa81ac5d07c8",
+   "est": "2027",
+   "rd": null,
+   "hype": 1.4,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "rhri3o",
+   "cov": "95ae066f-9e9c-4f3d-919f-9f5204f21106.png"
+  },
+  {
+   "name": "Turok: Origins",
+   "id": "b9d5b4c7-dac1-4288-b6ac-39a49a5c9212",
+   "est": "Spring 2027",
+   "rd": null,
+   "hype": 1.2,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "0FTYK5",
+   "cov": "23155f6a-e801-4f6f-819e-dca970a92838.jpg"
+  },
+  {
+   "name": "Warhammer 40,000: Dark Heresy",
+   "id": "a5b7b08c-b2f2-4ad4-930f-acf4aad3352f",
+   "est": "2027-01-28",
+   "rd": "2027-01-28",
+   "hype": 1.1,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "eFLp5o",
+   "cov": "2975792c-d3ac-48ce-817e-a18dd6b06d1a.jpg"
+  },
+  {
+   "name": "The Expanse: Osiris Reborn",
+   "id": "e5b31f42-3027-49db-bd47-b21855e05880",
+   "est": "Spring 2027",
+   "rd": null,
+   "hype": 1.1,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "1NLHB8",
+   "cov": "2db4e2b5-b5cc-4c6c-b838-f51f6d5d1c0b.jpg"
+  },
+  {
+   "name": "He-Man and the Masters of the Universe: Dragon Pearl of Destruction",
+   "id": "36579e45-ab61-4eb6-9023-381534bdf5bd",
+   "est": "2027-02-04",
+   "rd": "2027-02-04",
+   "hype": 1,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "8ODZRP",
+   "cov": "1a10e984-80c0-46af-a17d-5ab156888bb0.jpg"
+  },
+  {
+   "name": "Trine 6: Together in Time",
+   "id": "6363d0ca-c1ba-458a-ae7c-c9f9adb24e53",
+   "est": "2027-03-04",
+   "rd": "2027-03-04",
+   "hype": 0.9,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "WQaf1g",
+   "cov": "df026d51-aac0-46a2-b5ca-93ac46fe4ee8.jpg"
+  },
+  {
+   "name": "Usual June",
+   "id": "b309f8d4-3a5c-42d3-98d7-e76640535af6",
+   "est": "2027-01-20",
+   "rd": "2027-01-20",
+   "hype": 0.9,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "RccupB",
+   "cov": "f3aec545-576b-408d-83b7-b8180ce8a172.jpg"
+  },
+  {
+   "name": "Metroid Ravenous",
+   "id": "4e403b32-7de8-4722-9f18-4c287817cab7",
+   "est": "2027-01-28",
+   "rd": "2027-01-28",
+   "hype": 0.8,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "QiKZOT",
+   "cov": "429fefd7-efa7-456b-8e87-34bb478ab8c6.jpg"
+  },
+  {
+   "name": "God of War Laufey",
+   "id": "8407a259-e0ba-4a89-a4b7-68ff403aecc8",
+   "est": "2027-05-20",
+   "rd": "2027-05-20",
+   "hype": 0.8,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "onJM6R",
+   "cov": "8f9f12a6-b965-46b5-8066-e9eae94b33bb.jpeg"
+  },
+  {
+   "name": "Chronoscript: The Endless End",
+   "id": "14f83805-581c-4096-b627-26b67fb5ee9c",
+   "est": "Summer 2027",
+   "rd": null,
+   "hype": 0.7,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "jpSnTV",
+   "cov": "4aad8c9b-0239-4a7e-b1e5-2ea6c1b1c0bf.jpg"
+  },
+  {
+   "name": "Final Fantasy XIV: Evercold",
+   "id": "47bf7fb7-47c5-4d7c-bfff-6ad424c4dfb8",
+   "est": "2027-02-23",
+   "rd": "2027-02-23",
+   "hype": 0.7,
+   "tags": [
+    "Expansion Pack"
+   ],
+   "tok": "xSA2Pq",
+   "cov": null
+  },
+  {
+   "name": "Croak",
+   "id": "f888ec67-796e-43d0-8f5d-d650eb5d72eb",
+   "est": "March 2027",
+   "rd": null,
+   "hype": 0.7,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "IvSxQP",
+   "cov": "d640b1ea-13d7-4416-a03d-26b92cdcf42e.jpg"
+  },
+  {
+   "name": "Fate/Extra Record",
+   "id": "e52fcec5-7ba5-4241-a4e5-9e932666d3bd",
+   "est": "2027-01-28",
+   "rd": "2027-01-28",
+   "hype": 0.7,
+   "tags": [
+    "Remake"
+   ],
+   "tok": "2a9LWk",
+   "cov": "04670a8e-5001-4576-97c5-bd6ce5bd68fb.jpg"
+  },
+  {
+   "name": "Threads of Time",
+   "id": "744e3536-5f96-4f13-b7ec-687ff20a255c",
+   "est": "Summer 2027",
+   "rd": null,
+   "hype": 0.7,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "MGedX4",
+   "cov": "c1056ea1-ed92-4de3-a1e7-ec24dddae8b5.jpg"
+  },
+  {
+   "name": "Xenoblade Genesis",
+   "id": "1ffab675-3e77-4f65-a8d9-3a9f2022377f",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.6,
+   "tags": [
+    "New Game"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "Tropico 7",
+   "id": "5b4b269c-f7d5-4fa2-b189-e64529eceec3",
+   "est": "2027-01-28",
+   "rd": "2027-01-28",
+   "hype": 0.6,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "9ajgmG",
+   "cov": "4729aeca-7ee5-4528-9949-4df9e02695ce.jpg"
+  },
+  {
+   "name": "Game of Thrones: War for Westeros",
+   "id": "80847be0-bb8d-4dbe-8173-bc473f00ed5e",
+   "est": "Early 2027",
+   "rd": null,
+   "hype": 0.6,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "FTdrzx",
+   "cov": "85e95644-48fa-4390-93e2-0c2d9ec00164.jpg"
+  },
+  {
+   "name": "Parasite Mutant",
+   "id": "e2d6f5a0-c32b-4bfa-b5e0-0589dc710c5f",
+   "est": "2027 or Later",
+   "rd": null,
+   "hype": 0.6,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "OGz2pY",
+   "cov": "c6d79509-9254-4814-b9f7-ef4f1aa1ef42.jpg"
+  },
+  {
+   "name": "Spyro: A Realm Beyond",
+   "id": "7d20db9c-e76d-44b8-ad49-44eb60313912",
+   "est": "Spring 2027",
+   "rd": null,
+   "hype": 0.5,
+   "tags": [
+    "New Game"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "JUJUTSU KAISEN RUMBLE: SURVIVATON",
+   "id": "ac744f0e-f4bb-4ee5-b6b8-e0f18ffe9d1a",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.5,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "kpobgi",
+   "cov": "21f4ba63-f25e-4011-a4f6-ac3c213be546.jpg"
+  },
+  {
+   "name": "The Wolf Among Us 2",
+   "id": "3eff10fa-6fc7-44ea-9a30-3d52cb331d9f",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.5,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "B3VHIt",
+   "cov": "c3849de6-257c-4895-8cc8-649da0b6cede.jpg"
+  },
+  {
+   "name": "Crowsworn",
+   "id": "a378749d-4e10-48ea-ac34-805212bbe93b",
+   "est": "2027 or Later",
+   "rd": null,
+   "hype": 0.5,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "02rLks",
+   "cov": "404d6935-04d9-464d-823e-f73d764cb399.jpg"
+  },
+  {
+   "name": "Acts of Blood",
+   "id": "31b9827b-274e-4eb8-bc50-7780d088d7ce",
+   "est": "Spring 2027",
+   "rd": null,
+   "hype": 0.4,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "66Xd6o",
+   "cov": "110ff9a5-3b3a-4a0c-8b43-35ccbbe27f82.jpg"
+  },
+  {
+   "name": "ILL",
+   "id": "159cbb12-f538-4082-8ddc-b594601cd811",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.4,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "Imo3Th",
+   "cov": "84122e6d-e043-4c0b-9187-c6e8a8bbfb80.jpg"
+  },
+  {
+   "name": "Inkblood",
+   "id": "ba6a045e-df2d-490d-943f-55da254281b0",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.4,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "9cc4TX",
+   "cov": "6e6ff57f-3ace-4faa-a7c1-4454acf6ebe0.jpg"
+  },
+  {
+   "name": "Shadow of the Road",
+   "id": "b0e721c3-b20e-4b1c-a085-9753db390578",
+   "est": "2027-03-10",
+   "rd": "2027-03-10",
+   "hype": 0.4,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "e0Omys",
+   "cov": "49ab07dd-6454-4ae2-a2fe-b253826dd961.jpg"
+  },
+  {
+   "name": "Mars Tactics",
+   "id": "08aa0ec5-354d-46bb-81df-7993ea56c6a8",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.4,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "erFiAr",
+   "cov": "ce2d1b20-0063-424b-9e5e-9eca80e71bdc.jpg"
+  },
+  {
+   "name": "Ikuma - The Frozen Compass",
+   "id": "5a5c8324-f1ad-47d7-9bcd-57e80d5687e7",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.3,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "nxzNm8",
+   "cov": "a9c13375-2b43-4a90-8fce-b0b17fe459cb.jpg"
+  },
+  {
+   "name": "Resident Evil Veronica",
+   "id": "5ce83442-4313-42b4-a870-7e6183684c9c",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.3,
+   "tags": [
+    "Reimagining"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "Decrepit",
+   "id": "0524c427-67bc-4c5c-bfbb-27c0f2112b9d",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.3,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "K4xKSY",
+   "cov": "4ab7f8a1-1a78-4564-9a30-1545f9a886b3.jpg"
+  },
+  {
+   "name": "Join Us",
+   "id": "d5aa06b7-a7f5-476c-a16d-3bdd38f7ab2b",
+   "est": "March 2027",
+   "rd": null,
+   "hype": 0.3,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "lN99DW",
+   "cov": "d5cc6aaa-4ff8-4474-a26d-ad8b042c6066.jpg"
+  },
+  {
+   "name": "Vikings On Trampolines",
+   "id": "9b23ebc3-24e2-46e4-a75e-050e64d3eb3e",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.3,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "khZD1S",
+   "cov": "7e20b1d8-3e21-4aee-b68f-1d1a4aa1c13a.jpg"
+  },
+  {
+   "name": "Rizz Dungeon: Skeleton Key to My Heart",
+   "id": "3d478adb-973d-4d87-90c4-8ce37c74d17c",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.3,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "XZJGIs",
+   "cov": "adeb97a3-d63e-4b61-9fe2-c295de5a9aa4.jpg"
+  },
+  {
+   "name": "Battle Vision",
+   "id": "e5550580-80ed-433a-a9c5-e488d678ef3a",
+   "est": "Q2 2027",
+   "rd": null,
+   "hype": 0.3,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "Nxng5y",
+   "cov": "4b37f387-99f9-4b5f-82b5-d0dc06feefbc.jpg"
+  },
+  {
+   "name": "Tenjutsu",
+   "id": "a88b11e8-9731-4b63-a72a-605c639f4a4c",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.3,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "mQ81kZ",
+   "cov": "91881279-6c68-4f3a-802a-ac1fd64c6d2b.jpg"
+  },
+  {
+   "name": "Holstin",
+   "id": "7d93cbec-188d-4f90-96db-11fc0d50e542",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "hpOA5S",
+   "cov": "8bf11a57-9aa4-486a-9811-c29002344031.jpg"
+  },
+  {
+   "name": "Arcane Eats",
+   "id": "25054d47-1c1b-4b2b-b9b0-02aab189af4c",
+   "est": "Q1 2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "XgK9Uj",
+   "cov": "c6ed2d99-1d81-488e-ab4c-92ed1932e603.jpg"
+  },
+  {
+   "name": "The Secret of Weepstone",
+   "id": "71adc912-966e-4dce-bcc9-0decc3a7b57f",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "k2EQas",
+   "cov": "33a89e8d-087b-46ce-afa5-00d9d6f94095.jpg"
+  },
+  {
+   "name": "Road Kings",
+   "id": "a65dd5ce-ba1d-48dd-8fb5-6b2298e960aa",
+   "est": "2027-03-11",
+   "rd": "2027-03-11",
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "2urrMI",
+   "cov": "31fd6b30-9a15-4006-adaf-298130ff8f22.jpg"
+  },
+  {
+   "name": "Rockbeasts",
+   "id": "aba6311e-aca8-4d47-8aab-3484a87b0f0d",
+   "est": "January 2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "go5tyG",
+   "cov": "6beb610a-335e-419e-9b44-358e795706b7.jpg"
+  },
+  {
+   "name": "We Are So Cooked (Dwarven Brothers Game)",
+   "id": "24a1c430-db5e-418c-816c-a6531cb2f6b1",
+   "est": "January 2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "Samurai Pizza Cats: Blast from the Past!",
+   "id": "966d5a62-f8c2-4bea-a681-5d983f21163b",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "a0dsWf",
+   "cov": "1a33d8b3-d468-4aca-9ffc-d4deabf09090.jpg"
+  },
+  {
+   "name": "Sublustrum",
+   "id": "33f4e9dd-0493-474e-87cd-3a636775f8d3",
+   "est": "Q1 2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "Remake"
+   ],
+   "tok": "wbNg12",
+   "cov": "ffc0f0ec-6903-46ac-b282-8565a134241b.jpg"
+  },
+  {
+   "name": "Zwaard",
+   "id": "d42a9db7-ff2f-4edc-a01f-cd051f4141ed",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "vAKP2l",
+   "cov": "c1244b9a-9c1c-4259-925d-559318ef4b24.jpg"
+  },
+  {
+   "name": "Haunted Paws",
+   "id": "aaa53c5c-feda-4d82-87e5-8077747f5a34",
+   "est": "May 2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "6SIYEh",
+   "cov": "4e96efa0-0305-4c5a-aefc-a3a1b1bf08f0.jpg"
+  },
+  {
+   "name": "Buster Jam",
+   "id": "4c407ff4-8438-48f1-8429-c143868f886b",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "Darksiders 4",
+   "id": "5898c148-514d-434d-8c4a-e3d5b63bb856",
+   "est": "2027 or 2028",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "Q3UW6N",
+   "cov": "662df529-d7fa-4ad4-9cf8-61b1d4f8940c.jpg"
+  },
+  {
+   "name": "Erosion",
+   "id": "28038a99-7be5-4331-9a8b-dd2e0f52c3a1",
+   "est": "Early 2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "bvfNUJ",
+   "cov": "b94edc16-f4c2-4e07-8c99-2a1e637a3b81.jpg"
+  },
+  {
+   "name": "My Time at Evershine",
+   "id": "abbb8fcb-3b97-4586-9edf-e7b194f59dc0",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "eQzf69",
+   "cov": "2f2cdf8a-dab0-4c29-8585-e13658c8aeaf.jpg"
+  },
+  {
+   "name": "Long Gone",
+   "id": "d969ee44-8456-4ff2-96f1-6259a639c721",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "iqcVmH",
+   "cov": "1397b7cf-3ce2-4813-b77f-ac08c26e527e.jpg"
+  },
+  {
+   "name": "My Arms Are Longer Now",
+   "id": "4513bdf9-07ca-4480-8db4-81b433f2883f",
+   "est": "2027-03-11",
+   "rd": "2027-03-11",
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "xExtnI",
+   "cov": "527b24da-e531-44f5-af9b-90d9571177a6.jpg"
+  },
+  {
+   "name": "Another Door",
+   "id": "55e2aae0-6805-4687-9971-4055b526ed0c",
+   "est": "Q1 2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "ax7VaI",
+   "cov": "01638d57-0720-471e-81af-98e4b9589c87.jpg"
+  },
+  {
+   "name": "Stage Fright",
+   "id": "d8d7b788-3cf7-4b83-8db2-6fad1cc465fb",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.2,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "zdEXqW",
+   "cov": "49c72793-81a3-46b5-9e82-3fd35c98757a.jpg"
+  },
+  {
+   "name": "Cook, Serve, Delicious: Remustard!",
+   "id": "18401d70-6151-4a4b-b1a5-fa97a4e62a01",
+   "est": "2027-01-18",
+   "rd": "2027-01-18",
+   "hype": 0.2,
+   "tags": [
+    "Remake"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "Chrono Odyssey",
+   "id": "0cb9f85f-00ff-4d55-86de-d94a97cccb9e",
+   "est": "Q2 2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "nS4zpA",
+   "cov": "c5f79180-7f39-48f2-bd40-96507e3569a5.jpg"
+  },
+  {
+   "name": "Hark the Ghoul",
+   "id": "1e6cb519-0a4e-4046-a437-4d11170753a6",
+   "est": "2027-01-21",
+   "rd": "2027-01-21",
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "pPNWS3",
+   "cov": "f39c133a-7288-453b-879e-381eba70d346.jpg"
+  },
+  {
+   "name": "HYPERyuki: Snowboard Syndicate",
+   "id": "b4a57127-6574-4b4f-8657-88932bdd419a",
+   "est": "Early 2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "VNmxxA",
+   "cov": "a227f3cc-6c78-423d-9f51-8ebe5ad1e488.jpg"
+  },
+  {
+   "name": "SPINE - This is Gun Fu",
+   "id": "0cafff33-03ef-469d-9286-5fc556ca3e75",
+   "est": "Summer 2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "Kitsune: The Journey of Adashino",
+   "id": "c872ca9f-a710-462e-b348-7679cc26570b",
+   "est": "Spring 2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "oVucKq",
+   "cov": "f6a52fcb-fcba-4ca1-8df6-a1589a548087.jpg"
+  },
+  {
+   "name": "ABYSS X ZERO",
+   "id": "76e8679e-e820-498a-a7c1-4e0814610e55",
+   "est": "Late 2027 or Later",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "IW3eFn",
+   "cov": "379ad697-4265-4718-a5e7-ad60933a2760.jpg"
+  },
+  {
+   "name": "State of Decay 3",
+   "id": "57082c37-46ab-42eb-a30f-1dd485dfc624",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Game"
+   ],
+   "tok": "uR328j",
+   "cov": "87db2bed-8c32-47b3-867c-7b5c1f0619e4.jpg"
+  },
+  {
+   "name": "Armatus",
+   "id": "328aecd2-fba2-44c5-8242-125fb571c6cd",
+   "est": "2027-01-07",
+   "rd": "2027-01-07",
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "HLcqA4",
+   "cov": "c5f35753-685a-4367-8e49-a7308bc49999.jpg"
+  },
+  {
+   "name": "Nonolith",
+   "id": "f625b786-5d31-41a9-85fc-fe4baf8724f6",
+   "est": "Q1 2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "iU9G5J",
+   "cov": "c6fda56b-fc73-45ff-a020-72cb3c14e4de.jpg"
+  },
+  {
+   "name": "ReVamp",
+   "id": "1df1ee52-0e36-4971-9b28-6309aef5321a",
+   "est": "2027-03-25",
+   "rd": "2027-03-25",
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "eoGJx4",
+   "cov": "82662a72-6028-4a98-8d51-6941530c904c.jpg"
+  },
+  {
+   "name": "Encryptid",
+   "id": "52f63477-c5da-4e5b-9cb5-e1737f9f634c",
+   "est": "2027-02-09",
+   "rd": "2027-02-09",
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "Burn-9",
+   "id": "ab7fdeec-c023-4fdc-8df8-71b67428dd8a",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "95DUO4",
+   "cov": "3fb93510-6778-4fa5-beb0-1d5ad234231c.jpg"
+  },
+  {
+   "name": "Mechborn",
+   "id": "d289cdcf-9bdc-45e1-ac5a-89bcbf96f5d0",
+   "est": "Q1 2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "9SDPzR",
+   "cov": "7fc16816-cbc2-41f7-89a8-28860ba2afde.jpg"
+  },
+  {
+   "name": "Vaunted",
+   "id": "da5543c1-8cf2-4798-a08f-83693c5dfb31",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "LAwJRX",
+   "cov": "f7cef1a4-387f-4d42-bd93-0b153c28f7a0.jpg"
+  },
+  {
+   "name": "Barkour",
+   "id": "e44a30e2-e9f9-4244-ba5e-582abffb9bec",
+   "est": "Q1 2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "MAxofe",
+   "cov": "970b7f16-420c-4844-bf32-59a99c08df36.jpg"
+  },
+  {
+   "name": "Virtua Fighter Crossroads",
+   "id": "ece5c4a5-832c-48a9-a30c-27fe0ef2cd8e",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Game"
+   ],
+   "tok": null,
+   "cov": null
+  },
+  {
+   "name": "THE LIFT: Supernatural Handyman Simulator",
+   "id": "bd905246-37f1-4705-9a97-9af13049d75a",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "W2vUCv",
+   "cov": "9ba2f9bd-a687-4bab-95a6-77d48fe13765.jpg"
+  },
+  {
+   "name": "CALX",
+   "id": "95417208-7a4f-44af-bdf8-f38bff778c96",
+   "est": "2027-01-21",
+   "rd": "2027-01-21",
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "cIb9RJ",
+   "cov": "8ec1c667-4e36-414e-ac20-e55e8c7378a9.jpg"
+  },
+  {
+   "name": "Stip",
+   "id": "40b57042-69e8-40f3-a97f-945441fa94db",
+   "est": "2027-01-20",
+   "rd": "2027-01-20",
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "Jw7gzn",
+   "cov": "bb7ed2bf-d020-41e1-b014-60ec9aaabdc4.jpg"
+  },
+  {
+   "name": "Lelu",
+   "id": "6500ea94-9823-4285-99ef-1f9537acaec1",
+   "est": "2027-01-21",
+   "rd": "2027-01-21",
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "aSnugT",
+   "cov": "d8b00663-d34f-4dc4-ace8-aad7f51e04e3.jpg"
+  },
+  {
+   "name": "Light Odyssey",
+   "id": "84ede795-ba6f-4f88-8724-66b6a9779dfb",
+   "est": "2027",
+   "rd": null,
+   "hype": 0.1,
+   "tags": [
+    "New Gaming Franchise"
+   ],
+   "tok": "OwSBmL",
+   "cov": "c13f5c2d-89a2-4466-aba8-23a019bace61.jpg"
+  }
+ ],
+ "publisherNamesNote": "Joke publisher names for the predicted season, one per player, written by hand. Each is tied to one trait of that player's DNA (axis:key, as computed in src/lib/predict2027.mjs). A name is used only while that trait is still above the league average for the player; otherwise the player's current publisher name is shown.",
+ "publisherNames": [
+  {
+   "player": "Rhialto",
+   "name": "Level Grind & Sons",
+   "trait": "genre:jrpg"
+  },
+  {
+   "player": "Flameforth",
+   "name": "Gotta Remake 'Em All Inc.",
+   "trait": "type:remake"
+  },
+  {
+   "player": "Tsukuyomi",
+   "name": "Adeptus Backlogus",
+   "trait": "house:warhammer"
+  },
+  {
+   "player": "Zaratoth",
+   "name": "Just One More Turn Ltd",
+   "trait": "genre:strategy"
+  },
+  {
+   "player": "pepe90gr",
+   "name": "Hey, Listen! Games",
+   "trait": "house:nintendo"
+  },
+  {
+   "player": "Shadowsong",
+   "name": "Loot Goblin Holdings",
+   "trait": "genre:wrpg"
+  },
+  {
+   "player": "Tsuyomaru",
+   "name": "Wishlist Now Ltd",
+   "trait": "house:indie"
+  }
+ ]
+}

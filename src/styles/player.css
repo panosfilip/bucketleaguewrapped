@@ -1,0 +1,25 @@
+.player { max-width: 760px; margin: 0 auto; padding: 18px 16px 56px; }
+.player-back { margin: 0 0 14px; font-size: 0.875rem; }
+.player h1 { display: flex; align-items: center; gap: 12px; }
+.player-dot { width: 18px; height: 18px; }
+.player .lede { margin-top: 8px; }
+.player-nav { margin: 14px 0 6px; }
+.player-nav .chip { text-decoration: none; color: #fff; display: inline-flex; align-items: center; gap: 6px; }
+.player-nav .chip[aria-current="page"] { background: var(--gold); color: #000; border-color: var(--gold); }
+.player-sec { margin-top: 28px; }
+.player-sec h2 { margin-bottom: 8px; font-size: 1.25rem; }
+.player-sec .fc-table { width: 100%; }
+.player-sec td { vertical-align: middle; }
+.player-live { margin-left: 8px; }
+.player-label { width: 34%; font-weight: 700; }
+.player-rowlabel { display: block; }
+.player-game { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.player-cov { flex: none; width: 34px; height: 51px; object-fit: cover; }
+.player-game b { display: block; overflow-wrap: anywhere; }
+.player-sub { display: block; color: var(--muted); font-size: 0.8125rem; }
+.player-names { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2px; }
+.player-fig { font-weight: 700; white-space: nowrap; }
+
+@media (max-width: 520px) {
+  .player-label { width: 30%; font-size: 0.875rem; }
+}

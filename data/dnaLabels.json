@@ -1,0 +1,2405 @@
+{
+ "note": "Genre and house for each game, by our own reading of the game. Not from Fantasy Critic. null means we do not know. Edit freely.",
+ "games": {
+  "7550d44b-8c4f-456f-b439-f01f50dea25e": {
+   "n": "Resident Evil Village",
+   "genre": "horror",
+   "house": "capcom"
+  },
+  "032072a5-4d25-4390-9888-2abe53a96c45": {
+   "n": "Monster Hunter Rise",
+   "genre": "action",
+   "house": "capcom"
+  },
+  "6848060e-c44c-446c-ae33-9e870008bed6": {
+   "n": "Axiom Verge 2",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "3108f832-9955-4d66-a888-5cccfad0b089": {
+   "n": "Shin Megami Tensei V",
+   "genre": "jrpg",
+   "house": "sega-atlus"
+  },
+  "51d9f24e-a3a2-4516-8a21-9119a7ec9759": {
+   "n": "Loop Hero",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "009e75bf-a578-4f82-887a-79eea96d9e97": {
+   "n": "Hollow Knight: Silksong",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "0218aba0-71b9-4f59-a4ba-2be14906c4b3": {
+   "n": "Sable",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "d52238b7-42a7-4280-ba70-d06acdd4a45b": {
+   "n": "Famicom Detective Club: The Girl Who Stands Behind",
+   "genre": "narrative",
+   "house": "nintendo"
+  },
+  "de0baf53-80b0-4b4d-8942-67e168c87a92": {
+   "n": "Metroid Dread",
+   "genre": "platformer",
+   "house": "nintendo"
+  },
+  "7b1d3392-7c86-43fa-8051-a54e4bcd4896": {
+   "n": "Lake",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "660c4069-6d26-4317-975e-48cfb60268ed": {
+   "n": "Eastward",
+   "genre": "action",
+   "house": "indie"
+  },
+  "d32839c5-5915-460f-8a04-b94c99bcfacf": {
+   "n": "Little Nightmares 2",
+   "genre": "horror",
+   "house": "bandai-namco"
+  },
+  "e3353c8a-cdcb-4b59-a63a-73217176a897": {
+   "n": "Psychonauts 2",
+   "genre": "platformer",
+   "house": "xbox"
+  },
+  "da91e1f6-6bf2-4d18-adae-03dd41df8765": {
+   "n": "Oddworld: Soulstorm",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "e0d1032b-82f5-4cf0-83a9-c1cb459e9cee": {
+   "n": "Ghosts ‘n Goblins: Resurrection",
+   "genre": "platformer",
+   "house": "capcom"
+  },
+  "16c72db4-e44a-425c-8da1-490f3c319f7f": {
+   "n": "Kena: Bridge of Spirits",
+   "genre": "action",
+   "house": "indie"
+  },
+  "fccba9b0-5a02-42cd-a1ca-1da5d817e4f4": {
+   "n": "Necromunda: Hired Gun",
+   "genre": "shooter",
+   "house": "warhammer"
+  },
+  "bba27ab4-68ab-4151-9bbc-6ab0a3748c9c": {
+   "n": "Warhammer 40,000: Battlesector",
+   "genre": "strategy",
+   "house": "warhammer"
+  },
+  "c1496f3f-1568-4cfa-8ba1-ade908e0beb5": {
+   "n": "Pathfinder: Wrath of the Righteous",
+   "genre": "wrpg",
+   "house": "indie"
+  },
+  "35c2d720-f71c-4792-a99d-dab06049a1ba": {
+   "n": "Thymesia",
+   "genre": "soulslike",
+   "house": "indie"
+  },
+  "6be4d90a-3e33-4b6c-86f1-a804d5ac548f": {
+   "n": "Astria Ascending",
+   "genre": "jrpg",
+   "house": "indie"
+  },
+  "296d91de-dfd6-41b4-bb2d-58180c36c7e8": {
+   "n": "Warhammer 40,000: Darktide",
+   "genre": "shooter",
+   "house": "warhammer"
+  },
+  "b43e1e4d-ec6b-4688-a13d-68dab6dff83d": {
+   "n": "Humankind",
+   "genre": "strategy",
+   "house": "sega-atlus"
+  },
+  "4a0abbc6-c413-49dc-8f6f-3c9b43fa14a3": {
+   "n": "Prince of Persia: The Sands of Time Remake",
+   "genre": "action",
+   "house": "ubisoft"
+  },
+  "21b752f6-d55a-40fc-a329-297c77782682": {
+   "n": "Biomutant",
+   "genre": "action",
+   "house": "other"
+  },
+  "6c1c5f5c-0ac1-452b-b1e0-2ce839e9073e": {
+   "n": "Ratchet & Clank: Rift Apart",
+   "genre": "platformer",
+   "house": "sony"
+  },
+  "7cfb157f-0444-4841-b878-f740fb28361b": {
+   "n": "Pokémon Brilliant Diamond & Shining Pearl",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "5cef29bb-4fbb-4f21-8273-eaea90a4ecfe": {
+   "n": "Age of Empires 4",
+   "genre": "strategy",
+   "house": "xbox"
+  },
+  "9e096e42-231b-4057-94c5-ec93c740d0e7": {
+   "n": "Tales of Arise",
+   "genre": "jrpg",
+   "house": "bandai-namco"
+  },
+  "fc57c40e-e8de-4ac8-b48e-3c23dd2b24a4": {
+   "n": "WarioWare: Get it Together!",
+   "genre": "party",
+   "house": "nintendo"
+  },
+  "d928b9ae-bc7c-4d21-b341-2708b70c7b7c": {
+   "n": "Final Fantasy XIV: Endwalker",
+   "genre": "mmo",
+   "house": "square-enix"
+  },
+  "9a465eaa-d579-4f42-9d2b-63df4548d4f7": {
+   "n": "Halo Infinite",
+   "genre": "shooter",
+   "house": "xbox"
+  },
+  "9c2d758c-987a-48da-a9c2-9913a7d15fc1": {
+   "n": "Total War: Warhammer 3",
+   "genre": "strategy",
+   "house": "warhammer"
+  },
+  "528edbc6-107d-48af-acf6-12276b9d4674": {
+   "n": "Horizon Forbidden West",
+   "genre": "action",
+   "house": "sony"
+  },
+  "235c31e3-8915-4767-bdda-779770e11bcd": {
+   "n": "New Pokémon Snap",
+   "genre": "narrative",
+   "house": "nintendo"
+  },
+  "d0b1579a-a50a-4cc8-95b2-0bd3cb5625a3": {
+   "n": "The Binding of Isaac: Repentance",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "82bd006b-5c69-4989-b57b-6b5a324eac3d": {
+   "n": "Famicom Detective Club: The Missing Heir",
+   "genre": "narrative",
+   "house": "nintendo"
+  },
+  "23e769f1-9712-4d32-854f-0a6ba724e157": {
+   "n": "Mario Golf: Super Rush",
+   "genre": "racing-sports",
+   "house": "nintendo"
+  },
+  "f7bcf8b7-4942-4aa8-89bd-069e8454cb90": {
+   "n": "Diablo II Resurrected",
+   "genre": "wrpg",
+   "house": "xbox"
+  },
+  "ba517241-608e-4773-8934-9de3e3e916bb": {
+   "n": "Life is Strange: True Colors",
+   "genre": "narrative",
+   "house": "square-enix"
+  },
+  "ffa3eca1-1812-478c-8d00-026de76a7272": {
+   "n": "Deathloop",
+   "genre": "shooter",
+   "house": "xbox"
+  },
+  "fb3a84e0-2cfd-4a87-ab24-da17e1558ea9": {
+   "n": "Far Cry 6",
+   "genre": "shooter",
+   "house": "ubisoft"
+  },
+  "d4ac5270-d4a5-48df-b037-98c4febfe659": {
+   "n": "Darkest Dungeon 2",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "0c40a7bc-1e31-43f4-a5a4-823ab3fc263a": {
+   "n": "Gran Turismo 7",
+   "genre": "racing-sports",
+   "house": "sony"
+  },
+  "1bc02877-a443-44e8-bb37-d14624737669": {
+   "n": "Digimon Survive",
+   "genre": "jrpg",
+   "house": "bandai-namco"
+  },
+  "6e81bbb0-75e4-4f9f-9c07-ee2ac88138e2": {
+   "n": "Lego Star Wars: The Skywalker Saga",
+   "genre": "action",
+   "house": "wb"
+  },
+  "279d8b5b-eee3-4637-a65d-440556080a40": {
+   "n": "King's Bounty II",
+   "genre": "strategy",
+   "house": "other"
+  },
+  "e710f925-5315-4a0d-85ef-c5b38b21f3fc": {
+   "n": "Mario Party Superstars",
+   "genre": "party",
+   "house": "nintendo"
+  },
+  "a0e14f40-2ab7-4afe-9ef7-ee5a3c6a3ec9": {
+   "n": "Elden Ring",
+   "genre": "soulslike",
+   "house": "fromsoftware"
+  },
+  "d235e8c2-9825-425b-94a2-218669497e07": {
+   "n": "Bayonetta 3",
+   "genre": "action",
+   "house": "nintendo"
+  },
+  "26a3259c-4ef0-4b4f-b56a-fd447ef9ce08": {
+   "n": "Path of Exile II",
+   "genre": "wrpg",
+   "house": "other"
+  },
+  "83058758-c181-49fe-96d9-06f2fabddd40": {
+   "n": "Crusader Kings III: Royal Court",
+   "genre": "strategy",
+   "house": "paradox"
+  },
+  "acaef7cb-2b59-4f9b-8fcd-b02353d1e88d": {
+   "n": "GhostWire Tokyo",
+   "genre": "action",
+   "house": "xbox"
+  },
+  "6198902e-4885-44e1-b147-290847380635": {
+   "n": "Chinatown Detective Agency",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "7b1ea125-25cc-4ab1-8415-3ebe61105237": {
+   "n": "Xenoblade Chronicles 3",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "b7f12909-14ba-4309-b263-230b1b17bead": {
+   "n": "Live A Live",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "650bbf88-dd55-475d-b189-583fca09c4a0": {
+   "n": "Return to Monkey Island",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "ca45fba5-5496-4e41-b836-92bc07e6962d": {
+   "n": "Victoria 3",
+   "genre": "strategy",
+   "house": "paradox"
+  },
+  "12c05255-5f14-43c0-9cf2-ee0f41236696": {
+   "n": "FAITH: The Unholy Trinity",
+   "genre": "horror",
+   "house": "indie"
+  },
+  "61331d7a-f8ba-4f55-a04b-b1a3e68c949b": {
+   "n": "Tactics Ogre: Reborn",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "5150b825-24f4-41a5-a283-8ddac8aa974c": {
+   "n": "STALKER 2: Heart of Chornobyl",
+   "genre": "shooter",
+   "house": "other"
+  },
+  "f6a1123f-7f72-4fc2-9a4c-fd8cc336ce2a": {
+   "n": "Metal Slug Tactics",
+   "genre": "strategy",
+   "house": "other"
+  },
+  "7be7b968-d63e-4536-ba32-cbc1b79859a5": {
+   "n": "Advance Wars 1+2: Re-Boot Camp",
+   "genre": "strategy",
+   "house": "nintendo"
+  },
+  "e56e2dac-958a-4d5f-a5d5-3fab15f595a4": {
+   "n": "Company of Heroes 3",
+   "genre": "strategy",
+   "house": "sega-atlus"
+  },
+  "c947be3d-f4d4-4f50-ba11-0554bdd0a818": {
+   "n": "Triangle Strategy",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "b7b93947-b967-4bd9-acd1-6a85282e91ae": {
+   "n": "Splatoon 3",
+   "genre": "shooter",
+   "house": "nintendo"
+  },
+  "47f9a77e-6b79-4d9e-b7fe-e00d9da02e25": {
+   "n": "Sea of Stars",
+   "genre": "jrpg",
+   "house": "indie"
+  },
+  "caa53569-0789-41fc-822e-01fbbacc7d9f": {
+   "n": "Mario + Rabbids: Sparks of Hope",
+   "genre": "strategy",
+   "house": "ubisoft"
+  },
+  "29e1e64e-a9c5-4dd2-ae87-250bbff08cfe": {
+   "n": "Cuphead: The Delicious Last Course",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "d79ab5d6-8d9a-4dc3-bbd3-c75975aa8090": {
+   "n": "Senua's Saga: Hellblade II",
+   "genre": "action",
+   "house": "xbox"
+  },
+  "443606a9-31eb-4f48-a926-6bc77f0c4a04": {
+   "n": "Song of Nunu: A League of Legends Story",
+   "genre": "action",
+   "house": "other"
+  },
+  "b78953a8-c73d-4f75-bcbe-ee49716a4415": {
+   "n": "Atelier Sophie 2",
+   "genre": "jrpg",
+   "house": "koei-tecmo"
+  },
+  "59006263-feab-4de5-9801-7c215fad7b81": {
+   "n": "Pocky & Rocky Reshrined",
+   "genre": "action",
+   "house": "indie"
+  },
+  "8cc611c3-9896-4953-affb-d2ed386b10ff": {
+   "n": "Teenage Mutant Ninja Turtles: Shredder’s Revenge",
+   "genre": "fighting",
+   "house": "other"
+  },
+  "b94568ca-17c1-40ad-a315-131ebbab7feb": {
+   "n": "Souldiers",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "728533af-c282-4437-87dc-f3615ecd4c3f": {
+   "n": "Pentiment",
+   "genre": "narrative",
+   "house": "xbox"
+  },
+  "6a2eb08b-fdc9-4f58-9c7c-0b8b696db89f": {
+   "n": "Gotham Knights",
+   "genre": "action",
+   "house": "wb"
+  },
+  "8a18fea0-6a20-4706-949d-2ba27a105141": {
+   "n": "Starfield",
+   "genre": "wrpg",
+   "house": "xbox"
+  },
+  "db1550ad-627c-4078-b8b2-f807f094c666": {
+   "n": "Marvel’s Midnight Suns",
+   "genre": "strategy",
+   "house": "rockstar-take2"
+  },
+  "b029d015-a150-4fc2-afea-fca18d184a75": {
+   "n": "God of War: Ragnarök",
+   "genre": "action",
+   "house": "sony"
+  },
+  "13a0f6fa-2fd5-4bda-907d-fdcfc15612e6": {
+   "n": "Pokémon Legends Arceus",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "c0268d37-a869-4557-a549-b5cb9ce5965b": {
+   "n": "Guild Wars 2: End of Dragons",
+   "genre": "mmo",
+   "house": "other"
+  },
+  "ddce3a8b-7314-423d-9517-12cb09baa52b": {
+   "n": "Hogwarts Legacy",
+   "genre": "wrpg",
+   "house": "wb"
+  },
+  "8f30444f-44fc-4020-a36f-228f9702f105": {
+   "n": "Forspoken",
+   "genre": "action",
+   "house": "square-enix"
+  },
+  "f8af46f4-51d2-477d-aaf8-4207ad1ed8ab": {
+   "n": "The Legend of Zelda: Tears of the Kingdom",
+   "genre": "action",
+   "house": "nintendo"
+  },
+  "0485732a-cd5a-49ab-bf60-1f7e89012d54": {
+   "n": "Dying Light 2: Stay Human",
+   "genre": "action",
+   "house": "other"
+  },
+  "3c6404d3-e855-438a-8dde-76331dd170d0": {
+   "n": "Nintendo Switch Sports",
+   "genre": "party",
+   "house": "nintendo"
+  },
+  "37a2dda1-1e0d-46f6-93e4-0c6d06e35f98": {
+   "n": "Mario Strikers Battle League",
+   "genre": "racing-sports",
+   "house": "nintendo"
+  },
+  "719bf209-65fd-42a3-acba-42c4972ec10d": {
+   "n": "Fire Emblem Warriors: Three Hopes",
+   "genre": "action",
+   "house": "nintendo"
+  },
+  "52d41710-186a-4145-a32e-a514434cfcad": {
+   "n": "Pokémon Scarlet & Violet",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "9c221790-91be-4a48-b82e-e00c37afe3b3": {
+   "n": "Trek to Yomi",
+   "genre": "action",
+   "house": "indie"
+  },
+  "2437e26b-f0bb-4c81-9384-4c99b08ad4d0": {
+   "n": "Salt and Sacrifice",
+   "genre": "soulslike",
+   "house": "indie"
+  },
+  "d7ea6126-4acd-46fc-8e9c-fa4e1665dbf3": {
+   "n": "Scorn",
+   "genre": "horror",
+   "house": "indie"
+  },
+  "42903d15-1810-4f10-8cba-6cb9f8c4fc13": {
+   "n": "Lord of the Rings: Gollum",
+   "genre": "action",
+   "house": "other"
+  },
+  "266d434e-55f5-4539-9de8-c9e6dcca4c74": {
+   "n": "Returnal: Ascension",
+   "genre": "shooter",
+   "house": "sony"
+  },
+  "e9289bcb-9ac1-457e-9bf7-8e65e90fad71": {
+   "n": "Warhammer 40,000: Chaos Gate - Daemonhunters",
+   "genre": "strategy",
+   "house": "warhammer"
+  },
+  "72611b12-ce13-4717-981f-f075d58ae544": {
+   "n": "Silt",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "381f21e4-ce11-4681-8bdf-6c11f6e37322": {
+   "n": "The Callisto Protocol",
+   "genre": "horror",
+   "house": "other"
+  },
+  "a7371690-ae7e-400d-9289-ab55040cce47": {
+   "n": "High on Life",
+   "genre": "shooter",
+   "house": "indie"
+  },
+  "883db900-195e-4727-a8da-4a9125638f5f": {
+   "n": "Sons of the Forest",
+   "genre": "horror",
+   "house": "indie"
+  },
+  "dae170c7-3c32-4f68-9b1f-ac3df8527b39": {
+   "n": "Stray",
+   "genre": "action",
+   "house": "indie"
+  },
+  "1eaed613-22cb-4fe0-9360-845445a73022": {
+   "n": "A Plague Tale: Requiem",
+   "genre": "action",
+   "house": "other"
+  },
+  "7aa7e232-ef5f-47db-8d6f-8020b5d584c7": {
+   "n": "Somerville",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "5a762605-55e9-4987-8a9c-5601953d2592": {
+   "n": "OlliOlli World",
+   "genre": "racing-sports",
+   "house": "indie"
+  },
+  "62956812-70b6-4c17-903d-f24a2fcef466": {
+   "n": "Cult of the Lamb",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "d0005823-ac23-4584-96d2-75cb92dd5c6e": {
+   "n": "Harvestella",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "56d549d4-072d-4ce1-b590-4cfa0aba731c": {
+   "n": "SIGNALIS",
+   "genre": "horror",
+   "house": "indie"
+  },
+  "36227014-dd8a-4a63-944c-06536f7d90fd": {
+   "n": "Crisis Core: Final Fantasy VII Reunion",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "367b4d07-d1d1-49ed-9bc7-add741f763fd": {
+   "n": "Replaced",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "9c677439-68ba-47c7-8910-8a3a1865cbf0": {
+   "n": "Tiny Tina’s Wonderlands",
+   "genre": "wrpg",
+   "house": "rockstar-take2"
+  },
+  "e76ac76b-8c82-4deb-b98e-c4be7d035054": {
+   "n": "Kirby and the Forgotten Land",
+   "genre": "platformer",
+   "house": "nintendo"
+  },
+  "72c5d2c7-7a2e-4332-83a9-788524fb381a": {
+   "n": "Sifu",
+   "genre": "fighting",
+   "house": "other"
+  },
+  "9313da24-973c-4b0f-827c-a0d6f2f3ab5d": {
+   "n": "Syberia: The World Before",
+   "genre": "narrative",
+   "house": "other"
+  },
+  "864416f6-bde1-4ce3-b2ff-38bdfff595c1": {
+   "n": "Shovel Knight Dig",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "6960a432-875d-4d64-ae5c-a3f2275ab44a": {
+   "n": "Little Devil Inside",
+   "genre": "action",
+   "house": "indie"
+  },
+  "d0c93620-6587-4932-a625-cbde20473046": {
+   "n": "Stranger of Paradise: Final Fantasy Origin",
+   "genre": "soulslike",
+   "house": "koei-tecmo"
+  },
+  "7cc0aeb3-1aba-42ba-b969-649fca5067d1": {
+   "n": "Soul Hackers 2",
+   "genre": "jrpg",
+   "house": "sega-atlus"
+  },
+  "4cd89dba-9ddf-458a-9599-4a5bdb032ac9": {
+   "n": "The Last of Us Part I",
+   "genre": "action",
+   "house": "sony"
+  },
+  "fe70cdc8-7611-4676-a5b3-92dc8b839ab3": {
+   "n": "Ixion",
+   "genre": "strategy",
+   "house": "other"
+  },
+  "1482932a-50e5-40de-84ae-c3ab60d33d21": {
+   "n": "Homeworld 3",
+   "genre": "strategy",
+   "house": "other"
+  },
+  "136dfc6a-c954-49d0-b079-b0899a2608b5": {
+   "n": "Atomic Heart",
+   "genre": "shooter",
+   "house": "indie"
+  },
+  "85ce4ca3-177f-473d-9a4c-4110fab44db2": {
+   "n": "Fire Emblem Engage",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "d92c3b19-aded-46c2-9353-a3dd46989c6c": {
+   "n": "Dead Cells: Return to Castlevania",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "87fa73e0-ab70-4cd3-a66d-c0e423bfa11d": {
+   "n": "Atelier Ryza 3: Alchemist of the End & the Secret Key",
+   "genre": "jrpg",
+   "house": "koei-tecmo"
+  },
+  "2aea80c1-e27a-414c-93de-9a9bc0461595": {
+   "n": "Eiyuden Chronicle: Hundred Heroes",
+   "genre": "jrpg",
+   "house": "indie"
+  },
+  "28b63e32-29ff-4a7f-8a86-b7fa4387cfe2": {
+   "n": "Payday 3",
+   "genre": "shooter",
+   "house": "other"
+  },
+  "7ef1a0dc-1451-416c-99aa-651f3bcbe187": {
+   "n": "Blanc",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "4ed51234-f7e8-4f7f-b071-097aaa059c8a": {
+   "n": "Star Wars Jedi: Survivor",
+   "genre": "action",
+   "house": "ea"
+  },
+  "e4e785f4-a832-4a39-8e7b-04a7c084d92b": {
+   "n": "Like a Dragon: Ishin!",
+   "genre": "action",
+   "house": "sega-atlus"
+  },
+  "faf8e3fe-aa77-4046-81fb-d94b04085fa3": {
+   "n": "Atelier Marie Remake: The Alchemist of Salburg",
+   "genre": "jrpg",
+   "house": "koei-tecmo"
+  },
+  "c176eeda-b0fe-4f25-8535-d7900916bc4c": {
+   "n": "Trine 5: A Clockwork Conspiracy",
+   "genre": "platformer",
+   "house": "other"
+  },
+  "1c6acdc0-2601-43b2-b151-41056f415349": {
+   "n": "Total War: PHARAOH",
+   "genre": "strategy",
+   "house": "sega-atlus"
+  },
+  "0a89e4a6-aec4-4708-9864-cd6bf73a3b89": {
+   "n": "Tekken 8",
+   "genre": "fighting",
+   "house": "bandai-namco"
+  },
+  "bea6c7c5-213a-4822-b2a7-cc2484286a16": {
+   "n": "Resident Evil 4 Remake",
+   "genre": "horror",
+   "house": "capcom"
+  },
+  "37483c6b-e426-478c-88d0-26be99773cec": {
+   "n": "Hades II",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "496fc9f9-03d0-4a7b-a3de-2e5528bc88f5": {
+   "n": "OXENFREE II: Lost Signals",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "0f920d46-27df-41c1-8729-2e0ae75aa077": {
+   "n": "Nine Sols",
+   "genre": "soulslike",
+   "house": "indie"
+  },
+  "350c0d08-b4fa-409c-923c-7efb0637478e": {
+   "n": "Wo Long: Fallen Dynasty",
+   "genre": "soulslike",
+   "house": "koei-tecmo"
+  },
+  "b001f107-8b76-4a6d-ba63-560b8e97a67b": {
+   "n": "System Shock",
+   "genre": "shooter",
+   "house": "other"
+  },
+  "a67081fe-d1c8-494a-aff7-7950f8976c6b": {
+   "n": "Bomb Rush Cyberfunk",
+   "genre": "racing-sports",
+   "house": "indie"
+  },
+  "4bf696e8-9ac8-4d16-88f9-a4412ecf4071": {
+   "n": "Persona 5 Tactica",
+   "genre": "jrpg",
+   "house": "sega-atlus"
+  },
+  "ca7146fe-af6b-48c4-9837-66267b8c3d60": {
+   "n": "The Talos Principle 2",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "02db557e-bab3-450d-bcda-68dd1506be91": {
+   "n": "SteamWorld Build",
+   "genre": "strategy",
+   "house": "other"
+  },
+  "4bc936eb-f4f0-4869-9db4-776c5d9e767f": {
+   "n": "Dragon Quest Monsters: The Dark Prince",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "2bdbc286-36b1-45b6-a182-b7b23d04a83e": {
+   "n": "Armored Core VI: Fires of Rubicon",
+   "genre": "soulslike",
+   "house": "fromsoftware"
+  },
+  "bbd89fc3-8a65-4376-a078-264235015af2": {
+   "n": "Street Fighter 6",
+   "genre": "fighting",
+   "house": "capcom"
+  },
+  "9da31175-a3dd-4a16-a10a-06d8f5ba27f9": {
+   "n": "Forza Motorsport",
+   "genre": "racing-sports",
+   "house": "xbox"
+  },
+  "375ad5cc-0f18-480b-acba-a2a32282958d": {
+   "n": "Warhammer 40,000: Rogue Trader",
+   "genre": "wrpg",
+   "house": "warhammer"
+  },
+  "ba8bc152-3daa-4725-88f1-94535d79ecad": {
+   "n": "Cyberpunk 2077: Phantom Liberty",
+   "genre": "wrpg",
+   "house": "cdpr"
+  },
+  "04bb9fb8-3619-40e7-bf91-d73e519b616d": {
+   "n": "Bramble: The Mountain King",
+   "genre": "horror",
+   "house": "indie"
+  },
+  "74c19476-177d-4a48-99ed-e2ed2c687515": {
+   "n": "Lies of P",
+   "genre": "soulslike",
+   "house": "other"
+  },
+  "13a9918e-fc9e-42e3-a5d3-5624f84bac84": {
+   "n": "Like a Dragon Gaiden: The Man Who Erased His Name",
+   "genre": "action",
+   "house": "sega-atlus"
+  },
+  "8a375070-22fb-47bd-96a6-07dc8a0013ec": {
+   "n": "Blasphemous 2",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "dd7d4376-fac3-4a96-861c-dd909d262f0d": {
+   "n": "Mortal Kombat 1",
+   "genre": "fighting",
+   "house": "wb"
+  },
+  "f73e33b1-2906-465e-9858-c9a81f3c61e5": {
+   "n": "Super Mario Bros. Wonder",
+   "genre": "platformer",
+   "house": "nintendo"
+  },
+  "caf0d502-7778-4c2e-984e-c5012ce0d99a": {
+   "n": "Ghostrunner 2",
+   "genre": "action",
+   "house": "other"
+  },
+  "f959cbc7-0b91-4a61-9e5b-0002851f216f": {
+   "n": "Final Fantasy VII Rebirth",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "38517c98-6ad9-4813-a208-856afde5024f": {
+   "n": "Demonschool",
+   "genre": "jrpg",
+   "house": "indie"
+  },
+  "07772dbd-5f52-4e57-9bf6-f8075b9b4c69": {
+   "n": "Redfall",
+   "genre": "shooter",
+   "house": "xbox"
+  },
+  "8eba7f3c-3891-42d6-82fb-30e5f87d8082": {
+   "n": "Planet of Lana",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "22be2780-9bdc-4953-8321-d7a9779b74d6": {
+   "n": "Pikmin 4",
+   "genre": "strategy",
+   "house": "nintendo"
+  },
+  "54ef38be-97a1-408a-899d-6333aa24ae72": {
+   "n": "Elden Ring: Shadow of the Erdtree",
+   "genre": "soulslike",
+   "house": "fromsoftware"
+  },
+  "cf48291f-1bc5-46e9-9508-be52dcab4d8c": {
+   "n": "Assassin's Creed Mirage",
+   "genre": "action",
+   "house": "ubisoft"
+  },
+  "4f210936-4f9b-4926-8bdd-1c2a15f84a45": {
+   "n": "Cities: Skylines II",
+   "genre": "strategy",
+   "house": "paradox"
+  },
+  "9deb1eb2-3489-42bd-bc66-e7dd3b504a95": {
+   "n": "Super Mario RPG (Remake)",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "b0638d7b-5e5a-4819-93a9-7aab2e435f35": {
+   "n": "Octopath Traveler II",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "39d37ee3-8e37-4bc9-906d-46a73b5500a3": {
+   "n": "Marvel's Spider-Man 2",
+   "genre": "action",
+   "house": "sony"
+  },
+  "65245876-fc34-415d-89f6-f8a637e75d94": {
+   "n": "Horizon Forbidden West: Burning Shores",
+   "genre": "action",
+   "house": "sony"
+  },
+  "22cc9330-e921-48e5-8888-c0ede4bf9d13": {
+   "n": "A Space for the Unbound",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "83d70244-13de-43b5-a821-55ee0c535e9b": {
+   "n": "Alan Wake II",
+   "genre": "horror",
+   "house": "other"
+  },
+  "914fc4e8-1013-46a4-b7e1-c1ca0d60ab96": {
+   "n": "Metroid Prime 4: Beyond",
+   "genre": "shooter",
+   "house": "nintendo"
+  },
+  "b5c3503e-e38b-44a5-aaf5-dc883367b4bb": {
+   "n": "Bleak Faith: Forsaken",
+   "genre": "soulslike",
+   "house": "indie"
+  },
+  "c0cf42db-ed5c-40b8-9188-bb48efdb31d9": {
+   "n": "The Last Case of Benedict Fox",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "c635fa09-4807-481c-8873-5a587f8f18fb": {
+   "n": "Tin Hearts",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "c397a85c-e935-4c64-9f7c-2ac66f262264": {
+   "n": "World of Anterra",
+   "genre": null,
+   "house": null
+  },
+  "f5a2af80-dacb-45c4-bbce-35fc0cfe03b0": {
+   "n": "Final Fantasy XVI",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "e7c72544-5974-4701-aa0a-9ed1b0cbb808": {
+   "n": "Diablo IV",
+   "genre": "wrpg",
+   "house": "xbox"
+  },
+  "101b768b-4126-480c-80a3-41fcf4a93a55": {
+   "n": "Bayonetta Origins: Cereza and the Lost Demon",
+   "genre": "action",
+   "house": "nintendo"
+  },
+  "eeaa1f6a-7874-4c76-bf84-bf66b0ebc305": {
+   "n": "Age of Wonders 4",
+   "genre": "strategy",
+   "house": "paradox"
+  },
+  "d94dc9d9-c560-4893-b2a9-94f6572f0bc2": {
+   "n": "DREDGE",
+   "genre": "action",
+   "house": "indie"
+  },
+  "9c68988d-aef3-4f1e-808b-1ad70a03b1b9": {
+   "n": "Warhammer 40,000: Boltgun",
+   "genre": "shooter",
+   "house": "warhammer"
+  },
+  "f9d4bbb5-67d5-4966-9adc-d5d67a722e9e": {
+   "n": "Shadow Gambit: The Cursed Crew",
+   "genre": "strategy",
+   "house": "other"
+  },
+  "53ea168f-530b-49c0-baaa-21ac4f903f54": {
+   "n": "Cookie Cutter",
+   "genre": null,
+   "house": null
+  },
+  "9cd92e93-5fde-4384-bad8-39102595704a": {
+   "n": "Warhammer 40,000: Space Marine 2",
+   "genre": "shooter",
+   "house": "warhammer"
+  },
+  "135f0f77-d0ee-4c99-8577-8269c810faca": {
+   "n": "Remnant 2",
+   "genre": "shooter",
+   "house": "rockstar-take2"
+  },
+  "37dcadd7-0786-4617-ba33-fd10a70b1c23": {
+   "n": "Frostpunk 2",
+   "genre": "strategy",
+   "house": "indie"
+  },
+  "b90e37f4-5942-42aa-8bde-da440c83724a": {
+   "n": "Haunted Chocolatier",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "24ad9b8c-6990-47d4-a528-5df1030f1c52": {
+   "n": "Microsoft Flight Simulator 2024",
+   "genre": "strategy",
+   "house": "xbox"
+  },
+  "80c8c4ee-5814-449f-bfa0-9eb489ce9d12": {
+   "n": "Ara: History Untold",
+   "genre": "strategy",
+   "house": "xbox"
+  },
+  "9e265fe2-e81d-4523-9f9e-7519e01c8421": {
+   "n": "Broken Roads",
+   "genre": "wrpg",
+   "house": "indie"
+  },
+  "6ebe4035-69db-4138-880c-8857eef85eec": {
+   "n": "SCHiM",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "60a45fcb-ed29-4716-99ff-067184b92cd3": {
+   "n": "Riven",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "e466da26-aaa3-4319-876f-dceccb70e794": {
+   "n": "Metal Gear Solid Δ: Snake Eater",
+   "genre": "action",
+   "house": "konami"
+  },
+  "3093111c-6b74-405a-9372-23e1e368f242": {
+   "n": "Kingdom Come: Deliverance II",
+   "genre": "wrpg",
+   "house": "other"
+  },
+  "2d0e6a67-c949-4204-858e-4c627379e9e6": {
+   "n": "Dragon's Dogma 2",
+   "genre": "action",
+   "house": "capcom"
+  },
+  "372f734d-caf7-47bb-88b0-b683c3bfbefa": {
+   "n": "Princess Peach: Showtime!",
+   "genre": "platformer",
+   "house": "nintendo"
+  },
+  "cda341b4-ca23-419c-92de-24d4197496d9": {
+   "n": "Dragon Age: The Veilguard",
+   "genre": "wrpg",
+   "house": "ea"
+  },
+  "e0f8f4ff-6258-49eb-9d74-08e5cfe779c1": {
+   "n": "Solium Infernum",
+   "genre": "strategy",
+   "house": "indie"
+  },
+  "76d7c94d-2089-4f36-9aaf-bb8743cac763": {
+   "n": "Stellar Blade",
+   "genre": "action",
+   "house": "sony"
+  },
+  "5b15a07e-df3e-407c-beaa-8397763f4b85": {
+   "n": "The Thaumaturge",
+   "genre": "wrpg",
+   "house": "indie"
+  },
+  "8b0c0b8f-c8be-4200-9ebd-ed86f0df6235": {
+   "n": "Cryptmaster",
+   "genre": "wrpg",
+   "house": "indie"
+  },
+  "04d7bf81-1572-47f6-b25a-6b05901517bc": {
+   "n": "Hauntii",
+   "genre": "action",
+   "house": "indie"
+  },
+  "30cee19c-f46c-4eaa-b17f-80a3b976df64": {
+   "n": "Kunitsu-Gami: Path of the Goddess",
+   "genre": "strategy",
+   "house": "capcom"
+  },
+  "35d4a7fd-a34c-4dcb-981e-80fd6068c912": {
+   "n": "Silent Hill 2 Remake",
+   "genre": "horror",
+   "house": "konami"
+  },
+  "834c4793-a347-46cb-8f6e-4d12636cbe01": {
+   "n": "Like a Dragon: Infinite Wealth",
+   "genre": "action",
+   "house": "sega-atlus"
+  },
+  "334559bf-cab0-4478-a658-b8934b6066a5": {
+   "n": "Granblue Fantasy: Relink",
+   "genre": "jrpg",
+   "house": "other"
+  },
+  "de98a7b4-121b-400d-a1ad-dd8fde8e9c2b": {
+   "n": "Metaphor: ReFantazio",
+   "genre": "jrpg",
+   "house": "sega-atlus"
+  },
+  "2feec932-1f15-495b-9743-4f6b5a1eca2d": {
+   "n": "Visions of Mana",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "cc551e8b-9672-4987-a7dc-b3299f9c9d7c": {
+   "n": "Unicorn Overlord",
+   "genre": "jrpg",
+   "house": "sega-atlus"
+  },
+  "501d6a88-d271-48eb-8392-352a3e37929d": {
+   "n": "Sand Land",
+   "genre": "action",
+   "house": "bandai-namco"
+  },
+  "05359292-9a97-4941-9b48-2e9f0475854b": {
+   "n": "Star Wars Outlaws",
+   "genre": "action",
+   "house": "ubisoft"
+  },
+  "c3bd8888-63e4-43f8-afa3-6683c0cd53d8": {
+   "n": "Indiana Jones and the Great Circle",
+   "genre": "action",
+   "house": "xbox"
+  },
+  "1a8de3bd-7218-4fb9-b2e9-e200757db3d5": {
+   "n": "Reynatis",
+   "genre": "jrpg",
+   "house": "other"
+  },
+  "1842e0ce-fc92-4441-a5cf-7aa4c3d96a29": {
+   "n": "Assassin's Creed Shadows",
+   "genre": "action",
+   "house": "ubisoft"
+  },
+  "46b1c713-7c9e-484a-80ce-4320fea6a5a8": {
+   "n": "Persona 3 Reload",
+   "genre": "jrpg",
+   "house": "sega-atlus"
+  },
+  "28e2cb97-8968-47a4-bd54-f227086f0cfc": {
+   "n": "Black Myth: Wukong",
+   "genre": "soulslike",
+   "house": "other"
+  },
+  "0d48b9b3-edb2-4a25-9bbb-ac39d748da4e": {
+   "n": "Mario vs. Donkey Kong (Remake)",
+   "genre": "platformer",
+   "house": "nintendo"
+  },
+  "0083fe74-0920-427f-b1f3-45f72174ffa8": {
+   "n": "Alan Wake II: Night Springs",
+   "genre": "horror",
+   "house": "other"
+  },
+  "c17375cc-11fa-497d-aa2f-ffff58c3c783": {
+   "n": "Pacific Drive",
+   "genre": "horror",
+   "house": "other"
+  },
+  "61790fc5-eb52-4e43-b813-ba661fe1aa3d": {
+   "n": "Bō: Path of the Teal Lotus",
+   "genre": "action",
+   "house": "indie"
+  },
+  "b0a79682-40f1-40a6-aa91-4224c1b87f62": {
+   "n": "Sorry We're Closed",
+   "genre": "horror",
+   "house": "indie"
+  },
+  "63433179-9deb-41c8-b6d5-a31aad262a95": {
+   "n": "LEGO Horizon Adventures",
+   "genre": "action",
+   "house": "sony"
+  },
+  "1ea4e49b-87f5-4f49-90dc-1d79c0cc6db7": {
+   "n": "Paper Mario: The Thousand-Year Door (Remake)",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "c256b287-2171-4611-966e-4782f3a2c85f": {
+   "n": "Final Fantasy XIV: Dawntrail",
+   "genre": "mmo",
+   "house": "square-enix"
+  },
+  "cc4be1da-e5a5-47c3-a1c3-5fd245844904": {
+   "n": "Final Fantasy XVI: The Rising Tide",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "178a9c28-eb0a-48da-8e17-0baf91d88197": {
+   "n": "Vampire: The Masquerade - Bloodlines 2",
+   "genre": "wrpg",
+   "house": "paradox"
+  },
+  "97903204-0137-41ef-a923-b84e3df5afda": {
+   "n": "World of Goo 2",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "310296b1-8dad-41ed-9017-2e7edabfab2f": {
+   "n": "Europa",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "e50954b5-e845-45cb-96e2-8d26de85e589": {
+   "n": "Cat Quest III",
+   "genre": "action",
+   "house": "indie"
+  },
+  "d40a3b01-bf2e-49f6-bf11-cd8f1f78cd02": {
+   "n": "Dragon Quest III HD-2D Remake",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "0db86734-effd-4f4c-9921-36715721fd75": {
+   "n": "The Plucky Squire",
+   "genre": "action",
+   "house": "indie"
+  },
+  "db8b344a-0a54-4cbf-a62d-1690118efa6e": {
+   "n": "Super Mario Party Jamboree",
+   "genre": "party",
+   "house": "nintendo"
+  },
+  "e50a1bd8-db40-45b8-9368-637a6347ed64": {
+   "n": "Rise of the Ronin",
+   "genre": "soulslike",
+   "house": "koei-tecmo"
+  },
+  "9ad1d7ad-daa2-4c9f-af47-a1d2df288bf9": {
+   "n": "Ufouria: The Saga 2",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "c278a522-b7a5-4164-ae7c-f17c50d35d6c": {
+   "n": "The Rise of the Golden Idol",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "2c174f92-7a8d-4377-9ed7-6453d7d61852": {
+   "n": "SteamWorld Heist II",
+   "genre": "strategy",
+   "house": "other"
+  },
+  "9f7382a5-acf3-4798-a10b-e8e678d8d4f2": {
+   "n": "The Legend of Zelda: Echoes of Wisdom",
+   "genre": "action",
+   "house": "nintendo"
+  },
+  "47eb6cd3-4d61-4d6b-9486-833106c0cd8d": {
+   "n": "Mario & Luigi: Brothership",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "e0f1c6ef-dd9c-41fe-acfe-c65c9fc11f5d": {
+   "n": "Astro Bot",
+   "genre": "platformer",
+   "house": "sony"
+  },
+  "533946bb-1487-4cf2-8612-3ce2a1c29e0f": {
+   "n": "Little Nightmares III",
+   "genre": "horror",
+   "house": "bandai-namco"
+  },
+  "4a463c03-b6c5-4ba9-94d6-d5bc33c51d70": {
+   "n": "Prison Architect 2",
+   "genre": "strategy",
+   "house": "paradox"
+  },
+  "fb7ee63e-0290-4919-8177-7cbda459f8ac": {
+   "n": "Diablo IV: Vessel of Hatred",
+   "genre": "wrpg",
+   "house": "xbox"
+  },
+  "9907b22d-462a-48b4-aee8-9c0d8a34c063": {
+   "n": "Avowed",
+   "genre": "wrpg",
+   "house": "xbox"
+  },
+  "fcadfdc3-3bf0-4ed6-9641-7615fab21817": {
+   "n": "World of Warcraft: The War Within",
+   "genre": "mmo",
+   "house": "xbox"
+  },
+  "cf13fd09-e7d0-44aa-8b53-f3e634c29191": {
+   "n": "Age of Mythology: Retold",
+   "genre": "strategy",
+   "house": "xbox"
+  },
+  "8261872e-814e-4bd6-8e15-91e43eefb5fc": {
+   "n": "Blasphemous 2 - Mea Culpa",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "66fafab2-ae2a-46d7-84cb-bb0da6447655": {
+   "n": "Call of Duty: Black Ops 6",
+   "genre": "shooter",
+   "house": "xbox"
+  },
+  "d936b1e6-fdb6-45f2-b16f-8aa391dce8a9": {
+   "n": "Clair Obscur: Expedition 33",
+   "genre": "jrpg",
+   "house": "other"
+  },
+  "8dd29516-d76c-40c5-9dbf-bcb1c7caf66e": {
+   "n": "Dragon Quest I & II HD-2D Remake",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "c0cca6dd-fc13-42aa-aae9-55525f58de96": {
+   "n": "REANIMAL",
+   "genre": "horror",
+   "house": "other"
+  },
+  "ebb7cf5d-6c4f-4927-a691-1ca39b5d6d9b": {
+   "n": "South of Midnight",
+   "genre": "action",
+   "house": "xbox"
+  },
+  "2138c594-b484-42e4-8b46-bd6d903d9b1d": {
+   "n": "Mario Kart World",
+   "genre": "racing-sports",
+   "house": "nintendo"
+  },
+  "06edf003-c809-4acb-92d9-89909cc18fcf": {
+   "n": "Unannounced Mainline 3D Mario Platformer",
+   "genre": "platformer",
+   "house": "nintendo"
+  },
+  "a89918b8-2c51-4cf8-a484-ee0a65eaeaf0": {
+   "n": "Trails in the Sky 1st Chapter",
+   "genre": "jrpg",
+   "house": "other"
+  },
+  "7c0047cf-92a6-410d-9bd0-a59dbe35d308": {
+   "n": "Ninja Gaiden 4",
+   "genre": "action",
+   "house": "koei-tecmo"
+  },
+  "421c6afa-7d0b-44b4-9945-2e9e102fb7e6": {
+   "n": "Rift of the NecroDancer",
+   "genre": "party",
+   "house": "indie"
+  },
+  "c6dca7ac-548f-40e7-bc19-fd7b515b2ee0": {
+   "n": "The Elder Scrolls IV: Oblivion: Remastered",
+   "genre": "wrpg",
+   "house": "xbox"
+  },
+  "e66d1274-1494-4aa8-802d-706afc97fff9": {
+   "n": "Monster Hunter Wilds",
+   "genre": "action",
+   "house": "capcom"
+  },
+  "828c498a-71bb-4ada-aa8a-881d1495dc54": {
+   "n": "Pokémon Legends: Z-A",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "ba0c08d0-c670-483f-8957-07383997f65e": {
+   "n": "Shadow Labyrinth",
+   "genre": "platformer",
+   "house": "bandai-namco"
+  },
+  "1ae60780-8948-4d8c-a2ee-112a84a61cbe": {
+   "n": "Chained Echoes: Ashes of Elrant",
+   "genre": "jrpg",
+   "house": "indie"
+  },
+  "8cc40cb4-a66e-45c3-be01-615bed3934fe": {
+   "n": "Dune: Awakening",
+   "genre": "mmo",
+   "house": "other"
+  },
+  "305da834-e6a5-4c00-9116-bae975b993a9": {
+   "n": "Ninja Gaiden: Ragebound",
+   "genre": "platformer",
+   "house": "koei-tecmo"
+  },
+  "6ecddd20-e896-4b4c-9d5d-47e98fc8f526": {
+   "n": "Moonlighter 2: The Endless Vault",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "50ca2441-323c-4c5c-bb62-e131b675f9fc": {
+   "n": "Shinobi: Art of Vengeance",
+   "genre": "platformer",
+   "house": "sega-atlus"
+  },
+  "9c6ea024-6071-4fba-aa3d-b99ecc10c92a": {
+   "n": "Octopath Traveler 0",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "e2b20ba7-9a09-4780-a37f-133939f621bf": {
+   "n": "Like a Dragon: Pirate Yakuza in Hawaii",
+   "genre": "action",
+   "house": "sega-atlus"
+  },
+  "2971ee9d-df05-4b4b-a48d-c5ef69c29d62": {
+   "n": "Elden Ring Nightreign",
+   "genre": "soulslike",
+   "house": "fromsoftware"
+  },
+  "4f359243-1a0b-4e69-bf46-dd8f1726d2f8": {
+   "n": "Death Stranding 2: On the Beach",
+   "genre": "action",
+   "house": "sony"
+  },
+  "5d3912e8-a7f7-481d-a023-a9a17ba58b81": {
+   "n": "Grand Theft Auto VI",
+   "genre": "action",
+   "house": "rockstar-take2"
+  },
+  "32a6bdf4-0e98-4d82-abc5-72e728282024": {
+   "n": "Dave the Diver: Ichiban’s Holiday",
+   "genre": "action",
+   "house": "other"
+  },
+  "d5ead44d-dfe0-4efd-ae99-479f21848193": {
+   "n": "Moroi",
+   "genre": null,
+   "house": null
+  },
+  "fb80c4b3-3fac-4a9b-8bf2-07475f6d1bdb": {
+   "n": "Mandragora: Whispers of the Witch Tree",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "a2bf5d46-21ad-4575-9e00-dc3355c7afe0": {
+   "n": "Monster Train 2",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "bcb62dfe-7175-4379-8dda-9150eb2d3fb3": {
+   "n": "Sword of the Sea",
+   "genre": "action",
+   "house": "indie"
+  },
+  "9633ec5a-0c3d-4c0f-9c41-d2bc3ab04fb1": {
+   "n": "Cronos: The New Dawn",
+   "genre": "horror",
+   "house": "other"
+  },
+  "ebb47bcd-cff9-493b-ae27-b25618713860": {
+   "n": "Pony Island 2: Panda Circus",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "a8ce6183-b163-4927-ba14-ffc0eacb15bb": {
+   "n": "Split Fiction",
+   "genre": "party",
+   "house": "ea"
+  },
+  "1472a052-8dca-4b02-86f5-983a4609ad6b": {
+   "n": "Atelier Yumia: The Alchemist of Memories & the Envisioned Land",
+   "genre": "jrpg",
+   "house": "koei-tecmo"
+  },
+  "cfdea47a-a32c-4a16-a9d7-5b9a439f2da1": {
+   "n": "Judas",
+   "genre": "shooter",
+   "house": "rockstar-take2"
+  },
+  "1fddc163-5204-44eb-87c4-8479dca6a830": {
+   "n": "Cairn",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "bae6c11f-0862-4f4e-9f76-06b2f1bf8282": {
+   "n": "Star Overdrive",
+   "genre": "action",
+   "house": "indie"
+  },
+  "c3434f72-f606-4fe8-ba09-4b3cf7c22815": {
+   "n": "Fuga: Melodies of Steel 3",
+   "genre": "jrpg",
+   "house": "other"
+  },
+  "4f1e899b-2548-4947-a491-e832324fcf6d": {
+   "n": "The Midnight Walk",
+   "genre": "horror",
+   "house": "indie"
+  },
+  "b60515b2-289b-4f22-adff-6a94d2f6f8e9": {
+   "n": "Kirby Air Riders",
+   "genre": "racing-sports",
+   "house": "nintendo"
+  },
+  "b1abf3dc-6c04-478e-bd46-37ff76d746dc": {
+   "n": "Dispatch",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "bfac85d4-5abc-409e-9c3a-671eb8a2c24c": {
+   "n": "Marvel Cosmic Invasion",
+   "genre": "fighting",
+   "house": "other"
+  },
+  "1684a366-917d-468e-8bba-ba4cc8fe31bf": {
+   "n": "Mina the Hollower",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "842252c8-e318-4ccb-9837-25908540f81b": {
+   "n": "Fable",
+   "genre": "wrpg",
+   "house": "xbox"
+  },
+  "335551c3-45be-4e9b-91bd-64db02a300b8": {
+   "n": "Doom: The Dark Ages",
+   "genre": "shooter",
+   "house": "xbox"
+  },
+  "6c229650-70ed-43ed-9699-71cde518e2fb": {
+   "n": "The Outer Worlds 2",
+   "genre": "wrpg",
+   "house": "xbox"
+  },
+  "198ea49c-4cc9-44c9-9ac8-f22f0a9b43c6": {
+   "n": "Borderlands 4",
+   "genre": "wrpg",
+   "house": "rockstar-take2"
+  },
+  "d4809e8b-48e5-4839-9f75-4ecec31ce59e": {
+   "n": "The First Berserker: Khazan",
+   "genre": "soulslike",
+   "house": "other"
+  },
+  "b5dbb4e7-3064-479e-8996-09070615752e": {
+   "n": "Battlefield 6",
+   "genre": "shooter",
+   "house": "ea"
+  },
+  "473a1959-6c33-4902-97e8-4e00ad4983a7": {
+   "n": "Citizen Sleeper 2: Starward Vector",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "3fa0e0d7-395a-4da3-af48-f2ff46a25afa": {
+   "n": "Ghost of Yōtei",
+   "genre": "action",
+   "house": "sony"
+  },
+  "6d8c5563-780c-4dc0-80cd-d416a1abad93": {
+   "n": "The Alters",
+   "genre": "strategy",
+   "house": "indie"
+  },
+  "3f74675f-2bee-4ec7-8ec7-d44eb5654835": {
+   "n": "Skate Story",
+   "genre": "racing-sports",
+   "house": "indie"
+  },
+  "2898fa63-c63f-4784-8231-6a3a71c2b6fb": {
+   "n": "Hyrule Warriors: Age of Imprisonment",
+   "genre": "action",
+   "house": "nintendo"
+  },
+  "3ec28e13-3a6b-4969-b6cb-793aa5447a4d": {
+   "n": "Digimon Story Time Stranger",
+   "genre": "jrpg",
+   "house": "bandai-namco"
+  },
+  "a7d87803-a21d-45ec-9543-5644d4f6b993": {
+   "n": "Unbeatable",
+   "genre": "party",
+   "house": "indie"
+  },
+  "4c1c50e1-d7c5-4b75-8bd1-3c495f5e352c": {
+   "n": "Ultimate Sheep Raccoon",
+   "genre": null,
+   "house": null
+  },
+  "f9a4016b-2bba-4291-9beb-16987f9beca2": {
+   "n": "Sid Meier's Civilization VII",
+   "genre": "strategy",
+   "house": "rockstar-take2"
+  },
+  "4799d4dd-df39-4654-9ad3-3659dbe267f6": {
+   "n": "Sea of Stars: Throes of the Watchmaker",
+   "genre": "jrpg",
+   "house": "indie"
+  },
+  "531936e7-3d6e-453e-9215-88a93c7ce71e": {
+   "n": "Lies of P: Overture",
+   "genre": "soulslike",
+   "house": "other"
+  },
+  "be1c1ca7-c94f-4792-9d2e-d11edfa95ef5": {
+   "n": "Tony Hawk's Pro Skater 3 + 4",
+   "genre": "racing-sports",
+   "house": "xbox"
+  },
+  "adc97a66-fe18-4d43-bc60-760dd0ca915d": {
+   "n": "Donkey Kong Bananza",
+   "genre": "platformer",
+   "house": "nintendo"
+  },
+  "5c2ea7c9-9d01-4032-b921-c02494c58d05": {
+   "n": "Silent Hill f",
+   "genre": "horror",
+   "house": "konami"
+  },
+  "f6d0b163-3ca8-4d57-a15d-40c989f8e10a": {
+   "n": "Europa Universalis V",
+   "genre": "strategy",
+   "house": "paradox"
+  },
+  "6de024b3-fe2e-40e9-91c5-a2c6a5d5ff1b": {
+   "n": "Professor Layton and the New World of Steam",
+   "genre": "narrative",
+   "house": "other"
+  },
+  "be8ee8e5-fad5-4da7-a2c5-6d05c9f30ed4": {
+   "n": "Resident Evil Requiem",
+   "genre": "horror",
+   "house": "capcom"
+  },
+  "e8468872-b3c7-43ef-b2a7-241516d72f46": {
+   "n": "Fire Emblem: Fortune's Weave",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "1d73a8a5-14ca-4a11-a115-99bfe33a2b46": {
+   "n": "Onimusha: Way of the Sword",
+   "genre": "action",
+   "house": "capcom"
+  },
+  "890daa67-56bf-498d-84ed-f51567ea5a59": {
+   "n": "The Blood of Dawnwalker",
+   "genre": "wrpg",
+   "house": "bandai-namco"
+  },
+  "b1540bd4-09e1-4fa1-a19d-f0e60a46d016": {
+   "n": "Warhammer 40,000: Dawn of War IV",
+   "genre": "strategy",
+   "house": "warhammer"
+  },
+  "672f992a-9795-4302-bea1-e6636b77a1be": {
+   "n": "Orbitals",
+   "genre": null,
+   "house": null
+  },
+  "662edad9-8e45-47a2-af7f-c25f89067da4": {
+   "n": "Castlevania: Belmont's Curse",
+   "genre": "platformer",
+   "house": "konami"
+  },
+  "1aa0232d-c395-4882-8df1-fb972b56d4b1": {
+   "n": "Mixtape",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "be7124e5-7537-4b25-989a-d88bb0715eb8": {
+   "n": "Witchbrook",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "617c9ff1-97df-4017-81e3-2dc28b4bb4d9": {
+   "n": "The Duskbloods",
+   "genre": "soulslike",
+   "house": "fromsoftware"
+  },
+  "15054ec9-e58c-4c03-b1c9-ec4b211226f2": {
+   "n": "The Mermaid Mask",
+   "genre": null,
+   "house": null
+  },
+  "7e43a24d-d245-489a-ad5b-249636b7ba06": {
+   "n": "Nivalis Nights",
+   "genre": null,
+   "house": null
+  },
+  "ec329668-0148-4145-a08b-89d27f85a55d": {
+   "n": "Tomb Raider: Legacy of Atlantis",
+   "genre": "action",
+   "house": "other"
+  },
+  "dcfd23e6-e851-4c72-8eda-715821c20b1f": {
+   "n": "Dragon Quest VII Reimagined",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "f5cb663d-fe95-485d-99ef-934cde5d308b": {
+   "n": "Monster Hunter Stories 3: Twisted Reflection",
+   "genre": "jrpg",
+   "house": "capcom"
+  },
+  "75543a9d-5813-42ad-b90a-55a3eff7ba24": {
+   "n": "Yakuza Kiwami 3 & Dark Ties",
+   "genre": "action",
+   "house": "sega-atlus"
+  },
+  "c67dadd6-b41a-4b90-a185-964fd3a2584b": {
+   "n": "Control Resonant",
+   "genre": "action",
+   "house": "other"
+  },
+  "66ad90dc-aec8-49c0-bb06-37dad9effed9": {
+   "n": "Marvel Tōkon: Fighting Souls",
+   "genre": "fighting",
+   "house": "other"
+  },
+  "c245093b-6533-4731-9f45-a707afb1b75b": {
+   "n": "The Adventures of Elliot: The Millennium Tales",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "2c0ad5ae-42c0-416b-987b-6324ecc2980c": {
+   "n": "Marvel's Wolverine",
+   "genre": "action",
+   "house": "sony"
+  },
+  "5bb32130-edbe-4c90-9a20-d37e6119afe4": {
+   "n": "Star Wars: Galactic Racer",
+   "genre": "racing-sports",
+   "house": null
+  },
+  "ad487fa5-1a42-4ece-b108-2586b22b7b84": {
+   "n": "Star Wars Zero Company",
+   "genre": "strategy",
+   "house": "ea"
+  },
+  "2fcbca38-40f3-4e0e-9506-dffa86d91cb0": {
+   "n": "Warhammer 40,000: Boltgun 2",
+   "genre": "shooter",
+   "house": "warhammer"
+  },
+  "897de669-2c3c-4a3b-853c-cd236b6492d0": {
+   "n": "Kena: Scars of Kosmora",
+   "genre": "action",
+   "house": "indie"
+  },
+  "81a9459a-7bd4-492e-89b8-305af7997f1a": {
+   "n": "Nioh 3",
+   "genre": "soulslike",
+   "house": "koei-tecmo"
+  },
+  "7ea4dae8-8f47-4168-a696-4f9ec9db64c9": {
+   "n": "Code Vein II",
+   "genre": "soulslike",
+   "house": "bandai-namco"
+  },
+  "6d2737c9-35f4-4d87-86c3-623c48ef69f6": {
+   "n": "Cult of the Lamb: Woolhaven",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "7113cc92-1868-488c-ac82-005e820ac40e": {
+   "n": "Pragmata",
+   "genre": "shooter",
+   "house": "capcom"
+  },
+  "04355d4f-4d11-4e87-b1fe-b9df6cbcc8a2": {
+   "n": "007 First Light",
+   "genre": "action",
+   "house": "other"
+  },
+  "e81a29bc-3b71-4293-befa-a65068bc3346": {
+   "n": "1348 Ex Voto",
+   "genre": "action",
+   "house": "indie"
+  },
+  "36579e45-ab61-4eb6-9023-381534bdf5bd": {
+   "n": "He-Man and the Masters of the Universe: Dragon Pearl of Destruction",
+   "genre": null,
+   "house": null
+  },
+  "ae7c8667-f264-4805-ad72-03774f29410f": {
+   "n": "GRIME II",
+   "genre": "soulslike",
+   "house": "indie"
+  },
+  "1e1b8468-2aba-4afd-a64f-c93641c1a166": {
+   "n": "Silent Hill: Townfall",
+   "genre": "horror",
+   "house": "konami"
+  },
+  "2f1198c3-302e-4903-abd1-7f4ddbbc457e": {
+   "n": "Final Fantasy Resonance",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "ab2a1360-f62d-4e25-9db2-9f547bba96ca": {
+   "n": "Dragon's Dogma 2: Dark Arisen",
+   "genre": "action",
+   "house": "capcom"
+  },
+  "7e89f7af-e642-47d2-8240-891d59383292": {
+   "n": "Gears of War: E-Day",
+   "genre": "shooter",
+   "house": "xbox"
+  },
+  "f844fd5e-4938-4a2f-b477-50630a939e64": {
+   "n": "Forza Horizon 6",
+   "genre": "racing-sports",
+   "house": "xbox"
+  },
+  "6d2f7447-32f4-4e9e-80f7-3936d3aca268": {
+   "n": "LEGO Batman: Legacy of the Dark Knight",
+   "genre": "action",
+   "house": "wb"
+  },
+  "64d38750-9495-49e6-aa92-020d2242ae8d": {
+   "n": "Echoes of Aincrad",
+   "genre": "jrpg",
+   "house": "bandai-namco"
+  },
+  "e6e53e01-1656-4ca7-9cb5-0a3bfc733524": {
+   "n": "Outbound",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "bc31d415-8d83-4d73-9bd8-1b02663306fd": {
+   "n": "Splatoon Raiders",
+   "genre": "shooter",
+   "house": "nintendo"
+  },
+  "cf83edb5-6ed0-4bf7-aafb-421365c9ae0a": {
+   "n": "Persona 4 Revival",
+   "genre": "jrpg",
+   "house": "sega-atlus"
+  },
+  "7471812b-f4a4-46d4-b6ad-2cef16184ac3": {
+   "n": "Rayman Legends Retold",
+   "genre": "platformer",
+   "house": "ubisoft"
+  },
+  "efed760a-8c21-4808-afe6-770c7c2c3502": {
+   "n": "Halo: Campaign Evolved",
+   "genre": "shooter",
+   "house": "xbox"
+  },
+  "1a07ed6c-b0a3-4742-b7be-ebfe60003ce6": {
+   "n": "The Legend of Zelda: Ocarina of Time (2026)",
+   "genre": "action",
+   "house": "nintendo"
+  },
+  "91dc1bc7-8a9d-4b5f-b930-4ef9ebac1179": {
+   "n": "Enter the Gungeon 2",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "267a437a-8ef8-4609-9d95-387aa0453288": {
+   "n": "Ace Combat 8: Wings of Theve",
+   "genre": "shooter",
+   "house": "bandai-namco"
+  },
+  "e5e6f610-0ca1-42f6-8e20-375091107c75": {
+   "n": "Pokémon Pokopia",
+   "genre": "narrative",
+   "house": "nintendo"
+  },
+  "7a8d339d-b2aa-46ed-9d9b-51c6643939c4": {
+   "n": "Mouse: P.I. For Hire",
+   "genre": "shooter",
+   "house": "indie"
+  },
+  "7a69e2e1-9886-4e85-8914-3cd187483c0a": {
+   "n": "Beast of Reincarnation",
+   "genre": "action",
+   "house": "other"
+  },
+  "ffdeb368-2bf7-4fab-9582-b3d250160b35": {
+   "n": "Assassin's Creed: Black Flag Resynced",
+   "genre": "action",
+   "house": "ubisoft"
+  },
+  "55be4cb4-e228-4eaf-8507-9d567a91941e": {
+   "n": "Trails in the Sky 2nd Chapter",
+   "genre": "jrpg",
+   "house": "other"
+  },
+  "eb913d26-ee43-4496-9924-42285bb5664c": {
+   "n": "Order of the Sinking Star",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "a940f226-0f23-4c08-a67f-d91c1a82ff1f": {
+   "n": "Hollow Knight: Silksong - Sea of Sorrow",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "b88503b7-f203-480c-b42b-b3dbf38675b3": {
+   "n": "Diablo IV: Lord of Hatred",
+   "genre": "wrpg",
+   "house": "xbox"
+  },
+  "7b787608-2440-4f22-9344-57160aab7a88": {
+   "n": "Phantom Blade Zero",
+   "genre": "action",
+   "house": "other"
+  },
+  "91e08698-800b-4e46-9f49-af79e40e7970": {
+   "n": "Crimson Desert",
+   "genre": "action",
+   "house": "other"
+  },
+  "211d1c13-99a8-4e9c-98d8-18a41c829e87": {
+   "n": "Call of Duty: Modern Warfare 4",
+   "genre": "shooter",
+   "house": "xbox"
+  },
+  "00072c0b-bb0b-4bcd-8dae-a92da1a9117b": {
+   "n": "The Eternal Life of Goldman",
+   "genre": null,
+   "house": null
+  },
+  "7983a7f5-794a-48d6-9771-3cbee01b93a5": {
+   "n": "Mortal Shell II",
+   "genre": "soulslike",
+   "house": "indie"
+  },
+  "a69862b4-b918-4670-a2b7-991f166892ee": {
+   "n": "Resonance: A Plague Tale Legacy",
+   "genre": "action",
+   "house": "other"
+  },
+  "e1df1344-7222-4aed-b0bf-07e8fc68d186": {
+   "n": "Valor Mortis",
+   "genre": null,
+   "house": null
+  },
+  "9efe8e2c-903d-49a0-a954-53c959372034": {
+   "n": "Saros",
+   "genre": "shooter",
+   "house": "sony"
+  },
+  "424f09f8-3ba9-4c61-b4ba-3f7eedc53c43": {
+   "n": "Vampire Crawlers",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "a6f2ad33-763f-4338-bfbe-0e483ccc5940": {
+   "n": "Never Grave: The Witch and The Curse",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "5c931fc2-f288-4983-ad31-14be566af099": {
+   "n": "Mewgenics",
+   "genre": "roguelike",
+   "house": "indie"
+  },
+  "386616f7-d5e6-45bc-b500-d5fbfe919ed3": {
+   "n": "Don't Stop, Girlypop!",
+   "genre": "shooter",
+   "house": "indie"
+  },
+  "2882d39c-011d-4870-82b2-c75daad0949b": {
+   "n": "Penguin Colony",
+   "genre": null,
+   "house": null
+  },
+  "d236fbac-1c60-4a90-b797-d0c2a3a31f8a": {
+   "n": "Truckful",
+   "genre": null,
+   "house": null
+  },
+  "203a089d-3b27-4e57-9dc0-2f717f74d733": {
+   "n": "Pokémon Winds and Waves",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "b6e13ab7-8abe-4aae-9073-bc52698b2379": {
+   "n": "Ontos",
+   "genre": null,
+   "house": null
+  },
+  "dc9b6501-4f7c-4a81-9de6-f0ace48c22af": {
+   "n": "At Fate's End",
+   "genre": null,
+   "house": null
+  },
+  "1f9be424-2b7a-4522-9afe-671355e37cdc": {
+   "n": "Neverway",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "e7893c2d-1f24-4f68-a532-1f6648959477": {
+   "n": "Danganronpa 2x2",
+   "genre": "narrative",
+   "house": "other"
+  },
+  "9d1ff8e6-ec97-4ef4-ba42-bad27f4bf30a": {
+   "n": "The Witcher 3: Wild Hunt - Songs of the Past",
+   "genre": "wrpg",
+   "house": "cdpr"
+  },
+  "816b188d-decf-4aa2-ac6e-0c7b3ab970e7": {
+   "n": "Bloodstained: The Scarlet Engagement",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "a141c0fc-8506-4d79-a944-17c14b8fa907": {
+   "n": "PVKK: Planetenverteidigungskanonenkommandant",
+   "genre": "strategy",
+   "house": "indie"
+  },
+  "3692c254-a159-4649-825b-e8be763995dd": {
+   "n": "Lords of the Fallen II",
+   "genre": "soulslike",
+   "house": "other"
+  },
+  "b236863b-fec4-4feb-ba76-a01e74397890": {
+   "n": "Mariachi Legends",
+   "genre": null,
+   "house": null
+  },
+  "3bf41aef-2ca1-49de-96c3-a7a7ba4b5dbd": {
+   "n": "Total War: WARHAMMER 40,000",
+   "genre": "strategy",
+   "house": "warhammer"
+  },
+  "c10eb5d5-15cf-4dd7-9608-90dc048ce6e5": {
+   "n": "Grave Seasons",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "eff1b871-aa30-4253-a6e9-0d9f1c97adf8": {
+   "n": "Clockwork Revolution",
+   "genre": "wrpg",
+   "house": "xbox"
+  },
+  "5b229a90-c91b-4733-a7d4-8d53cbe36bf2": {
+   "n": "Out of Words",
+   "genre": null,
+   "house": null
+  },
+  "be2780a5-bc17-4b06-97b6-bb563e65da12": {
+   "n": "Blighted",
+   "genre": null,
+   "house": null
+  },
+  "1032d9e0-6598-4284-9460-daa3342c7283": {
+   "n": "Persona 6",
+   "genre": "jrpg",
+   "house": "sega-atlus"
+  },
+  "76e786a5-668d-4a30-947c-dd47232e4a03": {
+   "n": "Stranger than Heaven",
+   "genre": "action",
+   "house": "sega-atlus"
+  },
+  "e48941fa-d00d-40c8-90bf-267947f3264a": {
+   "n": "Monster Hunter Wilds: Ascendance",
+   "genre": "action",
+   "house": "capcom"
+  },
+  "48fc56e1-4f2e-41b2-8537-1c7352818c52": {
+   "n": "Demon Bluff",
+   "genre": null,
+   "house": null
+  },
+  "235bda4b-092a-419e-9d2f-0a550278faeb": {
+   "n": "Marvel 1943: Rise of Hydra",
+   "genre": "action",
+   "house": "other"
+  },
+  "d5edcfe0-ab52-487c-9206-edafa26f5fc3": {
+   "n": "Golf With Your Friends 2",
+   "genre": "racing-sports",
+   "house": "indie"
+  },
+  "9734f8e7-2e58-4d1d-ba10-1dcad243d683": {
+   "n": "About Fishing",
+   "genre": null,
+   "house": null
+  },
+  "10d878d0-346a-4294-b4ab-e91fae7734c6": {
+   "n": "Kingdom Hearts IV",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "2d1f6f01-6d2b-400b-8db0-c19a50d79406": {
+   "n": "Metro 2039",
+   "genre": "shooter",
+   "house": "other"
+  },
+  "1a3244d3-7b3c-4eac-9dbb-d04b5283cb7c": {
+   "n": "Final Fantasy VII Revelation",
+   "genre": "jrpg",
+   "house": "square-enix"
+  },
+  "65681584-6783-4d3c-a9d8-3431ac454b7b": {
+   "n": "Showa American Story",
+   "genre": null,
+   "house": null
+  },
+  "666d137b-94af-4f0c-b902-eee9d76ebf70": {
+   "n": "Squadron 42 (Star Citizen)",
+   "genre": "shooter",
+   "house": "indie"
+  },
+  "74b900ea-24bf-436a-a5a4-aa81ac5d07c8": {
+   "n": "Decapolice",
+   "genre": null,
+   "house": null
+  },
+  "b9d5b4c7-dac1-4288-b6ac-39a49a5c9212": {
+   "n": "Turok: Origins",
+   "genre": "shooter",
+   "house": "other"
+  },
+  "a5b7b08c-b2f2-4ad4-930f-acf4aad3352f": {
+   "n": "Warhammer 40,000: Dark Heresy",
+   "genre": "wrpg",
+   "house": "warhammer"
+  },
+  "e5b31f42-3027-49db-bd47-b21855e05880": {
+   "n": "The Expanse: Osiris Reborn",
+   "genre": "wrpg",
+   "house": "indie"
+  },
+  "6363d0ca-c1ba-458a-ae7c-c9f9adb24e53": {
+   "n": "Trine 6: Together in Time",
+   "genre": "platformer",
+   "house": "other"
+  },
+  "b309f8d4-3a5c-42d3-98d7-e76640535af6": {
+   "n": "Usual June",
+   "genre": null,
+   "house": null
+  },
+  "4e403b32-7de8-4722-9f18-4c287817cab7": {
+   "n": "Metroid Ravenous",
+   "genre": "platformer",
+   "house": "nintendo"
+  },
+  "8407a259-e0ba-4a89-a4b7-68ff403aecc8": {
+   "n": "God of War Laufey",
+   "genre": "action",
+   "house": "sony"
+  },
+  "14f83805-581c-4096-b627-26b67fb5ee9c": {
+   "n": "Chronoscript: The Endless End",
+   "genre": null,
+   "house": null
+  },
+  "47bf7fb7-47c5-4d7c-bfff-6ad424c4dfb8": {
+   "n": "Final Fantasy XIV: Evercold",
+   "genre": "mmo",
+   "house": "square-enix"
+  },
+  "f888ec67-796e-43d0-8f5d-d650eb5d72eb": {
+   "n": "Croak",
+   "genre": null,
+   "house": null
+  },
+  "e52fcec5-7ba5-4241-a4e5-9e932666d3bd": {
+   "n": "Fate/Extra Record",
+   "genre": "jrpg",
+   "house": "other"
+  },
+  "744e3536-5f96-4f13-b7ec-687ff20a255c": {
+   "n": "Threads of Time",
+   "genre": null,
+   "house": null
+  },
+  "1ffab675-3e77-4f65-a8d9-3a9f2022377f": {
+   "n": "Xenoblade Genesis",
+   "genre": "jrpg",
+   "house": "nintendo"
+  },
+  "5b4b269c-f7d5-4fa2-b189-e64529eceec3": {
+   "n": "Tropico 7",
+   "genre": "strategy",
+   "house": "other"
+  },
+  "80847be0-bb8d-4dbe-8173-bc473f00ed5e": {
+   "n": "Game of Thrones: War for Westeros",
+   "genre": "strategy",
+   "house": "other"
+  },
+  "e2d6f5a0-c32b-4bfa-b5e0-0589dc710c5f": {
+   "n": "Parasite Mutant",
+   "genre": null,
+   "house": null
+  },
+  "7d20db9c-e76d-44b8-ad49-44eb60313912": {
+   "n": "Spyro: A Realm Beyond",
+   "genre": "platformer",
+   "house": "xbox"
+  },
+  "ac744f0e-f4bb-4ee5-b6b8-e0f18ffe9d1a": {
+   "n": "JUJUTSU KAISEN RUMBLE: SURVIVATON",
+   "genre": "fighting",
+   "house": "bandai-namco"
+  },
+  "3eff10fa-6fc7-44ea-9a30-3d52cb331d9f": {
+   "n": "The Wolf Among Us 2",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "a378749d-4e10-48ea-ac34-805212bbe93b": {
+   "n": "Crowsworn",
+   "genre": "platformer",
+   "house": "indie"
+  },
+  "31b9827b-274e-4eb8-bc50-7780d088d7ce": {
+   "n": "Acts of Blood",
+   "genre": "action",
+   "house": "indie"
+  },
+  "159cbb12-f538-4082-8ddc-b594601cd811": {
+   "n": "ILL",
+   "genre": "horror",
+   "house": "indie"
+  },
+  "ba6a045e-df2d-490d-943f-55da254281b0": {
+   "n": "Inkblood",
+   "genre": null,
+   "house": null
+  },
+  "b0e721c3-b20e-4b1c-a085-9753db390578": {
+   "n": "Shadow of the Road",
+   "genre": null,
+   "house": null
+  },
+  "08aa0ec5-354d-46bb-81df-7993ea56c6a8": {
+   "n": "Mars Tactics",
+   "genre": null,
+   "house": null
+  },
+  "5a5c8324-f1ad-47d7-9bcd-57e80d5687e7": {
+   "n": "Ikuma - The Frozen Compass",
+   "genre": null,
+   "house": null
+  },
+  "5ce83442-4313-42b4-a870-7e6183684c9c": {
+   "n": "Resident Evil Veronica",
+   "genre": "horror",
+   "house": "capcom"
+  },
+  "0524c427-67bc-4c5c-bfbb-27c0f2112b9d": {
+   "n": "Decrepit",
+   "genre": null,
+   "house": null
+  },
+  "d5aa06b7-a7f5-476c-a16d-3bdd38f7ab2b": {
+   "n": "Join Us",
+   "genre": null,
+   "house": null
+  },
+  "9b23ebc3-24e2-46e4-a75e-050e64d3eb3e": {
+   "n": "Vikings On Trampolines",
+   "genre": null,
+   "house": null
+  },
+  "3d478adb-973d-4d87-90c4-8ce37c74d17c": {
+   "n": "Rizz Dungeon: Skeleton Key to My Heart",
+   "genre": null,
+   "house": null
+  },
+  "e5550580-80ed-433a-a9c5-e488d678ef3a": {
+   "n": "Battle Vision",
+   "genre": null,
+   "house": null
+  },
+  "a88b11e8-9731-4b63-a72a-605c639f4a4c": {
+   "n": "Tenjutsu",
+   "genre": null,
+   "house": null
+  },
+  "7d93cbec-188d-4f90-96db-11fc0d50e542": {
+   "n": "Holstin",
+   "genre": "horror",
+   "house": "indie"
+  },
+  "25054d47-1c1b-4b2b-b9b0-02aab189af4c": {
+   "n": "Arcane Eats",
+   "genre": null,
+   "house": null
+  },
+  "71adc912-966e-4dce-bcc9-0decc3a7b57f": {
+   "n": "The Secret of Weepstone",
+   "genre": null,
+   "house": null
+  },
+  "a65dd5ce-ba1d-48dd-8fb5-6b2298e960aa": {
+   "n": "Road Kings",
+   "genre": null,
+   "house": null
+  },
+  "aba6311e-aca8-4d47-8aab-3484a87b0f0d": {
+   "n": "Rockbeasts",
+   "genre": null,
+   "house": null
+  },
+  "24a1c430-db5e-418c-816c-a6531cb2f6b1": {
+   "n": "We Are So Cooked (Dwarven Brothers Game)",
+   "genre": null,
+   "house": null
+  },
+  "966d5a62-f8c2-4bea-a681-5d983f21163b": {
+   "n": "Samurai Pizza Cats: Blast from the Past!",
+   "genre": null,
+   "house": null
+  },
+  "33f4e9dd-0493-474e-87cd-3a636775f8d3": {
+   "n": "Sublustrum",
+   "genre": null,
+   "house": null
+  },
+  "d42a9db7-ff2f-4edc-a01f-cd051f4141ed": {
+   "n": "Zwaard",
+   "genre": null,
+   "house": null
+  },
+  "aaa53c5c-feda-4d82-87e5-8077747f5a34": {
+   "n": "Haunted Paws",
+   "genre": null,
+   "house": null
+  },
+  "4c407ff4-8438-48f1-8429-c143868f886b": {
+   "n": "Buster Jam",
+   "genre": null,
+   "house": null
+  },
+  "5898c148-514d-434d-8c4a-e3d5b63bb856": {
+   "n": "Darksiders 4",
+   "genre": "action",
+   "house": "other"
+  },
+  "28038a99-7be5-4331-9a8b-dd2e0f52c3a1": {
+   "n": "Erosion",
+   "genre": null,
+   "house": null
+  },
+  "abbb8fcb-3b97-4586-9edf-e7b194f59dc0": {
+   "n": "My Time at Evershine",
+   "genre": "narrative",
+   "house": "indie"
+  },
+  "d969ee44-8456-4ff2-96f1-6259a639c721": {
+   "n": "Long Gone",
+   "genre": null,
+   "house": null
+  },
+  "4513bdf9-07ca-4480-8db4-81b433f2883f": {
+   "n": "My Arms Are Longer Now",
+   "genre": null,
+   "house": null
+  },
+  "55e2aae0-6805-4687-9971-4055b526ed0c": {
+   "n": "Another Door",
+   "genre": null,
+   "house": null
+  },
+  "d8d7b788-3cf7-4b83-8db2-6fad1cc465fb": {
+   "n": "Stage Fright",
+   "genre": null,
+   "house": null
+  },
+  "18401d70-6151-4a4b-b1a5-fa97a4e62a01": {
+   "n": "Cook, Serve, Delicious: Remustard!",
+   "genre": "strategy",
+   "house": "indie"
+  },
+  "0cb9f85f-00ff-4d55-86de-d94a97cccb9e": {
+   "n": "Chrono Odyssey",
+   "genre": "mmo",
+   "house": "other"
+  },
+  "1e6cb519-0a4e-4046-a437-4d11170753a6": {
+   "n": "Hark the Ghoul",
+   "genre": null,
+   "house": null
+  },
+  "b4a57127-6574-4b4f-8657-88932bdd419a": {
+   "n": "HYPERyuki: Snowboard Syndicate",
+   "genre": null,
+   "house": null
+  },
+  "0cafff33-03ef-469d-9286-5fc556ca3e75": {
+   "n": "SPINE - This is Gun Fu",
+   "genre": null,
+   "house": null
+  },
+  "c872ca9f-a710-462e-b348-7679cc26570b": {
+   "n": "Kitsune: The Journey of Adashino",
+   "genre": null,
+   "house": null
+  },
+  "76e8679e-e820-498a-a7c1-4e0814610e55": {
+   "n": "ABYSS X ZERO",
+   "genre": null,
+   "house": null
+  },
+  "57082c37-46ab-42eb-a30f-1dd485dfc624": {
+   "n": "State of Decay 3",
+   "genre": "action",
+   "house": "xbox"
+  },
+  "328aecd2-fba2-44c5-8242-125fb571c6cd": {
+   "n": "Armatus",
+   "genre": null,
+   "house": null
+  },
+  "f625b786-5d31-41a9-85fc-fe4baf8724f6": {
+   "n": "Nonolith",
+   "genre": null,
+   "house": null
+  },
+  "1df1ee52-0e36-4971-9b28-6309aef5321a": {
+   "n": "ReVamp",
+   "genre": null,
+   "house": null
+  },
+  "52f63477-c5da-4e5b-9cb5-e1737f9f634c": {
+   "n": "Encryptid",
+   "genre": null,
+   "house": null
+  },
+  "ab7fdeec-c023-4fdc-8df8-71b67428dd8a": {
+   "n": "Burn-9",
+   "genre": null,
+   "house": null
+  },
+  "d289cdcf-9bdc-45e1-ac5a-89bcbf96f5d0": {
+   "n": "Mechborn",
+   "genre": null,
+   "house": null
+  },
+  "da5543c1-8cf2-4798-a08f-83693c5dfb31": {
+   "n": "Vaunted",
+   "genre": null,
+   "house": null
+  },
+  "e44a30e2-e9f9-4244-ba5e-582abffb9bec": {
+   "n": "Barkour",
+   "genre": null,
+   "house": null
+  },
+  "ece5c4a5-832c-48a9-a30c-27fe0ef2cd8e": {
+   "n": "Virtua Fighter Crossroads",
+   "genre": "fighting",
+   "house": "sega-atlus"
+  },
+  "bd905246-37f1-4705-9a97-9af13049d75a": {
+   "n": "THE LIFT: Supernatural Handyman Simulator",
+   "genre": null,
+   "house": null
+  },
+  "95417208-7a4f-44af-bdf8-f38bff778c96": {
+   "n": "CALX",
+   "genre": null,
+   "house": null
+  },
+  "40b57042-69e8-40f3-a97f-945441fa94db": {
+   "n": "Stip",
+   "genre": null,
+   "house": null
+  },
+  "6500ea94-9823-4285-99ef-1f9537acaec1": {
+   "n": "Lelu",
+   "genre": null,
+   "house": null
+  },
+  "84ede795-ba6f-4f88-8724-66b6a9779dfb": {
+   "n": "Light Odyssey",
+   "genre": null,
+   "house": null
+  }
+ }
+}

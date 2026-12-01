@@ -86,11 +86,15 @@ export function getData() {
       }),
       sets: Y.actionProcessingSets.map((st) => ({
         t: st.processTime, name: st.processName,
-        bids: st.bids.map((b) => ({
-          pl: p2p[b.publisherName] ?? null, pub: b.publisherName, amt: b.bidAmount, ok: b.successful,
-          g: gref(b.masterGame, y), cp: !!b.counterPick, out: b.outcome ?? null, pp: r(b.projectedPointsAtTimeOfBid),
-          prio: b.priority, ts: b.timestamp,
-        })),
+        bids: st.bids.map((b) => {
+          const cd = b.conditionalDropPublisherGame;
+          return {
+            pl: p2p[b.publisherName] ?? null, pub: b.publisherName, amt: b.bidAmount, ok: b.successful,
+            g: gref(b.masterGame, y), cp: !!b.counterPick, out: b.outcome ?? null, pp: r(b.projectedPointsAtTimeOfBid),
+            prio: b.priority, ts: b.timestamp,
+            cd: cd ? { g: gref(cd.masterGame, y), n: cd.gameName, cs: r(cd.criticScore, 4), pts: r(cd.fantasyPoints, 4) } : null,
+          };
+        }),
         drops: st.drops.map((d) => ({ pl: p2p[d.publisherName] ?? null, pub: d.publisherName, ok: d.successful, g: gref(d.masterGame, y), ts: d.timestamp })),
       })),
       actions: Y.actions.map((a) => [a.timestamp.slice(0, 19), p2p[a.publisherName] ?? a.publisherName, a.publisherName, a.actionType, a.description, a.managerAction]),

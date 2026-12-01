@@ -228,3 +228,50 @@ svg.chart .gridline { stroke: var(--grid-soft); }
 @media (min-width: 760px) {
   .chips.scroll { flex-wrap: wrap; overflow-x: visible; margin-inline: 0; padding-inline: 0; }
 }
+
+/* ---------- link to next season's predicted league page ---------- */
+/* Top bar: desktop only, a phone's bar has no room beside the wordmark and season picker. */
+.next-top { display: none; }
+@media (min-width: 760px) {
+  .next-top {
+    display: inline-flex; align-items: center; margin-left: auto; min-height: 36px; padding: 6px 12px;
+    background: var(--gold); color: #000; font-weight: 700; font-size: 0.875rem; text-decoration: none; white-space: nowrap;
+  }
+  .next-top:hover, .next-top:focus-visible { background: #e3a849; color: #000; }
+  .next-top + .season-pick { margin-left: 0; }
+}
+/* First screen: Fantasy Critic's gold notice bar, the whole bar is the link. */
+.next-bar {
+  display: flex; flex-direction: column; gap: 10px; margin: 0 0 18px; padding: 12px 14px;
+  background: var(--gold); color: #000; text-decoration: none; border: 1px solid #000;
+}
+.next-bar-text { font-size: 1rem; line-height: 1.35; text-wrap: pretty; }
+.next-bar-text b { font-size: 1.125rem; display: block; }
+.next-bar-go {
+  align-self: flex-start; display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px;
+  background: #000; color: #fff; font-weight: 700; white-space: nowrap;
+}
+.next-bar-go::after { content: "→"; margin-left: 8px; }
+.next-bar:hover, .next-bar:focus-visible { color: #000; background: #e3a849; }
+.next-bar:hover .next-bar-go, .next-bar:focus-visible .next-bar-go { background: #1c1c1c; color: #fff; }
+@media (min-width: 760px) {
+  .next-bar { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; }
+  .next-bar-go { align-self: auto; }
+}
+
+/* ---------- "Your Wrapped" picker on the first screen: a panel with a gold header strip ---------- */
+.wrap-pick { margin: 0 0 18px; border: 1px solid var(--line); background: var(--surface); }
+.wrap-pick-h { margin: 0; padding: 8px 14px; background: var(--gold); color: #000; font-size: 1.125rem; font-weight: 700; }
+.wrap-pick-lead { margin: 0; padding: 10px 14px 0; color: var(--muted); max-width: 72ch; text-wrap: pretty; }
+.wrap-pick-list { list-style: none; margin: 0; padding: 12px 14px 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.wrap-pick-btn {
+  display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 8px 10px;
+  background: #333; border: 1px solid var(--line); color: #fff; font-weight: 700; text-decoration: none;
+}
+.wrap-pick-btn .pdot { width: 12px; height: 12px; }
+.wrap-pick-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.9375rem; }
+.wrap-pick-btn::after { content: "→"; color: var(--gold); }
+.wrap-pick-btn:hover, .wrap-pick-btn:focus-visible { background: var(--gold); color: #000; }
+.wrap-pick-btn:hover::after, .wrap-pick-btn:focus-visible::after { color: #000; }
+@media (min-width: 760px) { .wrap-pick-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { .wrap-pick-list { grid-template-columns: repeat(7, minmax(0, 1fr)); padding-inline: 12px; gap: 6px; } .wrap-pick-btn { padding-inline: 8px; } }

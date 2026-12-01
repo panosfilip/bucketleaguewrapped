@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { getData } from '../lib/data.mjs';
+import { computeAllProfiles } from '../lib/analytics.mjs';
 
 const data = getData();
 const { league } = data;
@@ -11,10 +12,13 @@ const pageUrl = new URL(base, Astro.site).href;
 const ogImage = new URL(`${base}og.png`, Astro.site).href;
 const pageTitle = `${league.name}: seasons ${years[0]} to ${years[years.length - 1]}`;
 const pageDesc = `${years.length} seasons, ${league.players.length} players and ${totalGames} picked games from our Fantasy Critic league. Season replays, what-if standings, the draft board, counter picks and bidding history.`;
+const { profiles } = computeAllProfiles(data);
+const nextYear = league.activeYear + 1;
+const nextUrl = `${base}${nextYear}/`;
 const nav = [
-  ['replay', 'Replay'], ['what-if', 'What if'], ['dynasty', 'Dynasty'], ['galaxy', 'Galaxy'], ['draft', 'Draft board'],
+  ['replay', 'Replay'], ['players', 'Wrapped'], ['what-if', 'What if'], ['dynasty', 'Dynasty'], ['galaxy', 'Galaxy'], ['draft', 'Draft board'],
   ['hall-of-fame', 'Hall of Fame'], ['rosters', 'Rosters'], ['sabotage', 'Sabotage'], ['auction', 'Auction house'],
-  ['sagas', 'Sagas'], ['log', 'Log & rules'],
+  ['sagas', 'Sagas'], ['next-year', '2027'], ['log', 'Log & rules'],
 ];
 ---
 <!doctype html>
@@ -47,6 +51,7 @@ const nav = [
     <header class="topbar">
       <div class="topbar-row">
         <a class="wordmark" href="#replay">Laios' <b>Bucket</b> League</a>
+        <a class="next-top" href={nextUrl}>{nextYear} league</a>
         <label class="season-pick">
           <span>Season</span>
           <select id="season" aria-label="Season">
@@ -59,15 +64,34 @@ const nav = [
       </nav>
     </header>
 
-    <main>
+    <main data-base={base}>
       <section class="sec" id="replay">
         <h1>{league.name}</h1>
         <p class="lede">
           {years.length} seasons, {league.players.length} players, {totalGames} picked games. League manager: {league.manager}.
           Press play to watch the <span data-season-label>{league.activeYear}</span> season again, one release at a time.
         </p>
+        <a class="next-bar" href={nextUrl}>
+          <span class="next-bar-text"><b>Our predicted {nextYear} league is ready.</b> Standings, the draft, upcoming releases and bids, laid out like a Fantasy Critic league page.</span>
+          <span class="next-bar-go">See the {nextYear} league</span>
+        </a>
+        <section class="wrap-pick" aria-labelledby="wrap-pick-h">
+          <h2 id="wrap-pick-h" class="wrap-pick-h">Your Wrapped</h2>
+          <p class="wrap-pick-lead">Pick your name. Your seasons, best and worst picks, counter picks and your predicted {nextYear} draft, one slide at a time.</p>
+          <ul class="wrap-pick-list">
+            {profiles.map((p) => (
+              <li><a class="wrap-pick-btn" href={`${base}wrapped/${p.slug}/`}><span class="pdot" style={`--c:${p.hex}`}></span><span class="wrap-pick-name">{p.player}</span></a></li>
+            ))}
+          </ul>
+        </section>
         <div data-mount="race"></div>
         <div data-mount="champions"></div>
+      </section>
+
+      <section class="sec" id="players">
+        <h2>Wrapped</h2>
+        <p class="lede">A Wrapped story for each player, and the league records for draft speed, rarely picked games and late bids.</p>
+        <div data-mount="players"></div>
       </section>
 
       <section class="sec" id="what-if">
@@ -123,6 +147,12 @@ const nav = [
         <p class="lede">Games that players kept picking, season after season.</p>
         <div data-mount="sagas"></div>
         <div data-mount="facts"></div>
+      </section>
+
+      <section class="sec" id="next-year">
+        <h2>{league.activeYear + 1}</h2>
+        <p class="lede">A predicted {league.activeYear + 1} draft, and the games picked for {league.activeYear} that have not released.</p>
+        <div data-mount="waiting"></div>
       </section>
 
       <section class="sec" id="log">

@@ -1,0 +1,38 @@
+.waiting-table { width: 100%; }
+.waiting-table th:first-child { width: 56%; }
+.waiting-table td { vertical-align: middle; }
+.waiting-game { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.waiting-cov { flex: none; width: 34px; }
+.waiting-cov .cover, .waiting-cov .cover-fallback { width: 34px; height: 51px; display: block; }
+.waiting-name { display: block; font-weight: 700; overflow-wrap: break-word; }
+.waiting-sub { display: block; color: var(--muted); font-size: 0.8125rem; }
+.waiting-date { display: none; white-space: nowrap; }
+.waiting-list { display: flex; flex-direction: column; gap: 4px; }
+.waiting-who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.waiting-y { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (min-width: 760px) {
+  .waiting-date { display: table-cell; }
+  .waiting-sub { display: none; }
+  .waiting-cov { width: 40px; }
+  .waiting-cov .cover, .waiting-cov .cover-fallback { width: 40px; height: 60px; }
+}
+
+.waiting-h { margin: 22px 0 8px; }
+.waiting-pred .waiting-h { margin-top: 0; }
+.waiting-lead { color: var(--muted); max-width: 72ch; margin: 0 0 10px; }
+.waiting-predtable { width: 100%; }
+.waiting-predtable td { vertical-align: top; }
+.waiting-predtable td:first-child { width: 34%; }
+.waiting-pub { display: block; color: var(--muted); font-size: 0.8125rem; margin-top: 2px; overflow-wrap: anywhere; }
+.waiting-picks { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.waiting-picks b { display: block; overflow-wrap: break-word; }
+.waiting-why { display: block; color: var(--muted); font-size: 0.8125rem; }
+.waiting-rule { margin-right: 6px; }
+.waiting-keep { background: var(--gold); color: #000; }
+.waiting-again { background: #1d3a6e; }
+.waiting-type { background: #245c3a; }
+.waiting-next { background: #555; }
+.waiting-cta { margin: 0 0 14px; }
+.waiting-cta .btn { display: inline-flex; text-decoration: none; color: #000; font-size: 1.0625rem; min-height: 48px; padding: 10px 18px; }
+.waiting-cta .btn::after { content: "→"; }

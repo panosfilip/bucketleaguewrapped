@@ -4,6 +4,7 @@ import { YEARS, season, onVisible } from './core.js';
 const sections = {
   race: () => import('./sections/race.js'),
   champions: () => import('./sections/champions.js'),
+  players: () => import('./sections/players.js'),
   universes: () => import('./sections/universes.js'),
   dynasty: () => import('./sections/dynasty.js'),
   galaxy: () => import('./sections/galaxy.js'),
@@ -14,21 +15,57 @@ const sections = {
   auction: () => import('./sections/auction.js'),
   sagas: () => import('./sections/sagas.js'),
   facts: () => import('./sections/facts.js'),
+  waiting: () => import('./sections/waiting.js'),
   log: () => import('./sections/log.js'),
   rules: () => import('./sections/rules.js'),
   alltime: () => import('./sections/alltime.js'),
 };
 
-for (const root of document.querySelectorAll('[data-mount]')) {
-  const load = sections[root.dataset.mount];
-  if (!load) continue;
-  const run = () => load().then((m) => m.default(root)).catch((err) => {
-    console.error(`[${root.dataset.mount}]`, err);
-    root.textContent = 'This section failed to load.';
-  });
+// Each mount point runs at most once; `mounts` keeps its promise so a jump can wait for it.
+const mounts = new Map();
+const mountOne = (root) => {
+  if (!mounts.has(root)) {
+    const load = sections[root.dataset.mount];
+    mounts.set(root, load().then((m) => m.default(root)).catch((err) => {
+      console.error(`[${root.dataset.mount}]`, err);
+      root.textContent = 'This section failed to load.';
+    }));
+  }
+  return mounts.get(root);
+};
+const roots = [...document.querySelectorAll('[data-mount]')].filter((r) => sections[r.dataset.mount]);
+for (const root of roots) {
   // The first screen mounts at once; the rest mount shortly before they scroll into view.
-  root.dataset.mount === 'race' ? run() : onVisible(root, run, '600px');
+  root.dataset.mount === 'race' ? mountOne(root) : onVisible(root, () => mountOne(root), '600px');
 }
+
+// Jumping to a section (a #link or the nav): sections above it grow when they mount, which would
+// push the target out of view. So mount everything up to and including the target, then scroll.
+const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+async function jumpTo(id, smooth) {
+  const target = id && document.getElementById(id);
+  if (!target) return;
+  const before = roots.filter((r) => r === target || target.contains(r)
+    || (r.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING));
+  await Promise.all(before.map(mountOne));
+  await frame();
+  target.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
+}
+const hashId = () => decodeURIComponent(location.hash.slice(1));
+if (location.hash) {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  jumpTo(hashId(), false);
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = a.getAttribute('href').slice(1);
+  if (!id || !document.getElementById(id)) return;
+  e.preventDefault();
+  history.pushState(null, '', `#${id}`);
+  jumpTo(id, true);
+});
+window.addEventListener('popstate', () => jumpTo(hashId(), false));
 
 // Season picker in the top bar drives every per-season section.
 const pick = document.getElementById('season');

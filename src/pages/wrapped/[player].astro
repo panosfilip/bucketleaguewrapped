@@ -1,0 +1,367 @@
+---
+// Wrapped: a tap-through story for one player. Every slide is in the HTML, so the
+// page reads top to bottom without JavaScript. src/scripts/wrapped.js turns it into
+// one slide at a time and draws the share image.
+import '../../styles/global.css';
+import '../../styles/wrapped.css';
+import { getData } from '../../lib/data.mjs';
+import { computeAllProfiles, computeNicknames, tops, fmtClock } from '../../lib/analytics.mjs';
+import { predict2027 } from '../../lib/predict2027.mjs';
+import slate from '../../../data/slate2027.json';
+
+export function getStaticPaths() {
+  const D = getData();
+  const { profiles, openYears } = computeAllProfiles(D);
+  const nicknames = computeNicknames(profiles);
+  const P = predict2027(D, slate);
+  return profiles.map((profile) => ({
+    params: { player: profile.slug },
+    props: { D, profile, profiles, openYears, nick: nicknames.get(profile.player), P },
+  }));
+}
+
+const { D, profile: p, profiles, openYears, nick, P } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const league = D.league;
+const pageUrl = new URL(`${base}wrapped/${p.slug}/`, Astro.site).href;
+const ogImage = new URL(`${base}og.png`, Astro.site).href;
+const first = p.seasons[0];
+const last = p.seasons[p.seasons.length - 1];
+const fin = p.finSeasons;
+const openYear = openYears.find((y) => p.seasons.includes(y)) ?? null;
+const soFar = openYear ? ' so far' : '';
+
+// ---------- formatting ----------
+const CDN = 'https://d2d2z3qzqjizpf.cloudfront.net/';
+function coverUrl(key, w = 240) {
+  const g = key ? D.games[key] : null;
+  if (!g || !g.tok || !g.cov) return null;
+  const spec = { bucket: 'ggapp', key: `media/games/${g.tok}/${g.cov}`, edits: { toFormat: 'jpg', jpeg: { quality: 80, chromaSubsampling: '4:4:4' }, resize: { width: w, height: Math.round(w * 1.5) } } };
+  return CDN + Buffer.from(JSON.stringify(spec)).toString('base64');
+}
+const ord = (n) => `${n}${['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th'}`;
+const signed = (n) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`;
+const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
+const gname = (r) => (r.game?.n || r.n || '').trim();
+const hexOf = (name) => profiles.find((q) => q.player === name)?.hex || '#888';
+const howGot = (r) => (r.pick ? 'You drafted it' : r.bid != null ? `You won it with a $${r.bid} bid` : '');
+/** Game name with its season, unless the name already ends with that year. */
+const withYear = (r) => (gname(r).endsWith(`(${r.y})`) ? gname(r) : `${gname(r)} (${r.y})`);
+const numWord = (n) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][n] ?? String(n);
+/** Format a leader and a runner-up value with enough decimals that unequal values never print the same. */
+function distinct(a, b, fmt, start = 1) {
+  for (let d = start; d < 4; d++) if (b == null || fmt(a, d) !== fmt(b, d)) return [fmt(a, d), b == null ? null : fmt(b, d)];
+  return [fmt(a, 3), b == null ? null : fmt(b, 3)];
+}
+const clockFmt = (s, d) => (d <= 0 || Math.round(s) >= 60 ? fmtClock(s) : `${s.toFixed(d - 1).replace(/\.0+$/, '')}s`);
+
+// ---------- slide 1: seasons and nickname ----------
+const finPubs = p.publishers.filter((s) => s.finished);
+const bestFinish = tops(finPubs, (s) => s.rank, 1);
+let nickLine = null;
+if (nick) {
+  const { rule, value, leaders, next } = nick;
+  const others = leaders.filter((x) => x !== p.player);
+  const tie = others.length ? `, tied with ${list(others)}` : '';
+  const nv = next?.value;
+  const has = next && next.players.length > 1 ? 'have' : 'has';
+  const nextWho = next ? list(next.players) : '';
+  if (rule.key === 'titles') {
+    nickLine = `${value} titles from ${fin[0]} to ${fin[fin.length - 1]}, the most in the league${tie}. ${next ? `${nextWho} ${has} ${nv}.` : ''}`;
+  } else if (rule.key === 'avgFinish') {
+    const [a, b] = distinct(value, nv, (v, d) => v.toFixed(d));
+    nickLine = `Your average finish from ${fin[0]} to ${fin[fin.length - 1]} is ${a}, the best in the league${tie}. ${next ? `${nextWho} ${next.players.length > 1 ? 'are' : 'is'} next with ${b}.` : ''}`;
+  } else if (rule.key === 'fast' || rule.key === 'slow') {
+    const [a, b] = distinct(value, nv, clockFmt, 0);
+    nickLine = `You take ${a} per draft pick on average, the ${rule.key === 'fast' ? 'fastest' : 'slowest'} in the league${tie}${rule.open ? soFar : ''}. ${next ? `${nextWho} ${next.players.length > 1 ? 'are' : 'is'} next at ${b}.` : ''}`;
+  } else {
+    const [a, b] = distinct(value, nv, (v, d) => `${v.toFixed(d)}%`);
+    const what = {
+      rare: `On average ${a} of Fantasy Critic leagues picked the games you kept, the lowest share in the league${tie}`,
+      newIp: `${a} of the games you kept are new franchises, the highest share in the league${tie}`,
+      remake: `${a} of the games you kept are remakes, the highest share in the league${tie}`,
+      expansion: `${a} of the games you kept are expansions, the highest share in the league${tie}`,
+    }[rule.key];
+    nickLine = `${what}${rule.open ? soFar : ''}. ${next ? `${nextWho} ${next.players.length > 1 ? 'are' : 'is'} next with ${b}.` : ''}`;
+  }
+  nickLine = nickLine.trim();
+}
+const titlesShort = p.titles.length
+  ? `${p.titles.length} ${p.titles.length === 1 ? 'title' : 'titles'} (${p.titles.join(', ')})`
+  : bestFinish.length ? `Best finish ${ord(bestFinish[0].rank)} (${bestFinish.map((s) => s.y).join(', ')})` : '';
+
+// ---------- slide 2 and 3: best and worst pick ----------
+const bestAll = p.bestPickAll;
+const worstAll = p.worstPickAll;
+const pickSlide = (rows, kept) => rows.length ? {
+  r: rows[0],
+  names: list(rows.map(withYear)),
+  fig: signed(rows[0].pts),
+  sub: rows.length === 1
+    ? `Critic score ${Math.round(rows[0].cs)}. ${howGot(rows[0]) ? `${howGot(rows[0])}${kept ? ' and did not drop it' : ''}.` : kept ? 'You did not drop it.' : ''}`.trim()
+    : `${numWord(rows.length)[0].toUpperCase()}${numWord(rows.length).slice(1)} games tied. Critic scores ${list(rows.map((r) => String(Math.round(r.cs))))}.${kept ? ' You did not drop them.' : ''}`,
+} : null;
+const best = pickSlide(bestAll, false);
+const worst = pickSlide(worstAll, true);
+
+// ---------- slide 4: draft clock or bids ----------
+const clocked = profiles.filter((q) => q.avgClockSec != null);
+const fastest = tops(clocked, (q) => q.avgClockSec, 1);
+const slowest = tops(clocked, (q) => q.avgClockSec);
+const clockEnd = fastest.includes(p) ? 'fastest' : slowest.includes(p) ? 'slowest' : null;
+const nickIsClock = nick && (nick.rule.key === 'fast' || nick.rule.key === 'slow');
+const showClock = p.avgClockSec != null && clockEnd && !nickIsClock;
+let s4;
+if (showClock) {
+  const group = clockEnd === 'fastest' ? fastest : slowest;
+  const others = group.filter((q) => q !== p).map((q) => q.player);
+  const rest = clocked.filter((q) => !group.includes(q));
+  const next = tops(rest, (q) => q.avgClockSec, clockEnd === 'fastest' ? 1 : -1);
+  const [a, b] = distinct(p.avgClockSec, next[0]?.avgClockSec, clockFmt, 0);
+  const pauses = p.longestPauseAll;
+  s4 = {
+    title: `Your average time per draft pick${soFar}`,
+    fig: a,
+    lines: [
+      `The ${clockEnd} in the league${others.length ? `, tied with ${list(others)}` : ''}.${next.length ? ` ${list(next.map((q) => q.player))} ${next.length > 1 ? 'are' : 'is'} next at ${b}.` : ''}`,
+      pauses.length ? `Your slowest pick took ${fmtClock(pauses[0].dt)}. It was ${list(pauses.map((w) => `${w.n}${w.cp ? ' (a counter pick)' : ''}, in the ${w.y} draft`))}.` : null,
+    ].filter(Boolean),
+    card: ['Average time per draft pick', `${a}, the ${clockEnd} in the league`],
+  };
+} else {
+  const bb = p.biggestBidAll;
+  const amt = bb.length ? bb[0].bid : null;
+  s4 = {
+    title: `Your biggest winning bid${soFar}`,
+    fig: amt != null ? `$${amt}` : '$0',
+    lines: [
+      !bb.length ? 'You have not won a game with a bid yet.'
+        : bb.length === 1 ? `${withYear(bb[0])}.`
+        : bb.length === 2 ? `${withYear(bb[0])} and ${withYear(bb[1])}, $${amt} each.`
+        : `You won ${numWord(bb.length)} games with a $${amt} bid, from ${bb[0].y} to ${bb[bb.length - 1].y}.`,
+      p.bidsTotal ? `You won ${p.bidsWon === p.bidsTotal ? `all ${p.bidsTotal}` : `${p.bidsWon} of the ${p.bidsTotal}`} bids you placed, counter-pick bids included.` : null,
+    ].filter(Boolean),
+    card: ['Biggest winning bid', amt == null ? 'None' : bb.length === 1 ? `$${amt} on ${gname(bb[0])}` : bb.length === 2 ? `$${amt} on ${gname(bb[0])} and ${gname(bb[1])}` : `$${amt} on ${bb.length} games`],
+  };
+}
+
+// ---------- slide 5: counter picks ----------
+const nem = p.nemesis;
+const fav = p.favTarget;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const nameHtml = (n) => `<b class="pname"><i class="pdot" style="--c:${hexOf(n)}"></i>${esc(n)}</b>`;
+const s5lines = [
+  nem ? `${list(nem.players.map(nameHtml))} did it most, ${times(nem.count)}${nem.players.length > 1 ? ' each' : ''}.` : null,
+  fav ? `You counter-picked ${list(fav.players.map(nameHtml))} most, ${times(fav.count)}${fav.players.length > 1 ? ' each' : ''}.` : p.cpMadeCount ? null : 'You have not made a counter pick yet.',
+].filter(Boolean);
+
+// ---------- slide 6: 2027 prediction ----------
+const roster = P.rosters.find((r) => r.player === p.player);
+const next3 = roster ? roster.games.slice(0, 3) : [];
+
+// ---------- share card ----------
+const cardRows = [
+  [p.titles.length ? 'Titles' : 'Best finish', p.titles.length ? `${p.titles.length} (${p.titles.join(', ')})` : bestFinish.length ? `${ord(bestFinish[0].rank)} (${bestFinish.map((s) => s.y).join(', ')})` : 'No finished season yet'],
+  best ? ['Best pick', `${best.names}, ${best.fig} pts`] : null,
+  s4.card,
+  nem ? ['Counter-picked most by', `${list(nem.players)}, ${times(nem.count)}${nem.players.length > 1 ? ' each' : ''}`] : null,
+].filter(Boolean);
+const cardFoot = openYear ? `${first} to ${last}. ${openYear} counts so far.` : `${first} to ${last}.`;
+const cardData = {
+  league: league.name, player: p.player, slug: p.slug, hex: p.hex,
+  nick: nick ? nick.rule.name : null, rows: cardRows, foot: cardFoot, url: pageUrl.replace(/^https?:\/\//, ''),
+};
+
+const slides = ['Seasons', 'Best pick', 'Worst pick', showClock ? 'Draft time' : 'Bids', 'Counter picks', '2027', 'Your card'];
+const pageTitle = `${p.player} Wrapped: ${league.name}`;
+const pageDesc = `${p.player} in ${league.name}, ${first} to ${last}: finishes, best and worst pick, counter picks and a predicted 2027 draft.`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="noindex" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={league.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://d2d2z3qzqjizpf.cloudfront.net" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class="w-body">
+    <div class="w-app" id="w-app" data-base={base}>
+      <header class="w-top">
+        <a class="w-home" href={`${base}#players`}>{league.name}</a>
+        <label class="w-switch">
+          <span class="sr-only">Player</span>
+          <select id="w-switch">
+            {profiles.map((q) => <option value={q.slug} selected={q.player === p.player}>{q.player}</option>)}
+          </select>
+        </label>
+      </header>
+
+      <nav class="w-progress" aria-label="Slides">
+        {slides.map((t, i) => (
+          <button type="button" class="w-seg" data-go={i} aria-label={`Slide ${i + 1} of ${slides.length}: ${t}`}><i></i></button>
+        ))}
+      </nav>
+
+      <div class="w-stage" id="w-stage">
+        <!-- 1. Seasons -->
+        <section class="w-slide" data-title={slides[0]} aria-label={slides[0]}>
+          <div class="w-panel">
+            <h2 class="w-head">{p.seasons.length} seasons, {first} to {last}</h2>
+            <div class="w-in">
+              <h1 class="w-name"><i class="pdot" style={`--c:${p.hex}`}></i>{p.player}</h1>
+              {nick && <p class="w-nick">{nick.rule.name}</p>}
+              {nickLine && <p class="w-line">{nickLine}</p>}
+              <table class="fc-table w-seasons">
+                <thead><tr><th scope="col">Season</th><th scope="col">Publisher</th><th scope="col" class="n">Finish</th></tr></thead>
+                <tbody>
+                  {p.publishers.map((s) => (
+                    <tr>
+                      <td>{s.y}</td>
+                      <td class="w-pub">{s.name}</td>
+                      <td class="n">{s.finished ? (s.rank === 1 ? <b class="gold">1st</b> : ord(s.rank)) : <span>{ord(s.rank)}<span class="w-live">in progress</span></span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Best pick -->
+        <section class="w-slide" data-title={slides[1]} aria-label={slides[1]}>
+          <div class="w-panel">
+            <h2 class="w-head">Your best pick{soFar}</h2>
+            <div class="w-in w-game">
+              {best ? (
+                <>
+                  <div class="w-cover">
+                    <span class="cover-fallback" aria-hidden="true">{gname(best.r)}</span>
+                    {coverUrl(best.r.g) && <img src={coverUrl(best.r.g)} alt={`${gname(best.r)} cover`} width="240" height="360" onerror="this.remove()" />}
+                  </div>
+                  <p class="w-fig pos">{best.fig}<span class="w-unit">points</span></p>
+                  <p class="w-title">{best.names}</p>
+                  <p class="w-line">{best.sub}</p>
+                </>
+              ) : <p class="w-line">None of your games has scored points yet.</p>}
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Worst pick -->
+        <section class="w-slide" data-title={slides[2]} aria-label={slides[2]}>
+          <div class="w-panel">
+            <h2 class="w-head">Your worst pick{soFar}</h2>
+            <div class="w-in w-game">
+              {worst ? (
+                <>
+                  <div class="w-cover">
+                    <span class="cover-fallback" aria-hidden="true">{gname(worst.r)}</span>
+                    {coverUrl(worst.r.g) && <img src={coverUrl(worst.r.g)} alt={`${gname(worst.r)} cover`} width="240" height="360" onerror="this.remove()" />}
+                  </div>
+                  <p class="w-fig neg">{worst.fig}<span class="w-unit">points</span></p>
+                  <p class="w-title">{worst.names}</p>
+                  <p class="w-line">{worst.sub}</p>
+                </>
+              ) : <p class="w-line">None of the games you kept has lost points.</p>}
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Draft time or bids -->
+        <section class="w-slide" data-title={slides[3]} aria-label={slides[3]}>
+          <div class="w-panel">
+            <h2 class="w-head">{s4.title}</h2>
+            <div class="w-in w-center">
+              <p class="w-fig">{s4.fig}</p>
+              {s4.lines.map((l) => <p class="w-line">{l}</p>)}
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Counter picks -->
+        <section class="w-slide" data-title={slides[4]} aria-label={slides[4]}>
+          <div class="w-panel">
+            <h2 class="w-head">Counter picks{soFar}</h2>
+            <div class="w-in w-center">
+              <p class="w-fig">{p.cpTargetCount}</p>
+              <p class="w-cap">{p.cpTargetCount === 1 ? 'time other players counter-picked one of your games' : 'times other players counter-picked one of your games'}</p>
+              {s5lines.map((l) => <p class="w-line" set:html={l} />)}
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. 2027 prediction -->
+        <section class="w-slide" data-title={slides[5]} aria-label={slides[5]}>
+          <div class="w-panel">
+            <h2 class="w-head">Your {P.year} draft <span class="badge w-badge">Prediction</span></h2>
+            <div class="w-in">
+              <p class="w-line">A guess made from the games you picked and bid on before. These are the first three games on your predicted {P.year} roster.</p>
+              <ol class="w-next">
+                {next3.map((g) => (
+                  <li>
+                    <div class="w-cover sm">
+                      <span class="cover-fallback" aria-hidden="true">{g.name}</span>
+                      {coverUrl(g.gKey, 90) && <img src={coverUrl(g.gKey, 90)} alt="" width="60" height="90" loading="lazy" onerror="this.remove()" />}
+                    </div>
+                    <div><b>{g.name}</b><span class="w-why">{g.why}</span></div>
+                  </li>
+                ))}
+              </ol>
+              <p class="w-more"><a href={`${base}2027/`}>See the whole predicted {P.year} league</a></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Share card -->
+        <section class="w-slide" data-title={slides[6]} aria-label={slides[6]}>
+          <div class="w-card" id="w-card">
+            <div class="w-card-head">{league.name}</div>
+            <div class="w-card-who">
+              <p class="w-card-name"><i class="pdot" style={`--c:${p.hex}`}></i>{p.player}</p>
+              {nick && <p class="w-nick">{nick.rule.name}</p>}
+            </div>
+            <table class="fc-table w-card-rows">
+              <tbody>
+                {cardRows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+              </tbody>
+            </table>
+            <p class="w-card-foot">{cardFoot}</p>
+          </div>
+          <div class="w-actions">
+            <button type="button" class="btn" id="w-download">Download image</button>
+            <button type="button" class="btn ghost" id="w-copy">Copy link</button>
+          </div>
+          <p class="w-status" id="w-status" role="status"></p>
+          <p class="w-links">
+            <a href={`${base}players/${p.slug}/`}>All numbers</a>
+            <a href={`${base}#players`}>Back to the league</a>
+          </p>
+        </section>
+      </div>
+
+      <footer class="w-controls">
+        <button type="button" class="btn ghost" id="w-prev">Back</button>
+        <span class="w-count" id="w-count" aria-live="polite">1 of {slides.length}</span>
+        <button type="button" class="btn" id="w-next">Next</button>
+      </footer>
+    </div>
+    <script type="application/json" id="w-card-data" set:html={JSON.stringify(cardData)} />
+    <script>
+      import '../../scripts/wrapped.js';
+    </script>
+  </body>
+</html>

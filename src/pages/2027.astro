@@ -1,0 +1,261 @@
+---
+// A predicted league page for next season. The markup and class names copy the real
+// Fantasy Critic league page, and the page loads Fantasy Critic's own stylesheet
+// (public/fc/index.css), so it looks the same. It does not load the site's global.css.
+import { getData } from '../lib/data.mjs';
+import { computeAllProfiles } from '../lib/analytics.mjs';
+import { predict2027 } from '../lib/predict2027.mjs';
+import slate from '../../data/slate2027.json';
+
+const D = getData();
+const league = D.league;
+const P = predict2027(D, slate);
+const { profiles, idx } = computeAllProfiles(D);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const slugOf = (name) => profiles.find((q) => q.player === name)?.slug;
+const wrapped = (name) => `${base}wrapped/${slugOf(name)}/`;
+const pageTitle = `${league.name} ${P.year} - Fantasy Critic (predicted)`;
+const rosterOf = (name) => P.rosters.find((r) => r.player === name);
+const gameUrl = (g) => (g.id ? `https://www.fantasycritic.games/mastergame/${g.id}` : null);
+
+const cpBy = (gameName) => P.rosters.find((r) => r.counter.some((c) => c.name === gameName))?.player ?? null;
+const pts = (v) => (Math.round(v * 10) / 10).toFixed(1);
+const crit = (v) => (v == null ? '--' : String(Math.round(v)));
+const pubOf = (name) => rosterOf(name).publisher;
+const money = (n) => `$${n}`;
+const actionText = (l) => (l.type === 'bid' ? `Won ${l.name} with a bid of ${money(l.amt)}.`
+  : l.type === 'cp' ? `Counter picked ${l.name} (${pubOf(l.to)}) for ${money(l.amt)}.`
+  : `Dropped ${l.name}.`);
+const seasonLog = P.log.filter((l) => l.type !== 'lost');
+const lostBids = P.log.filter((l) => l.type === 'lost').length;
+
+const sortKey = (g) => (/^\d{4}-\d\d-\d\d$/.test(g.release) ? g.release : '9999');
+const upcoming = P.rosters.flatMap((r) => r.games.map((g) => ({ ...g, publisher: r.publisher, player: r.player })))
+  .sort((a, b) => sortKey(a).localeCompare(sortKey(b)) || a.name.localeCompare(b.name)).slice(0, 10);
+const dateText = (g) => (/^\d{4}-\d\d-\d\d$/.test(g.release) || /^tba$/i.test(g.release) ? g.release : `${g.release} (Estimated)`);
+// The status icons Fantasy Critic shows at the right of a roster row (Font Awesome shapes, as on the real page).
+const ICONS = {
+  'calendar-xmark': { label: 'Will not release this year', d: 'M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zM305 305c9.4-9.4 9.400-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47z' },
+  lock: { label: 'Counter picked, so it cannot be dropped', d: 'M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z' },
+  user: { label: 'Counter pick', d: 'M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.800 304 0 383.800 0 482.3C0 498.700 13.3 512 29.700 512l388.6 0c16.4 0 29.700-13.3 29.700-29.700C448 383.800 368.200 304 269.700 304l-91.4 0z' },
+};
+const gameIcons = (g) => [!g.inSeason && 'calendar-xmark', g.cpBy && 'lock'].filter(Boolean);
+const cpIcons = (c) => [c.score == null && 'calendar-xmark', 'user'].filter(Boolean);
+const infoPath = 'M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM224 160a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm-8 64l48 0c13.300 0 24 10.700 24 24l0 88 8 0c13.300 0 24 10.700 24 24s-10.700 24-24 24l-80 0c-13.300 0-24-10.700-24-24s10.700-24 24-24l24 0 0-64-24 0c-13.300 0-24-10.700-24-24s10.700-24 24-24z';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="noindex" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={`A predicted ${P.year} league page for ${league.name}. It is a guess, not a result.`} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="stylesheet" href={`${base}fc/index.css`} />
+    <style is:global>
+      /* Font Awesome sizes its icons with a script on the real site; this is that rule. */
+      .svg-inline--fa { display: inline-block; height: 1em; width: 1em; overflow: visible; vertical-align: -0.125em; }
+      .l27-year { width: auto; }
+      .fa-lg { font-size: 1.25em; line-height: 0.05em; vertical-align: -0.075em; }
+      .game-info-side { white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="vue-app"><div><div class="container-fluid"><div class="row"><main class="col-12 main-content">
+      <div data-v-fb78ab30 class="col-md-10 offset-md-1 col-sm-12"><div data-v-fb78ab30>
+        <div data-v-fb78ab30 class="row"><div data-v-fb78ab30 class="league-header-row"><div data-v-fb78ab30 class="league-header-flex">
+          <div data-v-fb78ab30 class="league-name">
+            <h1 data-v-fb78ab30>{league.name}</h1>
+            <div data-v-fb78ab30 class="league-extra-links"><a data-v-fb78ab30 href={`${base}#next-year`}>All-Time League Stats</a></div>
+          </div>
+          <div data-v-fb78ab30 class="selector-area">
+            <select data-v-fb78ab30 class="year-selector custom-select l27-year" aria-label="Season" onchange={`location.href='${base}'`}>
+              {league.years.map((y) => <option value={y}>{y}</option>)}
+              <option value={P.year} selected>{P.year}</option>
+            </select>
+          </div>
+        </div></div></div>
+        <hr data-v-fb78ab30 />
+        <div data-v-fb78ab30 class="league-manager-info">
+          <h4 data-v-fb78ab30>League Manager:</h4>
+          <span data-v-fb78ab30 class="league-manager-info-item">{league.manager}</span>
+        </div>
+
+        <div data-v-fb78ab30 class="row">
+          <div data-v-fb78ab30 class="col-xl-3 col-lg-4 col-md-12">
+            <div data-v-fc2b181e data-v-fb78ab30><div data-v-fc2b181e class="league-actions bg-secondary l27-actions">
+              <div data-v-fc2b181e>
+                <h4 data-v-fc2b181e>Crystal Ball Season</h4>
+                <ul data-v-fc2b181e class="actions-list">
+                  <li data-v-fc2b181e class="action">Nobody has drafted anything yet. This is our guess at the whole {P.year} season.</li>
+                </ul>
+                <h4 data-v-fc2b181e>How We Guessed</h4>
+                <ul data-v-fc2b181e class="actions-list">
+                  <li data-v-fc2b181e class="action">The draft runs in {P.base} standings order, {P.draftRounds} rounds, like yours.</li>
+                  <li data-v-fc2b181e class="action">You go back to games and series you picked before.</li>
+                  <li data-v-fc2b181e class="action">You pick your usual genre and your usual game maker.</li>
+                  <li data-v-fc2b181e class="action">Bids you lost count too. We saw them.</li>
+                  <li data-v-fc2b181e class="action">You bid what you usually bid. The highest bid wins.</li>
+                  <li data-v-fc2b181e class="action">Scores come from hype, from the series' past scores and from your own record.</li>
+                </ul>
+                <h4 data-v-fc2b181e>Small Print</h4>
+                <ul data-v-fc2b181e class="actions-list">
+                  <li data-v-fc2b181e class="action">The games are real: Fantasy Critic's list of what is not out yet.</li>
+                  <li data-v-fc2b181e class="action">The genre of each game is our own label, not Fantasy Critic's.</li>
+                  <li data-v-fc2b181e class="action">A game with no {P.year} date scores nothing.</li>
+                  <li data-v-fc2b181e class="action">The publisher names are ours. Feel free to steal them.</li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+
+          <div data-v-fb78ab30 class="col-xl-9 col-lg-8 col-md-12">
+            <div data-v-ce326aac data-v-fb78ab30>
+              <h2 data-v-ce326aac>Standings</h2>
+              <div data-v-ce326aac class="table-responsive">
+                <table class="table b-table table-striped table-bordered table-sm">
+                  <thead><tr>
+                    {['User', 'Publisher', 'Points (Actual)', 'Points (Projected)', 'Released', 'Expecting'].map((t) => <th scope="col" class="position-relative bg-primary"><div>{t}</div></th>)}
+                  </tr></thead>
+                  <tbody>
+                    {P.rosters.map((r) => (
+                      <tr>
+                        <td><span data-v-ce326aac>{r.player}</span></td>
+                        <td><span data-v-ce326aac><a data-v-ce326aac href={wrapped(r.player)}>{r.publisher}</a></span></td>
+                        <td>0</td>
+                        <td>{pts(r.points)}</td>
+                        <td><span data-v-ce326aac>{r.released}</span></td>
+                        <td><span data-v-ce326aac>{r.expecting}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div data-v-fb78ab30>
+              <div data-v-8ca30ff0 data-v-fb78ab30>
+                <span data-v-8ca30ff0 class="upcoming-header"><h2 data-v-8ca30ff0>Upcoming Releases</h2></span>
+                <div data-v-8ca30ff0><div data-v-8ca30ff0 class="mb-0 table-responsive">
+                  <table class="table b-table table-striped table-bordered table-sm">
+                    <thead><tr>
+                      {['Name', 'Release Date', 'Publisher'].map((t) => <th scope="col" class="position-relative bg-primary"><div>{t}</div></th>)}
+                    </tr></thead>
+                    <tbody>
+                      {upcoming.map((g) => (
+                        <tr>
+                          <td><span data-v-8412bacf data-v-8ca30ff0><a data-v-8412bacf href={gameUrl(g)}>{g.name}</a></span></td>
+                          <td>{dateText(g)}</td>
+                          <td><span data-v-8ca30ff0><a data-v-8ca30ff0 href={wrapped(g.player)}>{g.publisher}</a>{cpBy(g.name) && <> - Counter Picked by: <a data-v-8ca30ff0 href={wrapped(cpBy(g.name))}>{rosterOf(cpBy(g.name)).publisher}</a></>}</span></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div></div>
+              </div>
+              <br data-v-fb78ab30 />
+              <div data-v-481fbb87 data-v-fb78ab30 class="alert alert-primary"><span data-v-481fbb87><span data-v-481fbb87 class="countdown">Bids process in: never. This season is a guess.</span></span></div>
+            </div>
+            <br data-v-fb78ab30 />
+
+            <div data-v-99622997 data-v-fb78ab30 class="container-fluid">
+              <div data-v-99622997 class="row league-summary">
+                {P.rosters.map((r) => (
+                  <div data-v-99622997 class="col-xl-6 col-lg-12">
+                    <div data-v-2274a8b0 data-v-99622997 class="player-summary bg-secondary">
+                      <div data-v-2274a8b0 class="publisher-player-names">
+                        <div data-v-2274a8b0 class="publisher-name-and-icon"><div data-v-2274a8b0>
+                          <div data-v-2274a8b0 class="publisher-name">{r.publisher}</div>
+                          <a data-v-2274a8b0 href={wrapped(r.player)}><svg data-v-2274a8b0 class="svg-inline--fa fa-circle-info" aria-hidden="true" viewBox="0 0 512 512"><path data-v-2274a8b0 fill="currentColor" d={infoPath}></path></svg> Details</a>
+                        </div></div>
+                        <div data-v-2274a8b0 class="player-name">Player: {r.player}</div>
+                      </div>
+                      <div data-v-2274a8b0 class="publisher-stats-container">
+                        <div data-v-2274a8b0 class="publisher-stats">
+                          <span data-v-2274a8b0 class="publisher-stat"><span data-v-2274a8b0 class="stat-value">{r.released}</span><span data-v-2274a8b0 class="stat-label">Released</span></span>
+                          <span data-v-2274a8b0 class="publisher-stat"><span data-v-2274a8b0 class="stat-value">{r.expecting}</span><span data-v-2274a8b0 class="stat-label">Expecting</span></span>
+                        </div>
+                      </div>
+                      <table data-v-2274a8b0 class="table table-striped">
+                        <thead data-v-2274a8b0><tr data-v-2274a8b0 class="bg-secondary">
+                          <th data-v-2274a8b0 scope="col" class="game-column">Game</th>
+                          <th data-v-2274a8b0 scope="col" class="score-column">Critic</th>
+                          <th data-v-2274a8b0 scope="col" class="score-column">Points</th>
+                        </tr></thead>
+                        <tbody data-v-2274a8b0>
+                          {r.games.map((g) => (
+                            <tr data-v-e6748a37 data-v-2274a8b0 class="minimal-game-row">
+                              <td data-v-e6748a37><span data-v-f130fc6d data-v-e6748a37 class="game-name-column"><span data-v-f130fc6d class="game-name-side"><span data-v-f130fc6d class="master-game-popover"><span data-v-8412bacf data-v-f130fc6d><a data-v-8412bacf href={gameUrl(g)}>{g.name}</a></span></span></span><span data-v-f130fc6d class="game-info-side">{gameIcons(g).map((k) => <svg data-v-f130fc6d class={`svg-inline--fa fa-${k} fa-lg`} role="img" aria-label={ICONS[k].label} viewBox="0 0 448 512" color="white"><title>{ICONS[k].label}</title><path fill="currentColor" d={ICONS[k].d}></path></svg>)}</span></span></td>
+                              <td data-v-e6748a37 class="score-column">{crit(g.score)}</td>
+                              <td data-v-e6748a37 class="score-column">{pts(g.points)}</td>
+                            </tr>
+                          ))}
+                          {r.counter.map((c) => (
+                            <tr data-v-e6748a37 data-v-2274a8b0 class="minimal-game-row">
+                              <td data-v-e6748a37><span data-v-f130fc6d data-v-e6748a37 class="game-name-column"><span data-v-f130fc6d class="game-name-side"><span data-v-fbdb4766 data-v-f130fc6d><span data-v-fbdb4766><span data-v-fbdb4766 class="badge tag-badge counter-pick-badge slot-badge mg-badge-text">CPK</span></span></span><span data-v-f130fc6d class="master-game-popover"><span data-v-8412bacf data-v-f130fc6d><a data-v-8412bacf href={gameUrl(c)}>{c.name}</a></span></span></span><span data-v-f130fc6d class="game-info-side">{cpIcons(c).map((k) => <svg data-v-f130fc6d class={`svg-inline--fa fa-${k} fa-lg`} role="img" aria-label={ICONS[k].label} viewBox="0 0 448 512" color="white"><title>{ICONS[k].label}</title><path fill="currentColor" d={ICONS[k].d}></path></svg>)}</span></span></td>
+                              <td data-v-e6748a37 class="score-column">{crit(c.score)}</td>
+                              <td data-v-e6748a37 class="score-column">{pts(c.points)}</td>
+                            </tr>
+                          ))}
+                          <tr data-v-2274a8b0 class="minimal-game-row">
+                            <td data-v-2274a8b0 id="total-description"><span data-v-2274a8b0 id="total-description-text">Total Fantasy Points</span></td>
+                            <td data-v-2274a8b0 id="total-column" class="bg-success" colspan="2">{pts(r.points)}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <br data-v-fb78ab30 />
+
+            <div data-v-ce326aac data-v-fb78ab30>
+              <h2 data-v-ce326aac>Draft</h2>
+              <div data-v-ce326aac class="table-responsive">
+                <table class="table b-table table-striped table-bordered table-sm">
+                  <thead><tr>
+                    {['Pick', 'Publisher', 'Game'].map((t) => <th scope="col" class="position-relative bg-primary"><div>{t}</div></th>)}
+                  </tr></thead>
+                  <tbody>
+                    {P.draft.map((d) => (
+                      <tr>
+                        <td>{d.cp ? `Counter pick ${d.pick}` : `${d.round}.${d.pick}`}</td>
+                        <td><a href={wrapped(d.player)}>{pubOf(d.player)}</a></td>
+                        <td><a data-v-8412bacf href={gameUrl(d)}>{d.name}</a>{d.cp && <> ({pubOf(d.target)})</>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <br data-v-fb78ab30 />
+
+            <div data-v-ce326aac data-v-fb78ab30>
+              <h2 data-v-ce326aac>Bids and Drops</h2>
+              <div data-v-ce326aac class="table-responsive">
+                <table class="table b-table table-striped table-bordered table-sm">
+                  <thead><tr>
+                    {['Date', 'Publisher', 'Action'].map((t) => <th scope="col" class="position-relative bg-primary"><div>{t}</div></th>)}
+                  </tr></thead>
+                  <tbody>
+                    {seasonLog.map((l) => (
+                      <tr>
+                        <td>{l.date}</td>
+                        <td><a href={wrapped(l.player)}>{pubOf(l.player)}</a></td>
+                        <td>{actionText(l)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p>{lostBids} losing bids are not listed.</p>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </main></div></div></div></div>
+  </body>
+</html>

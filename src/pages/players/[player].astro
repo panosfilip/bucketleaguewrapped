@@ -1,0 +1,194 @@
+---
+import '../../styles/global.css';
+import '../../styles/player.css';
+import { getData } from '../../lib/data.mjs';
+import { computeAllProfiles, fmtClock, fmtMins } from '../../lib/analytics.mjs';
+
+export function getStaticPaths() {
+  const D = getData();
+  const { profiles, openYears } = computeAllProfiles(D);
+  return profiles.map((profile) => ({ params: { player: profile.slug }, props: { D, profile, profiles, openYears } }));
+}
+
+const { D, profile: p, profiles, openYears } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const league = D.league;
+const first = p.seasons[0];
+const last = p.seasons[p.seasons.length - 1];
+const open = openYears.filter((y) => p.seasons.includes(y));
+const pageTitle = `${p.player}: ${league.name}`;
+const pageDesc = `${p.player} in ${league.name}, ${first} to ${last}: season results, best and worst picks, draft time, bids and counter picks.`;
+
+const CDN = 'https://d2d2z3qzqjizpf.cloudfront.net/';
+function coverUrl(key, w = 80) {
+  const g = key ? D.games[key] : null;
+  if (!g || !g.tok || !g.cov) return null;
+  const spec = { bucket: 'ggapp', key: `media/games/${g.tok}/${g.cov}`, edits: { toFormat: 'jpg', jpeg: { quality: 80, chromaSubsampling: '4:4:4' }, resize: { width: w, height: Math.round(w * 1.5) } } };
+  return CDN + Buffer.from(JSON.stringify(spec)).toString('base64');
+}
+
+const ord = (n) => `${n}${['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th'}`;
+const signed = (n) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`;
+const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
+const gname = (r) => (r.game?.n || r.n || '').trim();
+const hexOf = (name) => profiles.find((q) => q.player === name)?.hex || '#888';
+
+// Picks: one row per record, each with the game it refers to.
+const picks = [
+  p.bestPick && { label: 'Best pick', r: p.bestPick, fig: `${signed(p.bestPick.pts)} pts`, sub: `Critic score ${Math.round(p.bestPick.cs)}` },
+  p.worstPick && { label: 'Worst pick kept', r: p.worstPick, fig: `${signed(p.worstPick.pts)} pts`, sub: `Critic score ${Math.round(p.worstPick.cs)}` },
+  p.bestDollar1 && { label: 'Best $1 bid', r: p.bestDollar1, fig: `${signed(p.bestDollar1.pts)} pts`, sub: `Critic score ${Math.round(p.bestDollar1.cs)}` },
+  p.biggestBid && { label: 'Biggest bid', r: p.biggestBid, fig: `$${p.biggestBid.bid}`, sub: p.biggestBid.cs != null ? `Returned ${signed(p.biggestBid.pts)} pts` : 'No score yet' },
+  p.rareGem && { label: 'Least-picked game that scored 80 or more', r: p.rareGem, fig: `${(p.rareGem.game.pct * 100).toFixed(1)}%`, sub: `Share of Fantasy Critic leagues that picked it. Critic score ${Math.round(p.rareGem.cs)}` },
+  p.bestDropped && { label: 'Highest-scoring game dropped', r: p.bestDropped, fig: String(Math.round(p.bestDropped.game.cs)), sub: 'Critic score' },
+].filter(Boolean);
+
+const clockSorted = profiles.filter((q) => q.avgClockSec != null).sort((a, b) => a.avgClockSec - b.avgClockSec);
+const clockRank = clockSorted.findIndex((q) => q.player === p.player) + 1;
+const snipe = p.closestSnipe;
+
+const draftBids = [
+  p.avgClockSec != null && { label: 'Average time per draft pick', fig: fmtClock(p.avgClockSec), sub: `${ord(clockRank)} fastest of ${clockSorted.length}` },
+  p.longestPause && { label: 'Longest wait before a pick', fig: fmtClock(p.longestPause.dt), sub: `${p.longestPause.n}${p.longestPause.cp ? ' (counter pick)' : ''}, ${p.longestPause.y} draft` },
+  { label: 'Points from drafted games', fig: p.draftPts.toFixed(1), sub: `${100 - p.bidSharePct}% of the points from kept games` },
+  { label: 'Points from games won with a bid', fig: p.bidPts.toFixed(1), sub: `${p.bidSharePct}% of the points from kept games` },
+  p.bidsTotal > 0 && { label: 'Bids won', fig: `${p.bidsWon} of ${p.bidsTotal}`, sub: p.avgWinBid != null ? `Average winning bid $${p.avgWinBid.toFixed(1)}` : '' },
+  snipe && { label: 'Latest bid before the deadline', fig: fmtMins(snipe.minsBefore), sub: `$${snipe.amt} on ${(D.games[snipe.g]?.n || 'a game').trim()} (${snipe.y}), placed that long before the bids were processed` },
+  p.finSeasons.length > 0 && { label: 'Budget left unspent', fig: `$${p.totalUnspentFin}`, sub: `Total over finished seasons (${p.finSeasons[0]} to ${p.finSeasons[p.finSeasons.length - 1]})` },
+].filter(Boolean);
+
+const counter = [
+  p.cpMadeCount > 0 && { label: 'Counter picks made', fig: String(p.cpMadeCount), sub: p.cpScoredCount ? `${p.cpPaidOff} of the ${p.cpScoredCount} that scored gained points. Net ${signed(p.cpNetPts)} pts` : 'None has scored yet' },
+  p.favTarget && { label: 'Counter-picked most often', names: p.favTarget.players, fig: times(p.favTarget.count), sub: p.favTarget.players.length > 1 ? 'Each' : '' },
+  { label: 'Times counter-picked by others', fig: String(p.cpTargetCount), sub: '' },
+  p.nemesis && { label: 'Counter-picked most by', names: p.nemesis.players, fig: times(p.nemesis.count), sub: p.nemesis.players.length > 1 ? 'Each' : '' },
+].filter(Boolean);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15171a" />
+    <meta name="robots" content="noindex" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://d2d2z3qzqjizpf.cloudfront.net" crossorigin />
+  </head>
+  <body>
+    <main class="player">
+      <p class="player-back"><a href={`${base}#players`}>{league.name}</a></p>
+      <h1><i class="pdot player-dot" style={`--c:${p.hex}`}></i>{p.player}</h1>
+      <p class="lede">
+        {p.seasons.length} {p.seasons.length === 1 ? 'season' : 'seasons'}, {first} to {last}.
+        {open.length > 0 && ` ${open.join(', ')} is still in progress, so any figure that includes it can change.`}
+      </p>
+
+      <nav class="chips player-nav" aria-label="Players">
+        {profiles.map((q) => (
+          <a class="chip" href={`${base}players/${q.slug}/`} aria-current={q.player === p.player ? 'page' : undefined}>
+            <i class="pdot" style={`--c:${q.hex}`}></i>{q.player}
+          </a>
+        ))}
+      </nav>
+
+      <section class="player-sec">
+        <h2>Seasons</h2>
+        <table class="fc-table">
+          <thead><tr><th scope="col">Season</th><th scope="col">Publisher</th><th scope="col" class="n">Finish</th><th scope="col" class="n">Pts</th></tr></thead>
+          <tbody>
+            {p.publishers.map((s) => (
+              <tr>
+                <td>{s.y}</td>
+                <td>{s.name}{!s.finished && <span class="badge gold player-live">in progress</span>}</td>
+                <td class="n">{s.finished && s.rank === 1 ? <b class="gold">1st</b> : ord(s.rank)}</td>
+                <td class="n">{s.pts.toFixed(1)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {p.finSeasons.length > 0 && (
+          <p class="note">
+            Finished seasons: {p.totalPtsFin.toFixed(1)} points, average finish {p.avgFinishFin.toFixed(1)},{' '}
+            {p.titles.length === 0 ? 'no titles' : `${p.titles.length} ${p.titles.length === 1 ? 'title' : 'titles'} (${p.titles.join(', ')})`}.
+          </p>
+        )}
+      </section>
+
+      <section class="player-sec">
+        <h2>Picks</h2>
+        <table class="fc-table">
+          <thead><tr><th scope="col">Record</th><th scope="col">Game</th><th scope="col" class="n">Figure</th></tr></thead>
+          <tbody>
+            {picks.map((x) => (
+              <tr>
+                <td class="player-label">{x.label}</td>
+                <td>
+                  <div class="player-game">
+                    {coverUrl(x.r.g) && <img class="player-cov" src={coverUrl(x.r.g)} alt="" width="34" height="51" loading="lazy" />}
+                    <span><b>{gname(x.r)}</b><span class="player-sub">{x.r.y}. {x.sub}</span></span>
+                  </div>
+                </td>
+                <td class="n player-fig">{x.fig}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="player-sec">
+        <h2>Draft and bids</h2>
+        <table class="fc-table">
+          <tbody>
+            {draftBids.map((x) => (
+              <tr>
+                <td><b class="player-rowlabel">{x.label}</b>{x.sub && <span class="player-sub">{x.sub}</span>}</td>
+                <td class="n player-fig">{x.fig}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="note">Draft time is the gap between the previous pick and the player's own pick. Gaps longer than an hour are left out.</p>
+      </section>
+
+      <section class="player-sec">
+        <h2>Counter picks</h2>
+        <table class="fc-table">
+          <tbody>
+            {counter.map((x) => (
+              <tr>
+                <td>
+                  <b class="player-rowlabel">{x.label}</b>
+                  {x.names && <span class="player-names">{x.names.map((n) => <span class="pname"><i class="pdot" style={`--c:${hexOf(n)}`}></i>{n}</span>)}</span>}
+                  {x.sub && <span class="player-sub">{x.sub}</span>}
+                </td>
+                <td class="n player-fig">{x.fig}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      {p.h2h.length > 0 && (
+        <section class="player-sec">
+          <h2>Against each player</h2>
+          <table class="fc-table">
+            <thead><tr><th scope="col">Player</th><th scope="col" class="n">Seasons together</th><th scope="col" class="n">Finished ahead</th></tr></thead>
+            <tbody>
+              {p.h2h.map((x) => (
+                <tr>
+                  <td><a class="pname" href={`${base}players/${profiles.find((q) => q.player === x.other).slug}/`}><i class="pdot" style={`--c:${hexOf(x.other)}`}></i>{x.other}</a></td>
+                  <td class="n">{x.n}</td>
+                  <td class="n">{x.wins}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="note">Finished seasons only.</p>
+        </section>
+      )}
+    </main>
+  </body>
+</html>
