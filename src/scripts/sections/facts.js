@@ -1,5 +1,7 @@
 import '../../styles/sections/facts.css';
 import gsap from 'gsap';
+import labelFile from '../../../data/dnaLabels.json' with { type: 'json' };
+import { GENRES } from '../../lib/predict2027.mjs';
 import { D, YEARS, Y, PLAYERS, timeline, dayOfYear, pubs, allPicks, counterPicks, game, color, fmt, h, esc, coverHtml, icon, reducedMotion } from '../core.js';
 
 // ---------- helpers ----------
@@ -1211,6 +1213,348 @@ export function factPool() {
     return { text: `${m.p} picks the most remakes and expansion packs${soFar()}: ${m.cnt} of the ${m.n} games they kept (${pct}%)${split ? '' : ipAll()}.${split}`, player: m.p, num: pct + '%' };
   });
 
+  // ===================== trivia and surprises =====================
+  const titleKey = (r) => (r.game && r.game.id) || gname(r).toLowerCase();
+  const byTitle = (rows) => [...by(rows, titleKey).values()].map((a) => a[0]);
+  const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const wd = (iso) => new Date(iso.slice(0, 10) + 'T00:00:00Z').getUTCDay();
+  // Kept standard games that came out during their season, with a release date in that season's year.
+  const relRows = uniqueGames(ACT.filter((r) => r.cs != null && r.rd && +r.rd.slice(0, 4) === r.y));
+  const p2 = (v) => (Math.round(v * 100 + EPS) / 100).toFixed(2);
+
+  // T1 shortest game name
+  F.push(() => {
+    const t = byTitle(tops(P, (r) => gname(r).length, 1));
+    if (!t.length) return null;
+    const n = gname(t[0]).length;
+    if (t.length > 1) return { text: `The shortest game names the league has picked${soFar()} are ${n} characters long: ${list(t.map((r) => `${gname(r)} (${r.player}, ${r.y})`))}.`, num: `${n} characters` };
+    const r = t[0];
+    return { text: `The shortest game name the league has picked${soFar()} is "${gname(r)}", ${n} characters. ${r.player} picked it in ${r.y}.`, gameKey: r.g, player: r.player, num: `${n} characters` };
+  });
+
+  // T2 release weekday: the rarest weekday that has any games, and the most common one
+  F.push(() => {
+    if (relRows.length < 20) return null;
+    const cnt = WEEKDAY.map((_, d) => relRows.filter((r) => wd(r.rd) === d));
+    const most = tops(WEEKDAY.map((_, d) => d), (d) => cnt[d].length);
+    const used = WEEKDAY.map((_, d) => d).filter((d) => cnt[d].length);
+    const rare = tops(used, (d) => cnt[d].length, 1);
+    if (rare.length !== 1 || most.length !== 1 || cnt[rare[0]].length > 2) return null;
+    const d = rare[0], rows = cnt[d], none = WEEKDAY.filter((_, k) => !cnt[k].length);
+    const named = rows.length === 1 ? `only one has come out on a ${WEEKDAY[d]}: ${gname(rows[0])} (${rows[0].player}, ${rows[0].y})` : `only two have come out on a ${WEEKDAY[d]}: ${list(rows.map((r) => `${gname(r)} (${r.player}, ${r.y})`))}`;
+    const zero = none.length ? ` None came out on a ${list(none)}.` : '';
+    return { text: `Of ${relRows.length} kept games that came out during their season, ${named}. ${WEEKDAY[most[0]]} has ${cnt[most[0]].length}.${zero}${ipRows(relRows)}`, gameKey: rows.length === 1 ? rows[0].g : undefined, player: rows.length === 1 ? rows[0].player : undefined, num: rows.length === 1 ? 'only one' : 'only two' };
+  });
+
+  // T3 Friday the 13th releases
+  F.push(() => {
+    const rows = relRows.filter((r) => wd(r.rd) === 5 && r.rd.slice(8, 10) === '13');
+    if (!rows.length) return null;
+    const neg = rows.filter((r) => r.pts < 0).length;
+    const tail = neg === 0 ? (rows.length === 1 ? ' It still earned points.' : ' Every one of them earned points.') : neg === rows.length ? (rows.length === 1 ? ' It lost points.' : ' Every one of them lost points.') : ` ${neg} of them lost points.`;
+    const head = rows.length === 1 ? 'One kept game has come out on a Friday the 13th' : `${pl(rows.length, 'kept game')} have come out on a Friday the 13th`;
+    return { text: `${head}${soFar()}: ${list(rows.map((r) => `${gname(r)} (${r.player}, ${sc(r.cs)})`))}.${tail}${ipRows(rows)}`, gameKey: rows.length === 1 ? rows[0].g : undefined, num: rows.length === 1 ? 'One' : pl(rows.length, 'kept game') };
+  });
+
+  // T4 two finished season totals closest to each other
+  F.push(() => {
+    const s = FIN.flatMap((y) => Y(y).pubs.map((q) => ({ y, p: q.player, v: q.pts })));
+    const pairs_ = [];
+    for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length; j++) pairs_.push({ a: s[i], b: s[j], d: Math.abs(s[i].v - s[j].v) });
+    const t = tops(pairs_, (x) => x.d, 1);
+    if (t.length !== 1) return null;
+    const { a, b, d } = t[0];
+    const [hi, lo] = a.v >= b.v ? [a, b] : [b, a];
+    return { text: `${hi.p}'s ${hi.y} total (${p2(hi.v)}) and ${lo.p}'s ${lo.y} total (${p2(lo.v)}) are ${p2(d)} points apart, the closest two finished-season totals in league history.`, player: hi.p, num: `${p2(d)} points` };
+  });
+
+  // T5 the non-champion whose total would have won the most other finished seasons
+  F.push(() => {
+    const champs = FIN.map((y) => ({ y, c: pubs(y)[0] }));
+    const rows = FIN.flatMap((y) => pubs(y).slice(1).map((q) => ({ y, q, beat: champs.filter((c) => c.y !== y && q.pts > c.c.pts) })));
+    const t = tops(rows.filter((x) => x.beat.length), (x) => x.beat.length);
+    if (!t.length) return null;
+    if (t.length > 1) {
+      const sameBeat = uniq(t.map((x) => x.beat.map((c) => c.y).join())).length === 1;
+      return { text: `${list(t.map((x) => `${x.q.player}'s ${n1(x.q.pts)} points (${fmt.ord(x.q.rank)} in ${x.y})`))} did not win the title. Each total would have won ${sameBeat ? list(t[0].beat.map((c) => String(c.y))) : pl(t[0].beat.length, 'other season')}.`, num: false };
+    }
+    const x = t[0];
+    return { text: `${x.q.player} scored ${n1(x.q.pts)} points in ${x.y} and finished ${fmt.ord(x.q.rank)}. That total would have won ${list(x.beat.map((c) => String(c.y)))}.`, player: x.q.player, num: n1(x.q.pts) };
+  });
+
+  // T6 one game worth more than whole finished seasons
+  F.push(() => {
+    const t = tops(ACT.filter((r) => r.pts > 0), (r) => r.pts);
+    if (t.length !== 1) return null;
+    const g = t[0];
+    const less = FIN.flatMap((y) => Y(y).pubs.filter((q) => q.pts < g.pts).map((q) => ({ y, q }))).sort((a, b) => a.q.pts - b.q.pts);
+    if (!less.length) return null;
+    return { text: `${gname(g)} alone earned ${n1(g.pts)} points for ${g.player} in ${g.y}. ${less.length === 1 ? 'One whole finished season' : pl(less.length, 'whole finished season')} ended with fewer: ${list(less.map((x) => `${x.q.player} in ${x.y} (${n1(x.q.pts)})`))}${ip(g.y)}.`, gameKey: g.g, player: g.player, num: n1(g.pts) };
+  });
+
+  // T7 the longest wait: titles on rosters in three or more seasons (every row: drafted, bid, counter-picked, dropped)
+  F.push(() => {
+    const out = [];
+    for (const rows of by(P, titleKey).values()) {
+      const ys = uniq(rows.map((r) => r.y)).sort((a, b) => a - b);
+      if (ys.length < 3) continue;
+      const nStd = rows.filter((r) => !r.cp).length, nCp = rows.filter((r) => r.cp).length;
+      const scored = rows.filter((r) => r.cs != null).sort((a, b) => a.y - b.y)[0];
+      const net = sum(rows.filter((r) => r.active), (r) => r.pts);
+      const latest = rows.sort((a, b) => b.y - a.y)[0];
+      const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times');
+      const parts = [times(nStd) + ' as a pick'];
+      if (nCp) parts.push(times(nCp) + ' as a counter pick');
+      const end = scored
+        ? ` It finally got a score in ${scored.y} (${sc(scored.cs)}). Across all those picks it has earned the league a net ${s1(net)} points.`
+        : ` It still has no critic score.`;
+      out.push({ text: `${gname(latest)} has been on a roster in ${ys.length} different seasons (${list(ys.map(String))}): ${parts.join(' and ')}.${end}${ipYears(ys)}`, gameKey: latest.g, num: `${ys.length} different seasons` });
+    }
+    return out.length ? out : null;
+  });
+
+  // T8 one player on both sides of the same game: picked it one season, counter-picked it another
+  F.push(() => {
+    const out = [];
+    for (const rows of by(P, titleKey).values()) {
+      for (const [p, pr] of by(rows, (r) => r.player).entries()) {
+        const cy = uniq(pr.filter((r) => r.cp).map((r) => r.y)).sort((a, b) => a - b);
+        const sy = uniq(pr.filter((r) => !r.cp).map((r) => r.y)).sort((a, b) => a - b);
+        if (!cy.length || !sy.length) continue;
+        const latest = pr.sort((a, b) => b.y - a.y)[0];
+        out.push({ text: `${p} has been on both sides of ${gname(latest)}. They picked it in ${list(sy.map(String))} and counter-picked it in ${list(cy.map(String))}${ipYears([...sy, ...cy])}.`, gameKey: latest.g, player: p, num: false });
+      }
+    }
+    return out.length ? out : null;
+  });
+
+  // T9 publisher names that predicted a bad season, against the real finish
+  F.push(() => {
+    const GLOOM = /last place|disappoint|dying|sisyphean|doom|bankrupt|fail/i;
+    const out = YEARS.flatMap((y) => Y(y).pubs.filter((q) => GLOOM.test(q.name)).map((q) => {
+      const n = Y(y).pubs.length;
+      const where = open(y) ? `is ${fmt.ord(q.rank)} of ${n} so far (${y} is still in progress)` : q.rank === 1 ? 'won the title' : q.rank === n ? `finished last, ${fmt.ord(q.rank)} of ${n}` : `finished ${fmt.ord(q.rank)} of ${n}`;
+      return { text: `${q.player} named the publisher "${q.name.trim()}" in ${y} and ${where}.`, player: q.player, num: false };
+    }));
+    return out.length ? out : null;
+  });
+
+  // T10 the critic score seen most often (picked games, rounded to whole numbers as shown)
+  F.push(() => {
+    const games_ = byTitle(P.filter((r) => r.cs != null));
+    const counts = [...by(games_, (r) => Math.round(r.cs)).entries()];
+    const t = tops(counts, ([, a]) => a.length);
+    if (t.length !== 1) return null;
+    const [s, a] = t[0];
+    return { text: `The critic score the league sees most often is ${s}. ${a.length} of the ${games_.length} picked games with a score landed on it, rounded to a whole number${ipAll()}.`, num: String(a.length) };
+  });
+
+  // T11 the kept game that came closest to exactly zero points
+  F.push(() => {
+    const t = tops(ACT.filter((r) => !r.cp && r.cs != null && r.pts !== 0), (r) => Math.abs(r.pts), 1);
+    if (t.length !== 1) return null;
+    const r = t[0];
+    return { text: `${gname(r)} scored ${n1(r.cs)} and ${r.pts < 0 ? 'cost' : 'earned'} ${r.player} just ${p2(Math.abs(r.pts))} points in ${r.y}, the closest any kept game has come to exactly zero${ip(r.y)}.`, gameKey: r.g, player: r.player, num: p2(Math.abs(r.pts)) };
+  });
+
+  // T12/T13 furthest above and below Fantasy Critic's projected points (projection as stored in the export)
+  const projRows = ACT.filter((r) => !r.cp && r.cs != null && r.game && r.game.proj != null);
+  F.push(() => {
+    const t = tops(projRows, (r) => r.pts - r.game.proj);
+    if (t.length !== 1) return null;
+    const r = t[0];
+    return { text: `Fantasy Critic projected ${gname(r)} to earn ${n1(r.game.proj)} points. It earned ${n1(r.pts)} for ${r.player} in ${r.y}, the furthest any kept game has beaten its projection${ip(r.y)}.`, gameKey: r.g, player: r.player, num: n1(r.pts) };
+  });
+  F.push(() => {
+    const t = tops(projRows, (r) => r.pts - r.game.proj, 1);
+    if (t.length !== 1 || t[0].pts >= t[0].game.proj) return null;
+    const r = t[0];
+    return { text: `Fantasy Critic projected ${gname(r)} to earn ${n1(r.game.proj)} points. It scored ${sc(r.cs)} and ${r.pts < 0 ? `cost ${r.player} ${n1(-r.pts)}` : `earned ${r.player} only ${n1(r.pts)}`} in ${r.y}, a miss of ${n1(r.game.proj - r.pts)} points, the biggest of any kept game${ip(r.y)}.`, gameKey: r.g, player: r.player, num: n1(r.game.proj - r.pts) };
+  });
+
+  // T14 counter picks, all together
+  F.push(() => {
+    const rows = ACT.filter((r) => r.cp);
+    if (rows.length < 5) return null;
+    const tot = sum(rows, (r) => r.pts);
+    return { text: `Added together, the ${rows.length} counter picks kept to the end of a season have ${tot < 0 ? 'cost' : 'earned'} their pickers ${n1(Math.abs(tot))} points${ipAll()}.`, num: n1(Math.abs(tot)) };
+  });
+
+  // T15 money spent on games that did not come out that season (successful standard bids, finished seasons)
+  F.push(() => {
+    const rows = allBids.filter((b) => b.ok && !b.cp && FIN.includes(b.y)).map((b) => {
+      const r = P.find((x) => x.y === b.y && x.g === b.g && x.player === b.pl && !x.cp);
+      return r ? { b, r } : null;
+    }).filter((x) => x && !relIn(x.r));
+    if (!rows.length) return null;
+    const spent = sum(rows, (x) => x.b.amt);
+    const t = tops(rows, (x) => x.b.amt);
+    const big = t.length === 1 ? ` The biggest was ${t[0].b.pl}'s $${t[0].b.amt} for ${gname(t[0].r)} in ${t[0].b.y}.` : '';
+    return { text: `In finished seasons the league has spent $${spent} on ${pl(rows.length, 'winning bid')} for games that did not come out that season.${big}`, player: t.length === 1 ? t[0].b.pl : undefined, num: `$${spent}` };
+  });
+
+  // T16 busiest release days: three or more kept games out on the same date (one variant per date)
+  F.push(() => {
+    const days = [...by(relRows.filter((r) => !r.cp), (r) => r.rd.slice(0, 10)).entries()];
+    const t = tops(days, ([, a]) => a.length);
+    if (!t.length || t[0][1].length < 3) return null;
+    return t.map(([d, a]) => ({ text: `On ${dm(d)} ${d.slice(0, 4)}, ${pl(a.length, 'kept game')} came out on the same day: ${list(a.map((r) => `${gname(r)} (${r.player})`))}${t.length > 1 ? `. That is the most on any one day${soFar()}, shared with ${pl(t.length - 1, 'other day')}` : `, the most on any one day${soFar()}`}${ipRows(a)}.`, num: pl(a.length, 'kept game') }));
+  });
+
+  // T17 how few games earned half of all points (kept standard games)
+  F.push(() => {
+    const rows = ACT.filter((r) => !r.cp).sort((a, b) => b.pts - a.pts);
+    const tot = sum(rows, (r) => r.pts);
+    if (rows.length < 20 || tot <= 0) return null;
+    let acc = 0, k = 0;
+    for (const r of rows) { acc += r.pts; k++; if (acc >= tot / 2) break; }
+    return { text: `Half of all the points kept standard games have earned came from just ${k} of the ${rows.length} games${ipAll()}.`, num: String(k) };
+  });
+
+  // T18 draft slot surprises: champions from the last slot, and first pickers who finished last
+  F.push(() => {
+    const ev = [];
+    for (const y of FIN) {
+      const ps = pubs(y), n = ps.length;
+      const c = ps[0];
+      if (c.draftPos === n) ev.push({ y, p: c.player, s: `${c.player} won ${y} drafting ${fmt.ord(n)}, the last slot` });
+      const f = ps.find((q) => q.draftPos === 1);
+      if (f && f.rank === n) ev.push({ y, p: f.player, s: `${f.player} drafted first in ${y} and finished last` });
+    }
+    if (!ev.length) return null;
+    return { text: ev.map((e) => e.s).join('. ') + '.', player: uniq(ev.map((e) => e.p)).length === 1 ? ev[0].p : undefined, num: false };
+  });
+
+  // ---- genres (our own labels in data/dnaLabels.json, not Fantasy Critic data) ----
+  const LBL = labelFile.games || {};
+  const genreOf = (r) => (r.game && LBL[r.game.id] && LBL[r.game.id].genre) || null;
+  const gMany = (k) => (GENRES[k] ? GENRES[k][1] : k);
+  const cap = (t) => t.replace(/^./, (c) => c.toUpperCase());
+  // Standard picks, one per player, season and game (a game dropped and picked again counts once).
+  const stdOnce = [...by(STD, (r) => `${r.player}|${r.y}|${titleKey(r)}`).values()].map((a) => a[0]);
+
+  // GN1 each player's most-picked genre
+  F.push(() => {
+    const out = [];
+    for (const p of PL) {
+      const rows = stdOnce.filter((r) => r.player === p && genreOf(r));
+      if (rows.length < 10) continue;
+      const t = tops([...by(rows, genreOf).entries()], ([, a]) => a.length);
+      const k = t[0][1].length, pct = Math.round((k / rows.length) * 100);
+      const what = t.length > 1 ? `${list(t.map(([g]) => gMany(g)))}, ${k} each` : `${gMany(t[0][0])}: ${k} of ${rows.length} (${pct}%)`;
+      out.push({ text: `By our own genre labels, ${p}'s most-picked genre${t.length > 1 ? 's are' : ' is'} ${what}${ipAll()}.`, player: p, num: t.length > 1 ? String(k) : pct + '%' });
+    }
+    return out.length ? out : null;
+  });
+
+  // GN2 each player's leading genre season by season (only when it changed at least once)
+  F.push(() => {
+    const out = [];
+    for (const p of PL) {
+      const seq = seasonsOf(p).map((y) => {
+        const rows = stdOnce.filter((r) => r.player === p && r.y === y && genreOf(r));
+        if (rows.length < 5) return null;
+        const t = tops([...by(rows, genreOf).entries()], ([, a]) => a.length);
+        return { y, label: t.length === 1 ? gMany(t[0][0]) : 'no single favourite' };
+      }).filter(Boolean);
+      if (seq.length < 3 || uniq(seq.map((s) => s.label)).length < 2) continue;
+      // Merge runs of the same label: "JRPGs (2022 to 2025)".
+      const runs = [];
+      for (const s of seq) { const last = runs[runs.length - 1]; if (last && last.label === s.label && last.to === s.y - 1) last.to = s.y; else runs.push({ label: s.label, from: s.y, to: s.y }); }
+      out.push({ text: `By our own genre labels, ${p}'s most-picked genre has changed from season to season: ${runs.map((x) => `${x.label} (${x.from === x.to ? x.from : `${x.from} to ${x.to}`})`).join(', then ')}${ipAll()}.`, player: p, num: false });
+    }
+    return out.length ? out : null;
+  });
+
+  // GN3 best and worst genre by points per kept, scored standard game (at least 8 games)
+  F.push(() => {
+    const rows = ACT.filter((r) => !r.cp && r.cs != null && genreOf(r));
+    const g = [...by(rows, genreOf).entries()].filter(([, a]) => a.length >= 8).map(([k, a]) => ({ k, n: a.length, v: sum(a, (r) => r.pts) / a.length }));
+    if (g.length < 3) return null;
+    const hi = tops(g, (x) => x.v), lo = tops(g, (x) => x.v, 1);
+    if (hi.length !== 1 || lo.length !== 1) return null;
+    return { text: `By our own genre labels, ${gMany(hi[0].k)} have earned the most per scored kept game: ${n1(hi[0].v)} points on average over ${hi[0].n} games. ${cap(gMany(lo[0].k))} have earned the least: ${n1(lo[0].v)} over ${lo[0].n}${ipAll()}.`, num: n1(hi[0].v) };
+  });
+
+  // ---- behaviour from season to season ----
+  // BH1 bid spending by season, per player (bid amounts on every row: kept, dropped and counter picks)
+  F.push(() => {
+    const out = [];
+    for (const p of PL) {
+      const ys = seasonsOf(p);
+      if (ys.length < 3) continue;
+      const sp = ys.map((y) => ({ y, v: sum(P.filter((r) => r.player === p && r.y === y), (r) => r.bid) }));
+      let big = null;
+      for (let i = 1; i < sp.length; i++) { const d = Math.abs(sp[i].v - sp[i - 1].v); if (!big || d > big.d) big = { d, a: sp[i - 1], b: sp[i] }; }
+      if (!big || big.d < 30) continue;
+      out.push({ text: `${p}'s spending on bids by season: ${sp.map((x) => `$${x.v} (${x.y})`).join(', ')}. The biggest change was from $${big.a.v} in ${big.a.y} to $${big.b.v} in ${big.b.y}${ipYears(ys)}.`, player: p, num: false });
+    }
+    return out.length ? out : null;
+  });
+
+  // BH2 the biggest one-season change in how many games a player dropped
+  F.push(() => {
+    const rows = [];
+    for (const p of PL) {
+      const d = seasonsOf(p).map((y) => ({ y, n: P.filter((r) => r.player === p && r.y === y && !r.active && !r.cp).length }));
+      for (let i = 1; i < d.length; i++) rows.push({ p, a: d[i - 1], b: d[i], v: d[i].n - d[i - 1].n });
+    }
+    const t = tops(rows, (x) => Math.abs(x.v));
+    if (t.length !== 1 || Math.abs(t[0].v) < 3) return null;
+    const x = t[0];
+    return { text: `${x.p} dropped ${pl(x.a.n, 'game')} in ${x.a.y} and ${x.b.n} in ${x.b.y}, the biggest change in drops from one season to the next${ip(x.b.y)}.`, player: x.p, num: false };
+  });
+
+  // ---- the calendar outside gaming ----
+  // C1 drafts held on a fixed-date public holiday
+  F.push(() => {
+    const HOL = { '01-01': "New Year's Day", '01-06': 'Epiphany', '03-25': "Greece's Independence Day", '05-01': 'May Day', '08-15': 'the Assumption', '10-28': 'Ohi Day', '12-25': 'Christmas Day', '12-26': 'Boxing Day' };
+    const all = YEARS.map((y) => ({ y, d: Y(y).draft && Y(y).draft.date })).filter((x) => x.d);
+    const ds = all.filter((x) => HOL[x.d.slice(5, 10)]);
+    if (!ds.length) return null;
+    const t = tops([...by(ds, (x) => x.d.slice(5, 10)).entries()], ([, a]) => a.length);
+    if (t.length !== 1) return null;
+    const [md, a] = t[0];
+    return { text: `${a.length === 1 ? 'One' : a.length} of the league's ${all.length} drafts ${a.length === 1 ? 'was' : 'were'} scheduled for ${dm(a[0].d)}, ${HOL[md]}: ${list(a.map((x) => String(x.y)))}.`, num: a.length === 1 ? 'One' : String(a.length) };
+  });
+
+  // C2 the leap-day release
+  F.push(() => {
+    const rows = P.filter((r) => r.rd && r.rd.slice(5, 10) === '02-29' && +r.rd.slice(0, 4) === r.y);
+    if (!rows.length) return null;
+    const games_ = [...by(rows, titleKey).values()];
+    if (games_.length !== 1) return { text: `${games_.length} picked games have come out on 29 February: ${list(games_.map((a) => gname(a[0])))}.` };
+    const a = games_[0], kept = a.find((r) => r.active && !r.cp && r.cs != null);
+    const holders = uniq(a.map((r) => r.player));
+    const tail = kept ? ` ${kept.player} kept it to the end of the season and earned ${n1(kept.pts)} points from a critic score of ${sc(kept.cs)}.` : '';
+    return { text: `Only one picked game has come out on a leap day: ${gname(a[0])}, on 29 February ${a[0].rd.slice(0, 4)}. ${kept && holders.length === 1 ? '' : holders.length > 1 ? `${list(holders)} both had it that season.` : `${holders[0]} had it.`}${tail}`, gameKey: a[0].g, player: kept ? kept.player : holders[0], num: false };
+  });
+
+  // C3 full-moon releases (moon age from the mean synodic month; "full" = within one day of mid-cycle)
+  F.push(() => {
+    const SYN = 29.530588853, NEW0 = Date.UTC(2000, 0, 6, 18, 14) / 864e5;
+    const age = (iso) => { const d = Date.parse(iso.slice(0, 10) + 'T12:00:00Z') / 864e5; return (((d - NEW0) % SYN) + SYN) % SYN; };
+    const rows = relRows.filter((r) => !r.cp);
+    const full = rows.filter((r) => Math.abs(age(r.rd) - SYN / 2) <= 1);
+    if (full.length < 5) return null;
+    const a = sum(full, (r) => r.pts) / full.length, all = sum(rows, (r) => r.pts) / rows.length;
+    const best = tops(full, (r) => r.pts);
+    const b = best.length === 1 ? ` The best of them was ${gname(best[0])} (${best[0].player}, ${best[0].y}).` : '';
+    return { text: `${full.length} kept games came out within a day of a full moon. They averaged ${n1(a)} points, against ${n1(all)} for every kept game that came out in its season.${b}${ipRows(rows)}`, gameKey: best.length === 1 ? best[0].g : undefined, num: String(full.length) };
+  });
+
+  // C4 star sign of the release date: best and worst by points per kept game (signs with at least 10 games)
+  F.push(() => {
+    const Z = [['Capricorn', 1, 19], ['Aquarius', 2, 18], ['Pisces', 3, 20], ['Aries', 4, 19], ['Taurus', 5, 20], ['Gemini', 6, 20], ['Cancer', 7, 22], ['Leo', 8, 22], ['Virgo', 9, 22], ['Libra', 10, 22], ['Scorpio', 11, 21], ['Sagittarius', 12, 21], ['Capricorn', 12, 31]];
+    const sign = (iso) => { const m = +iso.slice(5, 7), d = +iso.slice(8, 10); return Z.find(([, mm, dd]) => m < mm || (m === mm && d <= dd))[0]; };
+    const rows = relRows.filter((r) => !r.cp);
+    const g = [...by(rows, (r) => sign(r.rd)).entries()].filter(([, a]) => a.length >= 10).map(([k, a]) => ({ k, n: a.length, v: sum(a, (r) => r.pts) / a.length }));
+    if (g.length < 4) return null;
+    const hi = tops(g, (x) => x.v), lo = tops(g, (x) => x.v, 1);
+    if (hi.length !== 1 || lo.length !== 1) return null;
+    return { text: `Among star signs with at least 10 games, by release date, ${hi[0].k} games have earned the most: ${n1(hi[0].v)} points per kept game over ${hi[0].n} games. ${lo[0].k} games have earned the least: ${n1(lo[0].v)} over ${lo[0].n}${ipRows(rows)}.`, num: n1(hi[0].v) };
+  });
+
   return F;
 }
 
@@ -1238,6 +1582,7 @@ export function highlights(f) {
 
 /** Append "(Y is still in progress)" when a fact's rows (f.ys) include an unfinished season and the text does not say so yet. */
 function withQualifier(f) {
+  f = { ...f, text: f.text.replace(/ {2,}/g, ' ') };
   const o = uniq((f.ys || []).filter(open));
   if (!o.length || /still in progress/.test(f.text)) return f;
   const q = ` (${list(o.map(String))} ${o.length === 1 ? 'is' : 'are'} still in progress)`;
@@ -1268,12 +1613,35 @@ export default function mount(root) {
     if (order.length > 1 && order[0] === last) [order[0], order[1]] = [order[1], order[0]];
     pos = 0;
   };
+  // Remember shown facts in this browser, so a return visit starts with facts not seen yet.
+  // Only when every fact has been seen does the memory reset.
+  const KEY = 'lbl-facts-seen';
+  const hash = (s) => { let x = 5381; for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return (x >>> 0).toString(36); };
+  const keys = groups.map((g) => g.map((f) => hash(f.text)));
+  const valid = new Set(keys.flat());
+  let seen;
+  try { seen = new Set(JSON.parse(localStorage.getItem(KEY) || '[]').filter((k) => valid.has(k))); } catch { seen = new Set(); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...seen])); } catch { /* private mode: memory lasts for this visit only */ } };
+  const fresh = (i) => keys[i].some((k) => !seen.has(k));
   const next = () => {
-    if (pos >= order.length) shuffle();
-    const i = order[pos++];
+    if (!groups.some((_, i) => fresh(i))) {
+      seen.clear();
+      if (current) seen.add(hash(current.text));
+      if (!groups.some((_, i) => fresh(i))) seen.clear();
+    }
+    let i;
+    do {
+      if (pos >= order.length) shuffle();
+      i = order[pos++];
+    } while (!fresh(i));
     last = i;
-    if (!vq[i].length) vq[i] = shuffled(groups[i].length);
-    return groups[i][vq[i].shift()];
+    // Within the generator, take the next variant not seen yet, in a shuffled order.
+    if (!vq[i].some((v) => !seen.has(keys[i][v]))) vq[i] = shuffled(groups[i].length);
+    while (seen.has(keys[i][vq[i][0]])) vq[i].push(vq[i].shift());
+    const v = vq[i].shift();
+    seen.add(keys[i][v]);
+    save();
+    return groups[i][v];
   };
   shuffle();
 

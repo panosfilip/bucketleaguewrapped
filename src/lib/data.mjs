@@ -23,7 +23,7 @@ export function getData() {
         n: mg.gameName, rd: mg.releaseDate ?? null, est: mg.estimatedReleaseDate ?? null,
         cs: r(mg.criticScore), tags: mg.readableTags || mg.tags || [],
         tok: mg.ggToken ?? null, cov: mg.ggCoverArtFileName ?? null, id: mg.masterGameID,
-        hype: r(mg.hypeFactor, 1), peak: r(mg.peakHypeFactor, 1), proj: r(mg.projectedFantasyPoints),
+        hype: r(mg.hypeFactor, 1), peak: r(mg.peakHypeFactor, 1), proj: r(mg.projectedFantasyPoints, 4),
         adp: r(mg.averageDraftPosition, 1), pct: r(mg.eligiblePercentStandardGame, 3),
         pcp: r(mg.adjustedPercentCounterPick, 3), rel: mg.isReleased ?? null, will: mg.willRelease ?? null,
       };
