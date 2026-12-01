@@ -1437,12 +1437,15 @@ export function factPool() {
   F.push(() => {
     const out = [];
     for (const p of PL) {
-      const rows = stdOnce.filter((r) => r.player === p && genreOf(r));
+      const mine = stdOnce.filter((r) => r.player === p);
+      const rows = mine.filter(genreOf);
       if (rows.length < 10) continue;
       const t = tops([...by(rows, genreOf).entries()], ([, a]) => a.length);
       const k = t[0][1].length, pct = Math.round((k / rows.length) * 100);
-      const what = t.length > 1 ? `${list(t.map(([g]) => gMany(g)))}, ${k} each` : `${gMany(t[0][0])}: ${k} of ${rows.length} (${pct}%)`;
-      out.push({ text: `By our own genre labels, ${p}'s most-picked genre${t.length > 1 ? 's are' : ' is'} ${what}${ipAll()}.`, player: p, num: t.length > 1 ? String(k) : pct + '%' });
+      const what = t.length > 1 ? `${list(t.map(([g]) => gMany(g)))}, ${k} games each` : `${gMany(t[0][0])}: ${k} of ${rows.length} games (${pct}%)`;
+      const nl = mine.length - rows.length;
+      const how = `The count includes drafted games, games won with bids and games later dropped. It leaves out counter picks${nl ? ` and ${nl === 1 ? 'the 1 game' : `the ${nl} games`} without a genre label` : ''}.`;
+      out.push({ text: `By our own genre labels, ${p}'s most-picked genre${t.length > 1 ? 's are' : ' is'} ${what}${ipAll()}. ${how}`, player: p, num: t.length > 1 ? String(k) : pct + '%' });
     }
     return out.length ? out : null;
   });
