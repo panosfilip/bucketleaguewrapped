@@ -207,12 +207,12 @@ export function predict2027(D, slate) {
     const mg = D.games[r.g];
     if (r.cp || !mg || !carries(mg) || poolIds.has(mg.id)) continue;
     poolIds.add(mg.id); names.add(mg.n.trim().toLowerCase());
-    pool.push({ name: mg.n.trim(), id: mg.id, gKey: r.g, release: when(mg), hype: mg.hype ?? 0, fromExport: true, type: typeOf(mg.tags), tags: mg.tags });
+    pool.push({ name: mg.n.trim(), id: mg.id, gKey: r.g, tok: mg.tok ?? null, cov: mg.cov ?? null, release: when(mg), hype: mg.hype ?? 0, fromExport: true, type: typeOf(mg.tags), tags: mg.tags });
   }
   for (const item of slate.games) {
     if (poolIds.has(item.id) || names.has(item.name.toLowerCase())) continue;
     poolIds.add(item.id);
-    pool.push({ name: item.name, id: item.id, gKey: null, release: item.rd || String(item.est || 'TBA').trim(), hype: item.hype ?? 0, fromExport: !!slate.verified, type: typeOf(item.tags), tags: item.tags });
+    pool.push({ name: item.name, id: item.id, gKey: null, tok: item.tok ?? null, cov: item.cov ?? null, release: item.rd || String(item.est || 'TBA').trim(), hype: item.hype ?? 0, fromExport: !!slate.verified, type: typeOf(item.tags), tags: item.tags });
   }
   const maxHype = Math.max(1, ...pool.map((g) => g.hype));
   for (const g of pool) {
@@ -361,7 +361,7 @@ export function predict2027(D, slate) {
   const draftRounds = Math.min(size, D.years[base].draft?.games ?? size);
   const draftCps = Math.min(cpSlots, D.years[base].draft?.cps ?? cpSlots);
   const draftDate = (D.years[base].draft?.date || `${base}-01-05`).replace(String(base), String(year)).slice(0, 10);
-  const row = (g, extra) => ({ h: g.h, due: g.due, name: g.name, id: g.id, gKey: g.gKey, release: g.release, hype: g.hype, score: g.score, points: g.points, inSeason: g.inSeason, fromExport: g.fromExport, cpBy: null, ...extra });
+  const row = (g, extra) => ({ h: g.h, due: g.due, name: g.name, id: g.id, gKey: g.gKey, tok: g.tok, cov: g.cov, release: g.release, hype: g.hype, score: g.score, points: g.points, inSeason: g.inSeason, fromExport: g.fromExport, cpBy: null, ...extra });
   const take = (g) => pool.splice(pool.indexOf(g), 1);
 
   // Whom a player counter-picks: the players they have counter-picked most, leader first on a tie.

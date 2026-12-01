@@ -33,8 +33,9 @@ const soFar = openYear ? ' so far' : '';
 
 // ---------- formatting ----------
 const CDN = 'https://d2d2z3qzqjizpf.cloudfront.net/';
+// `key` is a game key from the exports, or a predicted game carrying its own tok/cov (from slate2027.json).
 function coverUrl(key, w = 240) {
-  const g = key ? D.games[key] : null;
+  const g = key && typeof key === 'object' ? key : key ? D.games[key] : null;
   if (!g || !g.tok || !g.cov) return null;
   const spec = { bucket: 'ggapp', key: `media/games/${g.tok}/${g.cov}`, edits: { toFormat: 'jpg', jpeg: { quality: 80, chromaSubsampling: '4:4:4' }, resize: { width: w, height: Math.round(w * 1.5) } } };
   return CDN + Buffer.from(JSON.stringify(spec)).toString('base64');
@@ -315,7 +316,7 @@ const pageDesc = `${p.player} in ${league.name}, ${first} to ${last}: finishes, 
                   <li>
                     <div class="w-cover sm">
                       <span class="cover-fallback" aria-hidden="true">{g.name}</span>
-                      {coverUrl(g.gKey, 90) && <img src={coverUrl(g.gKey, 90)} alt="" width="60" height="90" loading="lazy" onerror="this.remove()" />}
+                      {coverUrl(g, 90) && <img src={coverUrl(g, 90)} alt="" width="60" height="90" loading="lazy" onerror="this.remove()" />}
                     </div>
                     <div><b>{g.name}</b><span class="w-why">{g.why}</span></div>
                   </li>
