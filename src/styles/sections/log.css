@@ -1,0 +1,67 @@
+/* League log: filters, a weekly activity strip, then the dense list. */
+.log { margin-bottom: 20px; }
+.log-total { font-weight: 600; font-size: 0.875rem; }
+.log-chips { margin-bottom: 8px; }
+.log-panel .chips.scroll { margin-inline: -10px; padding-inline: 10px; }
+.log-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+.log-select, .log-search { width: 100%; }
+.log-search::placeholder { color: var(--dim); }
+
+.log-striphead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; font-size: 0.8125rem; color: var(--muted); margin-bottom: 6px; }
+.log-scale { display: inline-flex; align-items: center; gap: 2px; font-size: 0.75rem; color: var(--dim); }
+.log-scale i { display: inline-block; width: 10px; height: 10px; }
+.log-scale span:first-child { margin-right: 4px; }
+.log-scale span:last-child { margin-left: 4px; }
+.log-strip { width: 100%; min-height: 58px; }
+.log-svg { display: block; touch-action: pan-y; cursor: pointer; font: 400 11px var(--font); overflow: visible; }
+.log-svg:focus-visible { outline: 2px solid var(--info); outline-offset: 3px; }
+.log-svg .log-lane { fill: var(--muted); font-size: 12px; }
+.log-svg .log-tick { fill: var(--dim); font-size: 11px; }
+.log-weekbar { margin-top: 8px; min-height: 40px; display: flex; align-items: center; }
+.log-hint { color: var(--dim); font-size: 0.8125rem; }
+
+/* Type badges: one fixed colour per group, white or black text with enough contrast. */
+.log-b { font-size: 0.6875rem; }
+.log-g-draft { background: var(--gold); color: #000; }
+.log-g-pickup { background: #1d3a6e; color: #fff; }
+.log-g-failed { background: #555; color: #fff; }
+.log-g-drop { background: #2b2b2b; color: #fff; box-shadow: inset 0 0 0 1px #8f8f8f; }
+.log-g-cp { background: var(--danger); color: #fff; }
+.log-g-admin { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px #8f8f8f; }
+.log-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.chip[aria-pressed="true"] .log-key { box-shadow: 0 0 0 1px #000; }
+
+.log-tablewrap { border-top: 1px solid var(--line); }
+.log-table { font-size: 0.875rem; }
+.log-table thead { display: none; }
+/* Phone: each action is a two-line block: date, player and type, then the description. */
+.log-table tbody tr { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 10px; align-items: center; padding: 7px 10px; border-bottom: 1px solid var(--grid); }
+.log-table tbody td { border: 0; padding: 0; }
+.log-date { color: var(--muted); font-size: 0.8125rem; white-space: nowrap; }
+.log-pl { min-width: 0; overflow: hidden; }
+.log-desc { grid-column: 1 / -1; white-space: pre-line; overflow-wrap: anywhere; color: #fff; line-height: 1.35; }
+.log-emptyrow { grid-column: 1 / -1; color: var(--muted); padding: 10px 0 !important; }
+.log-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.log-summary { color: var(--dim); font-size: 0.8125rem; }
+.log-more[hidden] { display: none; }
+
+@media (min-width: 760px) {
+  .log-row { grid-template-columns: minmax(180px, 240px) minmax(220px, 1fr); }
+  .log-table thead { display: table-header-group; }
+  .log-table tbody tr { display: table-row; padding: 0; border: 0; }
+  .log-table tbody td { border: 1px solid var(--line); padding: 5px 8px; }
+  .log-table { border-collapse: collapse; }
+  .log-date { width: 1%; }
+  .log-pl { width: 1%; white-space: nowrap; }
+  .log-ty { width: 1%; }
+  .log-tablewrap { border-top: 0; }
+}
+
+/* Wide screens: chips on the left, player and search stacked on the right, so the search box is not 1000px wide. */
+@media (min-width: 1000px) {
+  .log-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 20px; align-items: start; }
+  .log-body > .log-chips { grid-column: 1; }
+  .log-body > .log-row { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: 1fr; }
+  .log-body > .log-striphead, .log-body > .log-strip, .log-body > .log-weekbar { grid-column: 1 / -1; }
+  .log-panel .log-body .chips.scroll { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
+}

@@ -1,0 +1,230 @@
+/* Laios' Bucket League — shared styles.
+   Look taken from fantasycritic.games: black ground, gold table headers with black bold
+   text, white hairline grid, square corners, system font. */
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --bar: #15171a;
+  --surface: #1c1c1c;
+  --surface-2: #262626;
+  --row-alt: #333;
+  --line: #dee2e6;
+  --grid: rgb(255 255 255 / 0.16);
+  --grid-soft: rgb(255 255 255 / 0.08);
+  --gold: #d6993a;
+  --gold-ink: #000;
+  --info: #3aacd6;
+  --danger: #aa1e1e;
+  --success: #45621d;
+  --text: #fff;
+  --muted: #bdbdbd;
+  --dim: #8f8f8f;
+
+  /* One colour per player, fixed for the whole page (validated for colour-blind separation). */
+  --p1: #3987e5;
+  --p2: #d95926;
+  --p3: #199e70;
+  --p4: #c98500;
+  --p5: #d55181;
+  --p6: #0ca30c;
+  --p7: #9085e9;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --pad: 16px;
+  --topbar-h: 92px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+html {
+  background: var(--bg);
+  scroll-padding-top: calc(var(--topbar-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--gold) #111;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  /* Faint cube lattice, drawn here rather than borrowed from the reference site. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.055' stroke-width='1'%3E%3Cpath d='M28 0v32.3M28 32.3 0 48.5M28 32.3l28 16.2M0 48.5v32.3M56 48.5v32.3M0 80.8 28 97M56 80.8 28 97M0 16.2 28 0l28 16.2'/%3E%3C/g%3E%3C/svg%3E");
+  color: var(--text);
+  font: 400 16px/1.45 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+::selection { background: var(--gold); color: #000; }
+
+a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #f0b455; }
+
+:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 7.4vw, 2.5rem); }
+h2 { font-size: clamp(1.5rem, 5.6vw, 2rem); }
+h3 { font-size: 1.125rem; }
+p { margin: 0; }
+
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.gold { color: var(--gold); }
+.pos { color: #8fd06a; }
+.neg { color: #ff8f8f; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--bar);
+  border-bottom: 1px solid #000;
+}
+.topbar-row {
+  display: flex; align-items: center; gap: 12px;
+  max-width: 1280px; margin: 0 auto; padding: 8px var(--pad);
+}
+.wordmark { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em; text-transform: uppercase; color: #fff; text-decoration: none; white-space: nowrap; }
+.wordmark b { color: var(--gold); font-weight: 700; }
+.season-pick { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 0.875rem; }
+.season-pick select {
+  appearance: none; font: inherit; font-weight: 700; color: #000; background: #fff;
+  border: 0; border-radius: 0; padding: 6px 28px 6px 10px; min-height: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, #000 50%), linear-gradient(135deg, #000 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.secnav {
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+  max-width: 1280px; margin: 0 auto; padding: 0 var(--pad) 0;
+}
+.secnav::-webkit-scrollbar { display: none; }
+.secnav a {
+  flex: none; padding: 9px 10px 8px; font-size: 0.875rem; color: var(--gold); text-decoration: none;
+  border-bottom: 3px solid transparent; white-space: nowrap;
+}
+.secnav a:hover { color: #fff; }
+.secnav a[aria-current="true"] { color: #fff; border-bottom-color: var(--gold); }
+
+/* ---------- page frame ---------- */
+main { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad) 96px; }
+.sec { padding-top: 56px; }
+.sec:first-child { padding-top: 20px; }
+.sec > h2 { margin-bottom: 6px; }
+.lede { color: var(--muted); max-width: 68ch; margin-bottom: 14px; }
+.lede b, .lede strong { color: #fff; }
+.note { color: var(--dim); font-size: 0.8125rem; margin-top: 8px; max-width: 75ch; }
+.rule { border: 0; border-top: 1px solid #fff; margin: 14px 0; }
+
+/* ---------- Fantasy Critic table ---------- */
+.fc-table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.9375rem; }
+.fc-table th, .fc-table td { border: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: middle; }
+.fc-table thead th { background: var(--gold); color: var(--gold-ink); font-weight: 700; white-space: nowrap; }
+.fc-table tbody tr:nth-child(odd) { background: var(--row-alt); }
+.fc-table td.n, .fc-table th.n { text-align: right; }
+.fc-table td.c, .fc-table th.c { text-align: center; }
+.table-scroll { overflow-x: auto; border: 0; }
+
+/* ---------- panel: a bordered box with a gold header strip ---------- */
+.panel { background: var(--surface); border: 1px solid var(--line); }
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: var(--gold); color: var(--gold-ink); font-weight: 700; padding: 6px 8px; min-height: 36px;
+}
+.panel-head.dark { background: #414141; color: #fff; }
+.panel-body { padding: 10px; }
+.panel-body.flush { padding: 0; }
+
+/* ---------- controls ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.chips.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+.chips.scroll::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; font: inherit; font-size: 0.875rem; font-weight: 600; color: #fff; background: transparent;
+  border: 1px solid var(--line); border-radius: 0; padding: 7px 10px; min-height: 40px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.chip:hover { background: #2c2c2c; }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--gold); color: #000; border-color: var(--gold); }
+.btn {
+  font: inherit; font-weight: 700; color: #fff; background: var(--gold); border: 0; border-radius: 0;
+  padding: 8px 14px; min-height: 40px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn:hover { background: #e3a849; }
+.btn.info { background: var(--info); }
+.btn.ghost { background: transparent; border: 1px solid var(--line); }
+.btn svg, .chip svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+input[type="search"], input[type="text"], select.plain {
+  font: inherit; color: #fff; background: #111; border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; min-height: 40px;
+}
+input[type="range"] { accent-color: var(--gold); }
+
+/* ---------- small pieces ---------- */
+.pdot { display: inline-block; width: 10px; height: 10px; flex: none; background: var(--c, #888); }
+.pname { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 4px; color: #fff; background: #555; white-space: nowrap; }
+.badge.cpk { background: var(--danger); }
+.badge.info { background: var(--info); }
+.badge.gold { background: var(--gold); color: #000; }
+.badge.tag { background: #1d3a6e; }
+.total-box { background: var(--success); color: #fff; font-weight: 700; font-size: 1.5rem; text-align: center; padding: 2px 10px; min-width: 68px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8125rem; color: var(--muted); margin: 8px 0 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+
+.cover { display: block; background: #2a2a2a; aspect-ratio: 2 / 3; object-fit: cover; width: 100%; height: auto; border-radius: 0; }
+.cover-fallback {
+  display: flex; align-items: flex-end; aspect-ratio: 2 / 3; width: 100%; padding: 6px;
+  background: #2a2a2a; border: 1px solid #555; color: #fff; font-size: 0.6875rem; font-weight: 700; line-height: 1.15; overflow: hidden;
+}
+
+/* ---------- charts ---------- */
+svg.chart { display: block; width: 100%; height: auto; overflow: visible; font: 400 12px var(--font); }
+svg.chart text { fill: var(--muted); }
+svg.chart .axis line, svg.chart .axis path { stroke: var(--grid); fill: none; }
+svg.chart .gridline { stroke: var(--grid-soft); }
+
+/* ---------- shared tooltip / tap card ---------- */
+.tip {
+  position: fixed; z-index: 60; left: 0; top: 0; max-width: min(300px, calc(100vw - 16px));
+  background: #111; color: #fff; border: 1px solid var(--line); padding: 8px 10px; font-size: 0.8125rem; line-height: 1.35;
+  pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.12s linear;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.6);
+}
+.tip.on { opacity: 1; visibility: visible; }
+.tip .gc { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: start; }
+.tip .gc-name { font-weight: 700; font-size: 0.875rem; margin-bottom: 2px; }
+.tip dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 4px 0 0; }
+.tip dt { color: var(--muted); }
+.tip dd { margin: 0; text-align: right; font-weight: 600; }
+
+/* ---------- footer ---------- */
+.foot { border-top: 1px solid #fff; margin-top: 64px; padding-top: 14px; color: var(--muted); font-size: 0.8125rem; }
+
+@media (min-width: 760px) {
+  :root { --pad: 24px; --topbar-h: 84px; }
+  .sec { padding-top: 72px; }
+}
+
+/* ---------- findings: generated facts, one per line. The first is a gold bar (Fantasy Critic's notice bar),
+   the rest a list with square gold bullets. Never a paragraph. ---------- */
+.findings { list-style: none; margin: 0 0 12px; padding: 0; border: 1px solid var(--line); background: var(--surface); }
+.findings li { position: relative; padding: 10px 12px 10px 32px; border-top: 1px solid var(--grid); color: var(--muted); font-size: 1rem; line-height: 1.35; text-wrap: pretty; }
+.findings li::before { content: ""; position: absolute; left: 12px; top: 1.05em; width: 8px; height: 8px; background: var(--gold); }
+.findings li b { color: #fff; font-weight: 700; }
+.findings li .fig { color: #fff; font-weight: 700; font-size: 1.2em; white-space: nowrap; }
+.findings li:first-child { border-top: 0; background: var(--gold); color: #000; font-weight: 700; font-size: 1.125rem; }
+.findings li:first-child::before { background: #000; }
+.findings li:first-child b, .findings li:first-child .fig { color: #000; }
+.findings li:first-child .fig { font-size: 1.3em; }
+.findings.plain li:first-child { background: transparent; color: var(--muted); font-weight: 400; font-size: 1rem; }
+.findings.plain li:first-child::before { background: var(--gold); }
+.findings.plain li:first-child b, .findings.plain li:first-child .fig { color: #fff; }
+
+/* Chip rows scroll sideways only on phones. From 760px every chip is visible and the row wraps. */
+@media (min-width: 760px) {
+  .chips.scroll { flex-wrap: wrap; overflow-x: visible; margin-inline: 0; padding-inline: 0; }
+}

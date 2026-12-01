@@ -1,0 +1,76 @@
+/* Rosters: one Fantasy Critic publisher card per player, with a shelf of box art above the table. */
+.shelves-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 900px) { .shelves-grid { grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; } }
+
+.shelves-card { background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+
+.shelves-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap;
+  background: #414141; color: #fff; padding: 8px 10px; min-height: 44px;
+}
+.shelves-pub { font-size: 1.25rem; font-weight: 700; line-height: 1.15; min-width: 0; overflow-wrap: anywhere; }
+.shelves-player { font-size: 0.875rem; color: #fff; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+.shelves-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.shelves-stat { padding: 4px 6px 3px; text-align: center; line-height: 1.1; }
+.shelves-stat + .shelves-stat { border-left: 1px solid var(--line); }
+.shelves-stat b { display: block; font-size: 0.9375rem; }
+.shelves-stat span { display: block; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-top: 2px; }
+
+/* The shelf. Horizontal scroll on narrow screens; the baseline is a white hairline. */
+.shelves-shelf { overflow-x: auto; overflow-y: hidden; background: #111; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.shelves-rail { position: relative; display: flex; gap: 4px; padding: 0 8px 0 20px; width: max-content; min-width: 100%; }
+.shelves-neg { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; background-color: #0a0a0a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M0 8L8 0' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1'/%3E%3C/svg%3E"); }
+.shelves-zero { position: absolute; left: 6px; font-size: 0.6875rem; line-height: 14px; color: var(--muted); pointer-events: none; z-index: 2; }
+.shelves-base { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid #fff; pointer-events: none; z-index: 2; }
+.shelves-slot {
+  position: relative; flex: none; width: 40px; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer;
+}
+.shelves-slot:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
+.shelves-c { position: absolute; left: 0; width: 40px; height: 60px; display: block; z-index: 1; will-change: transform; }
+.shelves-c .cover, .shelves-c .cover-fallback { width: 40px; height: 60px; }
+.shelves-c .cover-fallback { font-size: 0.5625rem; padding: 3px; line-height: 1.1; }
+
+/* Table */
+.shelves-table { border-left: 0; border-right: 0; font-size: 0.875rem; }
+.shelves-table th:first-child, .shelves-table td:first-child { border-left: 0; }
+.shelves-table th:last-child, .shelves-table td:last-child { border-right: 0; }
+.shelves-table th.n, .shelves-table td.n { width: 1%; white-space: nowrap; }
+.shelves-name { position: relative; }
+.shelves-name-in { display: inline-flex; align-items: center; gap: 6px; }
+.shelves-name-in.has-cp { padding-right: 34px; }
+.shelves-name .badge { flex: none; }
+.shelves-cpby {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 100%; min-height: 30px; border: 0; padding: 0; background: transparent; color: var(--muted); cursor: pointer;
+  display: grid; place-items: center;
+}
+.shelves-cpby svg { width: 15px; height: 15px; fill: currentColor; }
+.shelves-cpby:hover { color: #fff; }
+.shelves-table tfoot td { background: var(--surface); }
+.shelves-total-label { text-align: right !important; font-weight: 700; }
+.shelves-total-cell { padding: 4px !important; }
+.shelves-total-cell .total-box { min-width: 60px; }
+
+/* Dropped games */
+.shelves-drops { border-top: 1px solid var(--line); }
+.shelves-drops summary { cursor: pointer; padding: 10px; min-height: 40px; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
+.shelves-drops ul { list-style: none; margin: 0; padding: 0 10px 10px; display: grid; gap: 8px; font-size: 0.8125rem; }
+.shelves-drops li b { display: block; color: #fff; }
+.shelves-drop-meta { color: var(--muted); }
+
+.shelves-key { color: var(--muted); font-size: 0.875rem; margin: 0 0 10px; max-width: 72ch; }
+
+/* Legend panel: only shown on wide screens, where it fills the empty half of the last row. */
+.shelves-legend { display: none; }
+@media (min-width: 900px) {
+  .shelves-legend { display: block; }
+  .shelves-legend .panel-body { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: start; }
+  .shelves-legend ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.875rem; display: grid; gap: 6px; }
+  .shelves-legend-svg { width: 200px; height: auto; display: block; }
+  .shelves-legend-svg rect { fill: #555; stroke: #8f8f8f; }
+  .shelves-legend-svg rect.is-neg { fill: #6a2a2a; }
+  .shelves-legend-svg .shelves-legend-neg { fill: #0a0a0a; stroke: none; }
+  .shelves-legend-svg text { fill: var(--muted); font-size: 11px; }
+}

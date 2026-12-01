@@ -1,0 +1,84 @@
+/* Sabotage: who counter-picked whom, as a 7 x 7 grid in Fantasy Critic table style. */
+
+.sabotage-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.sabotage-status { font-size: 0.8125rem; color: var(--muted); min-height: 1.4em; }
+.sabotage-replay { flex: none; font-size: 0.8125rem; padding: 6px 10px; }
+
+.sabotage-wrap { overflow-x: auto; }
+.sabotage-matrix { table-layout: fixed; width: 100%; min-width: 340px; font-size: 0.8125rem; }
+.sabotage-matrix th, .sabotage-matrix td { padding: 0; text-align: center; height: 46px; }
+.sabotage-matrix thead th { padding: 4px 2px; font-size: 0.75rem; white-space: normal; }
+.sabotage-matrix thead th .pname { flex-direction: column; gap: 3px; white-space: normal; }
+.sabotage-matrix tbody th { background: var(--surface); text-align: left; padding: 0 4px; font-weight: 700; font-size: 0.75rem; }
+.sabotage-matrix tbody tr:nth-child(odd) { background: transparent; }
+.sabotage-matrix col, .sabotage-corner, .sabotage-matrix tbody th { width: 48px; }
+.sabotage-corner { font-size: 0.6875rem !important; }
+.sabotage-cell { background: var(--surface); transition: background-color 0.25s linear; }
+.sabotage-diag {
+  background-color: #141414;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M0 8L8 0' stroke='%23ffffff' stroke-opacity='.18' stroke-width='1'/%3E%3C/svg%3E");
+}
+.sabotage-tot { background: #262626; }
+.sabotage-recv th { background: #262626 !important; font-size: 0.6875rem !important; padding: 0 3px !important; overflow: hidden; }
+.sabotage-grand { color: var(--gold); }
+
+.sabotage-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 100%; height: 100%; min-height: 44px; padding: 2px 0; border: 0; background: transparent; color: #fff; font: inherit; cursor: pointer;
+}
+.sabotage-btn:hover { outline: 1px solid #fff; outline-offset: -3px; }
+.sabotage-btn[aria-pressed="true"] { outline: 2px solid var(--gold); outline-offset: -3px; }
+.sabotage-n { font-size: 0.9375rem; font-weight: 700; line-height: 1; }
+.sabotage-btn small { font-size: 0.6875rem; line-height: 1; color: #f1f1f1; }
+
+.sabotage-full { display: none; }
+.sabotage-short { display: inline; }
+.sabotage-legend { margin-bottom: 4px; }
+.sabotage-legend b { color: #fff; }
+
+.sabotage-detail { margin-top: 12px; }
+.sabotage-detail:empty { margin: 0; }
+.sabotage-detail .fc-table { font-size: 0.8125rem; }
+
+.sabotage-pay { margin-top: 20px; }
+.sabotage-pay .fc-table { font-size: 0.8125rem; border: 0; width: 100%; }
+.sabotage-paytable th, .sabotage-paytable td { padding: 5px 4px; }
+.sabotage-paytable thead th { white-space: nowrap; }
+@media (min-width: 760px) { .sabotage-pay .fc-table { font-size: 0.9375rem; } .sabotage-paytable th, .sabotage-paytable td { padding: 5px 8px; } }
+
+@media (min-width: 760px) {
+  .sabotage-full { display: inline; }
+  .sabotage-short { display: none; }
+  .sabotage-legend { display: none; }
+  .sabotage-matrix { font-size: 0.875rem; }
+  .sabotage-matrix th, .sabotage-matrix td { height: 52px; }
+  .sabotage-matrix tbody th, .sabotage-corner { width: 120px; }
+  .sabotage-matrix thead th { font-size: 0.8125rem; }
+  .sabotage-matrix thead th .pname { flex-direction: row; justify-content: center; }
+  .sabotage-n { font-size: 1.0625rem; }
+  .sabotage-btn small { font-size: 0.75rem; }
+}
+
+/* Wide screens: the grid at its natural width, "Did it pay?" beside it. */
+@media (min-width: 1000px) {
+  .sabotage-layout { display: grid; grid-template-columns: fit-content(780px) minmax(360px, 1fr); gap: 24px; align-items: start; }
+  .sabotage-main { min-width: 0; }
+  .sabotage-matrix { width: auto; table-layout: auto; }
+  .sabotage-matrix td, .sabotage-matrix thead th:not(.sabotage-corner) { min-width: 66px; }
+  .sabotage-pay { margin-top: 44px; }
+}
+
+/* Keep "Did it pay?" inside the page at 1000-1440px: a slightly narrower matrix and a table that shrinks to its column. */
+@media (min-width: 1000px) {
+  .sabotage-layout { grid-template-columns: fit-content(690px) minmax(0, 1fr); gap: 20px; }
+  .sabotage-matrix td, .sabotage-matrix thead th:not(.sabotage-corner) { min-width: 56px; }
+  .sabotage-pay { min-width: 0; }
+  .sabotage-pay table { width: 100%; font-size: 0.875rem; }
+  .sabotage-pay th, .sabotage-pay td { padding-inline: 5px; }
+}
+
+/* Side by side only where both fit; below 1280px the table goes back under the matrix. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .sabotage-layout { display: block; }
+  .sabotage-pay { margin-top: 16px; }
+}

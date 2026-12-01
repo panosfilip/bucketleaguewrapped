@@ -1,0 +1,36 @@
+/* champions: one compact row per season */
+.champions { margin-top: 28px; }
+.champions-h { margin-bottom: 4px; }
+.champions-sum { color: var(--muted); max-width: 68ch; margin-bottom: 10px; font-size: 0.9375rem; }
+
+.champions-table tbody tr { cursor: pointer; }
+.champions-table tbody tr:hover td { background: #3d3d3d; }
+.champions-table tbody tr[aria-current] td { background: #4a3818; }
+.champions-table tbody tr[aria-current] { outline: 2px solid var(--gold); outline-offset: -2px; }
+.champions-table td { padding: 6px; }
+
+.champions-ycell { width: 1%; padding: 0 !important; }
+.champions-yr {
+  font: inherit; font-weight: 700; color: var(--gold); background: transparent; border: 0; border-radius: 0;
+  min-height: 44px; min-width: 56px; padding: 0 8px; cursor: pointer; text-align: left;
+}
+.champions-yr[aria-pressed="true"] { color: #fff; }
+.champions-yr:focus-visible { outline-offset: -3px; }
+
+.champions-who { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.champions-crown { display: inline-flex; }
+.champions-crown svg { width: 15px; height: 15px; fill: var(--gold); display: block; }
+.champions-live { font-size: 0.6875rem; }
+.champions-sub { display: block; font-size: 0.75rem; color: var(--muted); line-height: 1.25; margin-top: 1px; }
+.champions-pubcol { display: none; }
+
+.champions-mcell { width: 1%; white-space: nowrap; }
+.champions-mval { display: block; font-weight: 700; }
+.champions-mtrack { display: block; width: 64px; height: 4px; margin: 3px 0 0 auto; background: var(--grid-soft); }
+.champions-mbar { display: block; height: 100%; margin-left: auto; background: var(--muted); transform-origin: 100% 50%; }
+
+@media (min-width: 760px) {
+  .champions-sub { display: none; }
+  .champions-pubcol { display: table-cell; }
+  .champions-mtrack { width: 120px; }
+}

@@ -1,0 +1,20 @@
+/* Rules by season: one column per season, changed cells outlined in gold. */
+.rules-table { font-size: 0.875rem; min-width: 680px; }
+.rules-table th, .rules-table td { vertical-align: top; }
+.rules-table thead th.c { text-align: center; }
+.rules-first { position: sticky; left: 0; z-index: 2; text-align: left; font-weight: 600; min-width: 150px; max-width: 190px; white-space: normal; }
+.rules-table tbody th.rules-first { background: var(--surface); box-shadow: 1px 0 0 var(--line); }
+.rules-table tbody tr:nth-child(odd) th.rules-first { background: var(--row-alt); }
+.rules-table thead th.rules-first { background: var(--gold); z-index: 3; }
+.rules-cell { position: relative; text-align: center; }
+.rules-cell.is-changed { font-weight: 700; }
+.rules-tags { text-align: left; min-width: 150px; }
+.rules-badges { display: flex; flex-wrap: wrap; gap: 3px; }
+.rules-badges .badge { font-size: 0.6875rem; white-space: normal; line-height: 1.15; }
+.rules-ring { position: absolute; inset: 1px; border: 2px solid var(--gold); pointer-events: none; }
+.rules-key { display: inline-block; width: 16px; height: 12px; border: 2px solid var(--gold); }
+
+@media (min-width: 760px) {
+  .rules-table { font-size: 0.9375rem; min-width: 0; }
+  .rules-first { max-width: 260px; }
+}

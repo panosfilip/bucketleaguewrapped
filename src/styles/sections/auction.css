@@ -1,0 +1,67 @@
+/* Auction house: the bank, bidding wars, best and worst buys. */
+.auction { display: grid; gap: 20px; }
+.auction-panel .panel-body { padding: 12px 10px; }
+
+/* (a) the bank */
+.auction-bank-list { display: grid; gap: 14px; }
+.auction-bank-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.9375rem; font-weight: 700; margin-bottom: 4px; }
+.auction-ppd { font-weight: 400; color: var(--muted); font-size: 0.8125rem; white-space: nowrap; }
+.auction-ppd b { color: #fff; font-size: 0.9375rem; }
+.auction-bar { display: flex; height: 18px; width: 100%; }
+.auction-spent { height: 100%; flex: none; }
+.auction-left { height: 100%; flex: none; border: 1px solid var(--line); background: transparent; }
+.auction-left[style*="width: 0%"] { border: 0; }
+.auction-bank-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.8125rem; color: var(--muted); margin-top: 4px; }
+.auction-bank-meta b { color: #fff; }
+
+/* (b) bidding wars */
+.auction-war-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.auction-war { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.auction-war-cover { padding: 0; border: 0; background: transparent; width: 40px; align-self: start; cursor: pointer; }
+.auction-war-cover .cover, .auction-war-cover .cover-fallback { width: 40px; height: 60px; }
+.auction-war-cover .cover-fallback { font-size: 0.5rem; padding: 2px; }
+.auction-war-main { min-width: 0; }
+.auction-war-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; margin-bottom: 6px; }
+.auction-war-title b { font-size: 0.9375rem; }
+.auction-war-title span { font-size: 0.75rem; color: var(--muted); }
+.auction-bids { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.auction-bid { display: grid; grid-template-columns: 100px 1fr auto; align-items: center; gap: 8px; font-size: 0.8125rem; min-height: 22px; }
+.auction-bid-who { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.auction-bid-who .pname { color: var(--muted); }
+.auction-bid.is-win .auction-bid-who .pname { color: #fff; font-weight: 700; }
+.auction-bid-track { display: block; height: 12px; background: var(--grid-soft); }
+.auction-bidbar { display: block; height: 100%; }
+.auction-bid:not(.is-win) .auction-bidbar { opacity: 0.55; }
+.auction-bid-amt { min-width: 36px; text-align: right; }
+.auction-won { text-transform: uppercase; font-size: 0.6875rem; display: inline-block; }
+.auction-war-out { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-top: 8px; font-size: 0.8125rem; color: var(--muted); }
+.auction-war-out b { color: #fff; }
+.auction-verdict { font-weight: 700; font-size: 0.75rem; padding: 3px 6px; border-radius: 4px; color: #fff; background: #555; }
+.auction-verdict.is-good { background: var(--success); }
+.auction-verdict.is-bad { background: var(--danger); }
+.auction-verdict.is-fine { background: #3a3a3a; border: 1px solid #777; }
+.auction-verdict.is-wait { background: transparent; border: 1px solid var(--line); }
+.auction-more { margin-top: 12px; }
+
+/* (c) best and worst buys. One scrolling chip row; its bleed matches the panel padding, not the page padding. */
+.auction-chips.chips.scroll { margin-inline: -10px; padding-inline: 10px; }
+.auction-scatter { width: 100%; }
+.auction-svg { max-width: 100%; }
+.auction-svg .auction-zero { stroke: #fff; stroke-width: 1.5; }
+.auction-svg .auction-axis { fill: var(--dim); font-size: 11px; }
+.auction-dot { cursor: pointer; }
+.auction-label line { stroke: var(--muted); stroke-width: 1; }
+.auction-label text { fill: #fff !important; font-size: 11.5px; font-weight: 700; paint-order: stroke; stroke: #1c1c1c; stroke-width: 3px; stroke-linejoin: round; }
+
+@media (min-width: 760px) {
+  .auction-panel .panel-body { padding: 14px 16px; }
+  .auction-chips.chips.scroll { margin-inline: -16px; padding-inline: 16px; }
+  .auction-war { grid-template-columns: 56px 1fr; gap: 14px; }
+  .auction-bid { grid-template-columns: 170px 1fr auto; }
+  .auction-bid-who { flex-direction: row; align-items: center; gap: 8px; }
+  .auction-bid-track { height: 14px; }
+}
+
+@media (min-width: 760px) {
+  .auction-chips.chips.scroll { flex-wrap: wrap; overflow-x: visible; margin-inline: 0; padding-inline: 0; }
+}

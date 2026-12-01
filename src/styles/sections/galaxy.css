@@ -1,0 +1,44 @@
+/* Galaxy: hype factor against critic score */
+.galaxy-chips { margin-bottom: 8px; }
+/* single scrolling rows; the panel body has 10px padding, so bleed only to its edge */
+.panel-body .galaxy-chips.scroll { margin-inline: -10px; padding-inline: 10px; }
+.galaxy-chips + .galaxy-chips { margin-bottom: 12px; }
+.galaxy-count { font-weight: 700; font-variant-numeric: tabular-nums; }
+.galaxy-plot { width: 100%; min-height: 200px; }
+.galaxy-svg { touch-action: manipulation; }
+.galaxy-svg .galaxy-axt { fill: var(--muted); font-size: 11px; }
+.galaxy-svg .galaxy-corner, .galaxy-svg .galaxy-ref, .galaxy-svg .galaxy-name {
+  paint-order: stroke; stroke: #1c1c1c; stroke-width: 3px; stroke-linejoin: round; pointer-events: none;
+}
+.galaxy-svg .galaxy-corner { fill: var(--muted); font-size: 11px; }
+.galaxy-svg .galaxy-zero { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.7; }
+.galaxy-svg .galaxy-trend { stroke: var(--gold); stroke-width: 2; fill: none; }
+.galaxy-svg .galaxy-ref { fill: #fff; font-size: 11px; font-weight: 600; }
+.galaxy-svg circle { stroke: var(--surface); stroke-width: 1.5; }
+@media (max-width: 599px) { .galaxy-svg circle { stroke-width: 1; } }
+.galaxy-svg circle.on { stroke: #fff; stroke-width: 2; }
+.galaxy-svg .galaxy-name {
+  fill: #fff; font: 600 11px var(--font);
+}
+.galaxy-svg .galaxy-hit { cursor: pointer; }
+.galaxy-legend { margin-top: 6px; }
+
+.galaxy-table { margin-top: 16px; }
+.galaxy-eye td, .galaxy-eye th { padding: 6px; }
+.galaxy-eye .galaxy-barhead { display: flex; justify-content: space-between; gap: 8px; font-size: 0.75rem; min-width: 110px; }
+.galaxy-barcell { width: 46%; }
+.galaxy-bar { position: relative; height: 12px; }
+.galaxy-bar::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--line); }
+.galaxy-bar i { position: absolute; top: 0; bottom: 0; width: var(--w); }
+.galaxy-bar i.up { left: 50%; background: var(--success); }
+.galaxy-bar i.down { right: 50%; background: var(--danger); }
+.galaxy-na { color: var(--dim); font-size: 0.8125rem; }
+
+@media (min-width: 1000px) {
+  .galaxy-root { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
+  .galaxy-table { margin-top: 0; }
+}
+
+@media (min-width: 760px) {
+  .panel-body .galaxy-chips.scroll { flex-wrap: wrap; overflow-x: visible; margin-inline: 0; padding-inline: 0; }
+}

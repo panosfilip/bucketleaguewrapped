@@ -1,0 +1,71 @@
+/* Hall of Fame wall */
+.hof-by-stat { font-weight: 600; font-size: 0.8125rem; }
+.hof-wall {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px;
+}
+.hof-slot { min-width: 0; }
+.hof-slot.r1 { grid-column: 1 / 3; grid-row: 1 / 3; }
+.hof-slot.r2 { grid-column: 3 / 5; grid-row: 1; }
+.hof-slot.r3 { grid-column: 3 / 5; grid-row: 2; }
+
+.hof-tile {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; height: 100%;
+  font: inherit; color: #fff; text-align: left; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer;
+}
+.hof-cov { position: relative; display: block; border: 1px solid var(--line); background: #2a2a2a; }
+.hof-cov .cover, .hof-cov .cover-fallback { border: 0; }
+.hof-rank {
+  position: absolute; left: 0; top: 0; min-width: 22px; height: 22px; padding: 0 4px;
+  display: grid; place-items: center; background: var(--gold); color: #000; font-weight: 800; font-size: 0.8125rem;
+}
+.hof-cap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hof-name {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 0.75rem; font-weight: 700; line-height: 1.25;
+}
+.hof-who { display: flex; align-items: center; gap: 5px; font-size: 0.6875rem; color: var(--muted); min-width: 0; }
+.hof-who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hof-who .pdot { width: 8px; height: 8px; }
+.hof-yr { font-size: 0.6875rem; color: var(--muted); white-space: nowrap; padding-left: 13px; }
+.hof-tile.big .hof-yr { font-size: 0.8125rem; }
+.hof-stat { font-size: 0.875rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hof-tile:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+.hof-tile:hover .hof-cov { border-color: var(--gold); }
+
+/* rank 1: big, ranks 2-3: medium (cover beside caption on a phone) */
+.hof-tile.big .hof-rank { min-width: 32px; height: 32px; font-size: 1.125rem; }
+.hof-tile.big .hof-name { font-size: 0.9375rem; }
+.hof-tile.big .hof-who { font-size: 0.8125rem; }
+.hof-tile.big .hof-stat { font-size: 1.375rem; }
+.hof-tile.mid { flex-direction: row; gap: 8px; align-items: flex-start; }
+.hof-tile.mid .hof-cov { flex: 0 0 44%; }
+.hof-tile.mid .hof-rank { min-width: 26px; height: 26px; font-size: 0.9375rem; }
+.hof-tile.mid .hof-name { font-size: 0.8125rem; -webkit-line-clamp: 3; }
+.hof-tile.mid .hof-stat { font-size: 1.0625rem; }
+
+.hof-apps { margin-top: 16px; }
+.hof-apptable td:nth-child(n+2) { width: 36%; }
+.hof-bar { display: flex; align-items: center; gap: 6px; }
+.hof-bar i { display: block; height: 10px; width: var(--w); min-width: 0; }
+.hof-bar i.g { background: var(--success); }
+.hof-bar i.b { background: var(--danger); }
+.hof-bar b { font-variant-numeric: tabular-nums; font-size: 0.875rem; }
+
+@media (min-width: 760px) {
+  .hof-wall { gap: 14px 12px; }
+  .hof-name { font-size: 0.8125rem; }
+  .hof-who, .hof-yr { font-size: 0.75rem; }
+}
+@media (min-width: 1100px) {
+  .hof-wall { grid-template-columns: 2.2fr 1.5fr 1.5fr repeat(7, minmax(0, 1fr)); align-items: end; }
+  .hof-slot.r1, .hof-slot.r2, .hof-slot.r3 { grid-column: auto; grid-row: auto; }
+  .hof-tile { height: auto; }
+  .hof-tile.mid { flex-direction: column; gap: 6px; }
+  .hof-tile.mid .hof-cov { flex: none; }
+  .hof-tile.mid .hof-name { -webkit-line-clamp: 2; }
+}
+
+@media (min-width: 1000px) {
+  .hof-apps { max-width: 560px; }
+}

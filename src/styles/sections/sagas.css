@@ -1,0 +1,70 @@
+/* Sagas: one strip per game that kept coming back, one cell per season. */
+.sagas-panel { margin-bottom: 20px; }
+.sagas-count { font-weight: 600; font-size: 0.875rem; }
+.sagas-empty { padding: 12px 10px; color: var(--muted); }
+
+.sagas-grid { display: grid; }
+/* Phone: game name on its own line, then the six seasons as a compact grid. */
+.sagas-row { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.sagas-headrow { display: none; }
+.sagas-strip:nth-child(even) { background: var(--row-alt); }
+.sagas-game { grid-column: 1 / -1; display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; padding: 8px 10px 6px; }
+.sagas-cov { width: 48px; min-width: 48px; }
+.sagas-cov .cover, .sagas-cov .cover-fallback { width: 100%; }
+.sagas-cov .cover-fallback { font-size: 0.5625rem; padding: 3px; color: #fff; }
+.sagas-gname { font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.sagas-gmeta { color: var(--muted); font-size: 0.8125rem; margin-top: 2px; }
+
+.sagas-cell {
+  font: inherit; color: #fff; background: transparent; border: 0; border-radius: 0; margin: 0;
+  border-left: 1px solid var(--grid); padding: 4px 3px 6px; min-height: 48px; min-width: 0;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; cursor: pointer;
+}
+.sagas-game + .sagas-cell { border-left: 0; }
+button.sagas-cell:hover { background: rgb(255 255 255 / 0.06); }
+.sagas-cell.is-empty { cursor: default; }
+.sagas-yr { font-size: 0.75rem; color: var(--muted); line-height: 1; }
+
+.sagas-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; max-width: 100%; }
+.sagas-who { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 0.8125rem; line-height: 1.1; white-space: nowrap; }
+.sagas-who .pdot { width: 9px; height: 9px; }
+.sagas-full { display: none; }
+.sagas-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.sagas-marks .badge { font-size: 0.625rem; padding: 2px 3px; }
+.sagas-drop { font-size: 0.75rem; color: var(--muted); line-height: 1; }
+.sagas-chip.is-dropped .sagas-who { color: var(--muted); font-weight: 400; }
+.sagas-pts { font-size: 0.75rem; line-height: 1; }
+.sagas-ptsdemo { color: #8fd06a; }
+.sagas-legend { padding: 8px 10px 10px; margin: 0; }
+.sagas-legend .badge { font-size: 0.625rem; padding: 2px 3px; }
+
+/* Got away table */
+.sagas-away { margin-top: 20px; }
+.sagas-awaytbl { font-size: 0.875rem; table-layout: auto; }
+.sagas-awaypts { white-space: normal !important; width: 1%; }
+.sagas-awaypl { white-space: nowrap; }
+.sagas-awaytbl td { vertical-align: top; }
+.sagas-awayg { font-weight: 700; }
+.sagas-note { display: block; color: var(--muted); font-size: 0.8125rem; margin-top: 3px; overflow-wrap: anywhere; }
+
+@media (min-width: 760px) {
+  .sagas-row { grid-template-columns: minmax(220px, 1.6fr) repeat(var(--cols, 6), minmax(0, 1fr)); }
+  .sagas-headrow { display: grid; background: var(--gold); color: #000; font-weight: 700; border-bottom: 1px solid var(--line); }
+  .sagas-hcell { padding: 6px 8px; border-left: 1px solid rgb(0 0 0 / 0.25); }
+  .sagas-hcell:first-child { border-left: 0; }
+  .sagas-game { grid-column: auto; grid-template-columns: 64px 1fr; gap: 12px; padding: 8px 10px; }
+  .sagas-cov { width: 64px; min-width: 64px; }
+  .sagas-cell, .sagas-game + .sagas-cell { border-left: 1px solid var(--grid); padding: 8px; gap: 6px; justify-content: center; }
+  .sagas-yr { display: none; }
+  .sagas-full { display: inline; }
+  .sagas-ini { display: none; }
+  .sagas-chip { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .sagas-who { font-size: 0.875rem; font-weight: 600; }
+  .sagas-who .pdot { width: 10px; height: 10px; }
+  .sagas-marks .badge { font-size: 0.6875rem; padding: 3px 4px; }
+  .sagas-pts { font-size: 0.875rem; }
+}
+
+/* Narrow tablet widths: a long holder name shortens inside its season cell and never runs past it. */
+.sagas-cell { min-width: 0; }
+.sagas-who, .sagas-full { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }

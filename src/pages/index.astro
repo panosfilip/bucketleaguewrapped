@@ -1,0 +1,149 @@
+---
+import '../styles/global.css';
+import { getData } from '../lib/data.mjs';
+
+const data = getData();
+const { league } = data;
+const years = league.years;
+const totalGames = years.reduce((n, y) => n + data.years[y].pubs.reduce((m, p) => m + p.games.length, 0), 0);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const pageUrl = new URL(base, Astro.site).href;
+const ogImage = new URL(`${base}og.png`, Astro.site).href;
+const pageTitle = `${league.name}: seasons ${years[0]} to ${years[years.length - 1]}`;
+const pageDesc = `${years.length} seasons, ${league.players.length} players and ${totalGames} picked games from our Fantasy Critic league. Season replays, what-if standings, the draft board, counter picks and bidding history.`;
+const nav = [
+  ['replay', 'Replay'], ['what-if', 'What if'], ['dynasty', 'Dynasty'], ['galaxy', 'Galaxy'], ['draft', 'Draft board'],
+  ['hall-of-fame', 'Hall of Fame'], ['rosters', 'Rosters'], ['sabotage', 'Sabotage'], ['auction', 'Auction house'],
+  ['sagas', 'Sagas'], ['log', 'Log & rules'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15171a" />
+    <meta name="robots" content="noindex" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={league.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${league.name}, a Fantasy Critic league, ${years[0]} to ${years[years.length - 1]}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://d2d2z3qzqjizpf.cloudfront.net" crossorigin />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-row">
+        <a class="wordmark" href="#replay">Laios' <b>Bucket</b> League</a>
+        <label class="season-pick">
+          <span>Season</span>
+          <select id="season" aria-label="Season">
+            {[...years].reverse().map((y) => <option value={y} selected={y === league.activeYear}>{y}</option>)}
+          </select>
+        </label>
+      </div>
+      <nav class="secnav" aria-label="Sections">
+        {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </nav>
+    </header>
+
+    <main>
+      <section class="sec" id="replay">
+        <h1>{league.name}</h1>
+        <p class="lede">
+          {years.length} seasons, {league.players.length} players, {totalGames} picked games. League manager: {league.manager}.
+          Press play to watch the <span data-season-label>{league.activeYear}</span> season again, one release at a time.
+        </p>
+        <div data-mount="race"></div>
+        <div data-mount="champions"></div>
+      </section>
+
+      <section class="sec" id="what-if">
+        <h2>What if</h2>
+        <p class="lede">The same season, scored under different rules. Remove the counter picks, count only the draft, or count only the bids, and see who would have finished where.</p>
+        <div data-mount="universes"></div>
+      </section>
+
+      <section class="sec" id="dynasty">
+        <h2>Dynasty</h2>
+        <p class="lede">Where each player finished, season by season. Every publisher name they have used sits on their line.</p>
+        <div data-mount="dynasty"></div>
+      </section>
+
+      <section class="sec" id="galaxy">
+        <h2>Galaxy</h2>
+        <p class="lede">Every picked game, placed by how much hype it had before release and what the critics gave it. Sleepers sit top left. Flops sit bottom right.</p>
+        <div data-mount="galaxy"></div>
+      </section>
+
+      <section class="sec" id="draft">
+        <h2>Draft board</h2>
+        <p class="lede">The <span data-season-label>{league.activeYear}</span> draft in pick order. The colour of a pick shows the points it returned.</p>
+        <div data-mount="draft"></div>
+      </section>
+
+      <section class="sec" id="hall-of-fame">
+        <h2>Hall of Fame</h2>
+        <p class="lede">The league's all-time lists, from the highest scoring games to the biggest overspends.</p>
+        <div data-mount="hof"></div>
+      </section>
+
+      <section class="sec" id="rosters">
+        <h2>Rosters</h2>
+        <p class="lede">Every publisher of the <span data-season-label>{league.activeYear}</span> season with its games, dropped games and remaining budget.</p>
+        <div data-mount="shelves"></div>
+      </section>
+
+      <section class="sec" id="sabotage">
+        <h2>Sabotage</h2>
+        <p class="lede">Who counter-picked whom across all seasons, and what each counter pick cost the player who made it.</p>
+        <div data-mount="sabotage"></div>
+      </section>
+
+      <section class="sec" id="auction">
+        <h2>Auction house</h2>
+        <p class="lede">Every bid: who won, who lost and by how much, what the money bought, and what stayed in the bank.</p>
+        <div data-mount="auction"></div>
+      </section>
+
+      <section class="sec" id="sagas">
+        <h2>Sagas</h2>
+        <p class="lede">Games that players kept picking, season after season.</p>
+        <div data-mount="sagas"></div>
+        <div data-mount="facts"></div>
+      </section>
+
+      <section class="sec" id="log">
+        <h2>Log &amp; rules</h2>
+        <p class="lede">The all-time table, every recorded action, and the rules each season was played under.</p>
+        <div data-mount="alltime"></div>
+        <div data-mount="log"></div>
+        <div data-mount="rules"></div>
+      </section>
+
+      <footer class="foot">
+        <p>
+          Data: Fantasy Critic exports for <a href={`https://www.fantasycritic.games/league/${league.id}/${league.activeYear}`} rel="noopener">{league.name}</a>.
+          Cover art: GG.deals. This page is a fan project and is not affiliated with Fantasy Critic.
+        </p>
+      </footer>
+    </main>
+
+    <script type="application/json" id="lbl-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

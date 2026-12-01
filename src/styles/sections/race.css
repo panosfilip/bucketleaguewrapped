@@ -1,0 +1,115 @@
+/* race: the season standings table that replays itself */
+.race-panel { overflow: hidden; }
+
+.race-head { gap: 6px 10px; padding: 6px 8px; }
+.race-title { font-size: 1rem; margin-right: auto; }
+.race-ctrl { display: flex; gap: 6px; }
+.race-btn {
+  font: inherit; font-size: 0.875rem; font-weight: 700; color: #fff; background: #000;
+  border: 0; border-radius: 0; min-height: 40px; min-width: 40px; padding: 0 12px;
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+}
+.race-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+.race-btn:hover { background: #222; }
+.race-btn:disabled { opacity: 0.45; cursor: default; }
+.race-btn:focus-visible, .race-range:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.race-scrub { flex: 1 1 100%; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.race-range { flex: 1; min-width: 0; height: 40px; margin: 0; accent-color: #000; cursor: pointer; }
+.race-date { font-weight: 700; min-width: 7.2em; text-align: right; white-space: nowrap; }
+
+.race-table { font-size: 0.9375rem; }
+.race-row {
+  position: relative; display: grid; grid-template-columns: 30px minmax(0, 118px) minmax(0, 1fr) 54px;
+  border-top: 1px solid var(--line); background: var(--surface);
+}
+/* One flat background and no rules between rows. */
+.race-body .race-row { border-top: 0; background: var(--surface); }
+.race-body .race-row > * { border-right: 0; padding-block: 7px; }
+.race-row > * { border-right: 1px solid var(--line); padding: 5px 6px; min-width: 0; }
+.race-row > *:last-child { border-right: 0; }
+.race-hrow { background: var(--gold); color: var(--gold-ink); font-weight: 700; min-height: 30px; }
+.race-hrow > * { display: flex; align-items: center; }
+
+.race-pos { display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.race-who { display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+.race-name { display: flex; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; min-width: 0; }
+.race-pl { overflow: hidden; text-overflow: ellipsis; }
+.race-pub { font-size: 0.75rem; line-height: 1.25; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.race-crown { display: inline-flex; flex: none; }
+.race-crown[hidden] { display: none; }
+.race-crown svg { width: 15px; height: 15px; fill: var(--gold); display: block; }
+.race-pts { display: flex; align-items: center; justify-content: flex-end; font-weight: 700; }
+
+.race-track { position: relative; padding: 0 !important; min-height: 46px; overflow: hidden; }
+.race-bar { position: absolute; left: 0; top: 50%; height: 16px; margin-top: -8px; width: 0; will-change: width, transform; }
+.race-gl { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid-soft); }
+.race-gl.race-zero { background: var(--grid); }
+.race-stack { position: absolute; left: 0; top: 50%; display: flex; }
+.race-cov { position: relative; display: block; flex: none; width: 20px; outline: 1px solid #000; transform-origin: 50% 100%; }
+.race-cov + .race-cov { margin-left: -12px; }
+.race-cov:nth-child(1) { z-index: 3; }
+.race-cov:nth-child(2) { z-index: 2; }
+.race-cov .cover, .race-cov .cover-fallback { width: 100%; height: auto; }
+.race-cov .cover-fallback { padding: 0; font-size: 0; border: 0; }
+.race-cov.is-cp { outline: 2px solid var(--danger); }
+
+.race-scale { position: relative; overflow: hidden; padding: 0 !important; }
+.race-tick { position: absolute; top: 50%; transform: translate(-50%, -50%); font-size: 0.6875rem; font-weight: 700; }
+.race-tick.is-first { transform: translate(0, -50%); }
+
+.race-ticker {
+  border-top: 1px solid var(--line); padding: 8px 10px; font-size: 0.875rem; line-height: 1.35;
+  min-height: calc(2 * 1.35em + 16px);
+}
+
+@media (min-width: 760px) {
+  .race-row { grid-template-columns: 44px 260px minmax(0, 1fr) 78px; }
+  .race-row > * { padding: 6px 10px; }
+  .race-track { min-height: 54px; }
+  .race-cov { width: 26px; }
+  .race-cov + .race-cov { margin-left: -14px; }
+  .race-scrub { flex: 1 1 340px; }
+  .race-ticker { min-height: 0; font-size: 0.9375rem; }
+}
+
+/* Scrubber drawn in the page's own vocabulary: a black rail and a square black handle on the gold strip. */
+.race-range { appearance: none; -webkit-appearance: none; background: transparent; }
+.race-range::-webkit-slider-runnable-track { height: 4px; background: #000; }
+.race-range::-moz-range-track { height: 4px; background: #000; }
+.race-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 22px; margin-top: -9px; background: #000; border: 2px solid #fff; border-radius: 0; }
+.race-range::-moz-range-thumb { width: 12px; height: 20px; background: #000; border: 2px solid #fff; border-radius: 0; }
+
+
+/* The current leader is marked by a gold position cell; rows themselves never move. */
+.race-body .race-row .race-pos { transition: background-color 0.5s linear, color 0.5s linear; }
+.race-body .race-row.is-lead .race-pos { background: var(--gold); color: #000; }
+
+/* Phone: each row is two lines. Line 1 = position, player (publisher after it), points.
+   Line 2 = the bar lane across the full row, with large covers at the end of the bar.
+   The gold header row becomes the scale for that full-width lane. */
+@media (max-width: 759px) {
+  .race-row {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    grid-template-areas: "pos who pts" "track track track";
+  }
+  .race-row > .race-pos { grid-area: pos; }
+  .race-row > .race-who { grid-area: who; }
+  .race-row > .race-pts { grid-area: pts; }
+  .race-row > .race-track { grid-area: track; }
+  .race-body .race-row > .race-pos, .race-body .race-row > .race-who, .race-body .race-row > .race-pts { padding-block: 8px 2px; }
+  .race-who { flex-direction: row; align-items: baseline; gap: 8px; }
+  .race-name { flex: none; max-width: 60%; }
+  .race-pub { flex: 1 1 auto; min-width: 0; }
+  .race-pts { font-size: 1rem; padding-right: 8px; }
+  .race-track { min-height: 50px; margin-bottom: 4px; }
+  .race-bar { height: 18px; margin-top: -9px; }
+  .race-cov { width: 28px; }
+  .race-cov + .race-cov { margin-left: -14px; }
+
+  /* Header: only the scale is visible, spanning the same full-width lane as the bars. */
+  .race-hrow { grid-template-areas: "track track track"; min-height: 26px; }
+  .race-hrow > .race-scale { grid-area: track; min-height: 26px; }
+  .race-hrow > [role="columnheader"] {
+    position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+}

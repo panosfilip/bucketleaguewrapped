@@ -1,0 +1,49 @@
+/* universes: two table columns joined by lines (slopegraph) */
+.universes-chips { margin-bottom: 8px; }
+
+.universes-panel { overflow: hidden; }
+.universes-chart { position: relative; width: 100%; font-size: 0.875rem; }
+.universes-head {
+  position: absolute; left: 0; right: 0; top: 0; height: 34px; display: grid;
+  background: var(--gold); color: var(--gold-ink); font-weight: 700; z-index: 2;
+}
+.universes-hc { display: flex; align-items: center; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.universes-hc + .universes-hc { border-left: 1px solid var(--line); }
+.universes-stripe { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); background: var(--surface); }
+.universes-stripe.is-alt { background: var(--row-alt); }
+.universes-svg { position: absolute; display: block; overflow: visible; z-index: 1; border-left: 1px solid var(--line); border-right: 1px solid var(--line); box-sizing: content-box; margin-left: -1px; }
+.universes-line { stroke-width: 2; stroke-linecap: square; }
+
+.universes-row {
+  position: absolute; z-index: 1; display: flex; align-items: center; gap: 6px; padding: 0 8px; min-width: 0;
+}
+.universes-rk { flex: none; width: 1.3em; font-weight: 700; text-align: right; }
+.universes-nm { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.universes-nm .pname { font-weight: 700; min-width: 0; max-width: 100%; }
+.universes-pn { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.universes-pt { font-size: 0.75rem; color: var(--muted); }
+.universes-pt::after { content: " pts"; }
+.universes-right .universes-rk { color: var(--muted); }
+.universes-right.is-moved .universes-rk { color: #fff; }
+
+.universes-h3 { margin: 24px 0 8px; }
+.universes-all { table-layout: auto; }
+.universes-all td { padding: 7px 6px; }
+.universes-all tr.universes-diff td { background: #4a3818; }
+.universes-all td:first-child { white-space: nowrap; }
+.universes-sofar { display: block; font-size: 0.75rem; color: var(--muted); }
+.universes-rc { display: inline-flex; align-items: baseline; gap: 6px; margin-right: 6px; }
+.universes-allpt { color: var(--muted); font-size: 0.8125rem; }
+.universes-badge { vertical-align: 1px; }
+
+@media (min-width: 700px) {
+  .universes-chart.is-wide .universes-nm { flex-direction: row; align-items: center; justify-content: space-between; flex: 1; gap: 10px; }
+  .universes-chart.is-wide .universes-pt { font-size: 0.875rem; }
+}
+
+/* Legibility: one flat ground behind the lines (no zebra), soft row rules, white point totals,
+   and unchanged lines that stay clearly visible. */
+.universes-stripe, .universes-stripe.is-alt { background: var(--surface); border-top-color: var(--grid); }
+.universes-pt { color: #fff; font-size: 0.8125rem; }
+.universes-right .universes-rk { color: #fff; }
+.universes-line { stroke-linecap: round; }

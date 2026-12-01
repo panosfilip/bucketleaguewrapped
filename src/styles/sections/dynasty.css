@@ -1,0 +1,28 @@
+/* dynasty: bump chart of finishing rank per season */
+.dynasty-chips { margin-bottom: 10px; }
+.dynasty-panel { padding: 0 0 4px; overflow: hidden; }
+.dynasty-wrap { width: 100%; }
+
+.dynasty-svg .dynasty-headbar { fill: var(--gold); }
+.dynasty-svg text.dynasty-year { fill: #000; font-weight: 700; font-size: 12px; }
+.dynasty-svg text .dynasty-sofar { fill: #000; font-weight: 600; font-size: 11px; }
+
+.dynasty-line { fill: none; stroke-width: 2; }
+.dynasty-line.is-open { stroke-dasharray: 5 4; }
+.dynasty-dot { cursor: pointer; }
+.dynasty-dot:focus-visible { outline: none; }
+.dynasty-hit { fill: transparent; }
+.dynasty-svg text.dynasty-rank { fill: #000; font-weight: 700; font-size: 11px; pointer-events: none; }
+.dynasty-svg text.dynasty-label { fill: #fff; font-weight: 600; font-size: 12px; }
+
+.dynasty-svg [data-p] { transition: opacity 0.25s linear; }
+.dynasty-svg.is-focus [data-p]:not(.on) { opacity: 0.2; }
+
+.dynasty-h3 { margin: 18px 0 8px; }
+.dynasty-table td { padding: 7px 6px; }
+
+@media (min-width: 760px) {
+  .dynasty-svg text.dynasty-year { font-size: 13px; }
+  .dynasty-svg text.dynasty-label { font-size: 13px; }
+  .dynasty-svg text.dynasty-rank { font-size: 12px; }
+}
